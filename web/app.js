@@ -373,6 +373,7 @@ function boot() {
     peers: p => { PEERS = p || {}; },
     extra: () => (window.Learn ? Learn.extra() : {}),
     course: () => bgCourse(),
+    after: () => { if (window.Social) Social.tick(); },
     media: () => bgCourse(),
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {

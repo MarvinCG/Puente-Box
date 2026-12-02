@@ -426,3 +426,8 @@ main.sess{padding-top:10px}
 .badge{display:inline-block;background:#ce1126;color:#fff;border-radius:99px;font-size:10px;font-style:normal;padding:0 5px;margin-left:2px}
 .filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer}.askc.done{opacity:.8}
 nav button{position:relative}
+/* ---------------- Puente Box (F4): juntos */
+.rx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rxb{font-size:24px;background:var(--sky);border-radius:12px;padding:6px 10px}
+.drow{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:8px;margin:8px 0}.drow span{font-size:13px;color:var(--mute);font-weight:700}
+.dots{display:flex;gap:3px}.dots i{flex:1;font-style:normal;font-size:10px;text-align:center;border-radius:6px;padding:4px 0;background:var(--line);color:var(--mute)}.dots i.on{background:#16794f;color:#fff}
+.dres{font-weight:800;margin:6px 0}.chr{border-top:1px solid var(--line);padding:8px 0}

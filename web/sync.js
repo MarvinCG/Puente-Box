@@ -139,7 +139,7 @@ function mergeLog(a, b) { const o = Object.assign({}, a || {}); for (const d in 
 function lastWins(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) if (!o[k] || tOf(b[k]) > tOf(o[k])) o[k] = b[k]; return o; }
 const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {}, les: {} });
 /* campos que esta versión no maneja (por ejemplo «imp», lo importado de Polski Box y Tico Box): se conservan tal cual */
-const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
+const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach', 'bonus'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
 /* protector de racha: n = cuántos tiene (gana el más nuevo); used/got = días en que se usó o se ganó uno (se suman) */
 function mergeFrz(a, b) {
   if (!a) return b ? JSON.parse(JSON.stringify(b)) : a; if (!b) return a;
@@ -164,6 +164,7 @@ function merge(local, remote) {
   S.xtra = {}; for (const f in remote) if (KNOWN.indexOf(f) < 0) S.xtra[f] = remote[f];
   S.frz = mergeFrz(S.frz, remote.frz);
   S.ach = lastWins(S.ach, remote.ach);   // logros: { clave: { t } }
+  S.bonus = lastWins(S.bonus, remote.bonus);   // bonus de retos ya cobrados: { id: { t } }
   if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
@@ -174,7 +175,7 @@ function toRemote(S, p) {
   const cfg = {}; SYNC_CFG.forEach(k => { if (S.cfg && k in S.cfg) cfg[k] = S.cfg[k]; });
   const logs = Object.assign({}, S.ol || {}); logs[S.dev] = S.log || {};
   const o = Object.assign({}, S.xtra || {}, { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 });
-  if (S.frz) o.frz = S.frz; if (S.ach && Object.keys(S.ach).length) o.ach = S.ach;
+  if (S.frz) o.frz = S.frz; if (S.ach && Object.keys(S.ach).length) o.ach = S.ach; if (S.bonus && Object.keys(S.bonus).length) o.bonus = S.bonus;
   return o;
 }
 /** Resumen que ve el otro: solo esto se comparte. day = día local de quien escribe (las zonas horarias se tratan en F4). */
@@ -333,6 +334,7 @@ async function run(reason) {
           try { const s = await getCached(c, `users/${p}/summary.json`); if (s.data) peers[p] = s.data; } catch (e) { if (e.message !== 'repo') throw e; }
         }
         api.peers && api.peers(peers);
+        api.after && setTimeout(() => api.after(), 0);   // social: retos, avisos y cierre del duelo, con todo ya leído
         st.last = Date.now(); st.err = ''; sset(LAST, String(st.last)); break;
       } catch (e) {
         st.err = e.message || 'error';

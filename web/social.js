@@ -1,0 +1,148 @@
+(function () {
+'use strict';
+/* Puente Box — social (Fase 4): ver el avance del otro, duelo semanal, retos y reacciones rápidas.
+   Solo se comparte el resumen (users/<perfil>/summary.json). Duelos, retos y reacciones viven en social/*.json:
+   cada entrada tiene un ID único; si dos escriben a la vez, se vuelve a leer, se fusiona y se reintenta (PBSync.update).
+   Semanas de lunes a domingo, cada uno en su zona horaria (Costa Rica UTC−6, Polonia UTC+1/UTC+2): el resumen trae la
+   semana actual y la anterior (wk/met/xpw y pwk/pmet/pxpw), así el duelo se compara por la misma semana aunque uno ya
+   haya cambiado de semana y el otro no. */
+let X = null;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const BONUS = 20, EMOJI = ['👏', '🔥', '🇨🇷', '🇵🇱'];
+const LT = {
+es: {
+ other: 'Así va {n}', upd: 'actualizado {t}', never: 'todavía sin datos', streak: 'racha', xpw: 'XP esta semana', unit: 'Va en', today: 'Hoy', yes: '✅ ya practicó', no: '⏳ todavía no', ach: 'Logros',
+ duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', tie: 'Van empatados', left: 'Quedan {n} días', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
+ wkWin: 'Semana {w}: ganó {n}', wkTie: 'Semana {w}: empate',
+ react: 'Reacciona', reacted: 'Enviado {e}', feed: 'Reacciones', rxTo: '{n} reaccionó {e}', rxMine: 'Le mandaste {e}',
+ ch: 'Retos', chLesson: 'Te reto a terminar «{l}» hoy', chRev: 'Repasa conmigo hoy', chSend: 'Retar', chSent: 'Reto enviado a {n}.', chFor: 'Para ti', chBy: 'De ti a {n}', chDone: '✅ cumplido · +{x} XP para los dos', chOpen: '⏳ pendiente', chOld: 'vencido', chNone: 'Sin retos activos.', chGot: '¡{n} te retó!', chOk: '¡Reto cumplido! +{x} XP',
+ days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], nosync: 'Para competir hace falta conexión.', now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', daysAgo: 'hace {n} días'
+},
+pl: {
+ other: 'Postępy: {n}', upd: 'aktualizacja {t}', never: 'jeszcze brak danych', streak: 'seria', xpw: 'XP w tym tygodniu', unit: 'Jest w', today: 'Dziś', yes: '✅ już ćwiczył(a)', no: '⏳ jeszcze nie', ach: 'Osiągnięcia',
+ duel: 'Pojedynek tygodnia', duelSub: 'Wygrywa ten, kto więcej dni osiągnie dzienny cel; przy remisie — kto ma więcej XP.', you: 'Ty', lead: 'Prowadzi: {n}', tie: 'Remis', left: 'Zostało dni: {n}', last: 'Ostatni dzień', won: 'Wygrane pojedynki: {a} · {b} · remisy: {c}', hist: 'Historia',
+ wkWin: 'Tydzień {w}: wygrał(a) {n}', wkTie: 'Tydzień {w}: remis',
+ react: 'Zareaguj', reacted: 'Wysłano {e}', feed: 'Reakcje', rxTo: '{n} reaguje {e}', rxMine: 'Wysłałeś/aś {e}',
+ ch: 'Wyzwania', chLesson: 'Wyzywam cię: skończ dziś „{l}”', chRev: 'Powtarzaj dziś ze mną', chSend: 'Wyzwij', chSent: 'Wyzwanie wysłane: {n}.', chFor: 'Dla ciebie', chBy: 'Od ciebie dla: {n}', chDone: '✅ wykonane · +{x} XP dla obojga', chOpen: '⏳ czeka', chOld: 'wygasło', chNone: 'Brak aktywnych wyzwań.', chGot: '{n} rzuca ci wyzwanie!', chOk: 'Wyzwanie wykonane! +{x} XP',
+ days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], nosync: 'Do rywalizacji potrzebne jest połączenie.', now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', daysAgo: '{n} dni temu'
+}};
+const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const ago = ts => { const s = (Date.now() - ts) / 1000; return s < 60 ? t('now') : s < 3600 ? t('mins', { n: Math.floor(s / 60) }) : s < 86400 ? t('hours', { n: Math.floor(s / 3600) }) : t('daysAgo', { n: Math.floor(s / 86400) }); };
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+function other() { const P = X.profiles(), me = X.me(); if (!P || !me) return null; const id = Object.keys(P.profiles).find(x => x !== me.id); return id ? Object.assign({ id }, P.profiles[id]) : null; }
+const mine = () => Object.assign({ p: X.me().id, streak: Learn.streak() }, Learn.extra());
+const soc = () => PBSync.social() || { duels: [], challenges: [], reactions: [] };
+/* nombre de una lección en el idioma de quien mira: «Lección 2 · Conocer a la familia tica» */
+function lessonName(lid, s) {
+  const m = String(lid || '').match(/^([a-z]+):([^:]+):(.+)$/); if (!m) return '';
+  const K = window.LearnCourse && LearnCourse(m[1]), u = K && K.units.find(x => x.k === m[2]);
+  const l = m[3] === 'dl' ? Learn.t('dialog') : m[3] === 'rev' ? Learn.t('unitRev') : Learn.t('lesson', { n: m[3] });
+  return l + ' · ' + (u ? (u[X.lang()] || u.es) : (X.lang() === 'pl' ? s && s.unitNamePl : s && s.unitName) || m[2]);
+}
+
+/* ---- duelo: datos de la semana K de un resumen (actual o anterior) */
+function weekOf(s, K) {
+  if (!s) return { met: [false, false, false, false, false, false, false], xp: 0, ok: false };
+  if (s.wk === K) return { met: s.met || [], xp: s.xpw || 0, ok: true };
+  if (s.pwk === K) return { met: s.pmet || [], xp: s.pxpw || 0, ok: true };
+  return { met: [false, false, false, false, false, false, false], xp: 0, ok: false };   // no practicó (o su resumen es viejo)
+}
+function score(w) { return { days: (w.met || []).filter(Boolean).length, xp: w.xp || 0 }; }
+function winner(a, b, ia, ib) { const A = score(a), B = score(b); if (A.days !== B.days) return A.days > B.days ? ia : ib; if (A.xp !== B.xp) return A.xp > B.xp ? ia : ib; return null; }
+/** cierra la semana anterior (la escribe en social/duels.json el primero que la ve terminada para los dos) */
+async function closeWeek() {
+  const o = other(); if (!o || !PBSync.conf()) return;
+  const me = mine(), them = X.peers()[o.id]; if (!them) return;
+  const K = me.pwk;   // la semana que ya terminó para mí
+  if (!K || soc().duels.some(d => d.id === K)) return;
+  const theirsDone = them.wk > K;   // también terminó para el otro
+  if (!theirsDone) return;
+  const a = weekOf(me, K), b = weekOf(them, K);
+  const item = { id: K, wk: K, r: { [me.p]: score(a), [o.id]: score(b) }, w: winner(a, b, me.p, o.id), t: Date.now() };
+  const d = await PBSync.update('social/duels.json', x => { x.items = x.items || []; if (!x.items.some(y => y.id === K)) x.items.push(item); }, `duelo ${K}`, { v: 1, items: [] });
+  PBSync.setSocial('duels', d.items);
+}
+
+/* ---- retos: el que lo recibe lo marca cumplido; cada uno suma su bonus una sola vez */
+function chDone(c, ch) {
+  const S = X.S(), cs = (S.courses || {})[c] || {}, les = cs.les || {};
+  if (ch.kind === 'review') { const r = les._rev; return !!(r && r.t > ch.t); }
+  const l = les[ch.target]; return !!(l && l.t > ch.t);
+}
+const chOld = ch => !ch.done && Date.now() - ch.t > 36 * 3600 * 1000;
+async function checkChallenges() {
+  if (!PBSync.conf()) return;
+  const me = X.me().id, list = soc().challenges, todo = list.filter(ch => ch.to === me && !ch.done && !chOld(ch) && chDone(ch.c, ch));
+  for (const ch of todo) {
+    const d = await PBSync.update('social/challenges.json', x => { const y = (x.items || []).find(z => z.id === ch.id); if (y && !y.done) y.done = { t: Date.now(), by: me }; }, `reto cumplido ${ch.id}`, { v: 1, items: [] });
+    PBSync.setSocial('challenges', d.items);
+  }
+  let got = 0; const S = X.S(); S.bonus = S.bonus || {};
+  soc().challenges.forEach(ch => { if (ch.done && (ch.to === me || ch.from === me) && !S.bonus[ch.id]) { S.bonus[ch.id] = { t: Date.now() }; Learn.addXP(BONUS); got++; } });
+  if (got) { Learn.save(); X.toast(t('chOk', { x: BONUS * got })); }
+}
+function notifyNew() {
+  const L = X.L(), me = X.me().id; L.seen = L.seen || {};
+  let n = 0; const o = other();
+  soc().challenges.forEach(ch => { if (ch.to === me && !L.seen[ch.id]) { L.seen[ch.id] = 1; if (Date.now() - ch.t < 36e5 * 36) { n++; X.toast(t('chGot', { n: o ? o.name : '' })); } } });
+  soc().reactions.forEach(r => { if (r.to === me && !L.seen[r.id]) { L.seen[r.id] = 1; if (Date.now() - r.t < 36e5 * 72) { n++; X.toast(t('rxTo', { n: o ? o.name : '', e: r.e })); } } });
+  if (n) X.saveL();
+}
+function badge() {
+  const L = X.L() || {}, me = X.me() ? X.me().id : '', seen = L.seenTab || 0;
+  return soc().challenges.filter(ch => ch.to === me && !ch.done && !chOld(ch) && ch.t > seen).length + soc().reactions.filter(r => r.to === me && r.t > seen).length;
+}
+
+/* ---- vista */
+const dots = met => `<span class="dots">${t('days').map((d, i) => `<i class="${met[i] ? 'on' : ''}" title="${esc(d)}">${esc(d)}</i>`).join('')}</span>`;
+function html(c) {
+  const o = other(); if (!o) return '';
+  const L = X.L(); L.seenTab = Date.now(); X.saveL();
+  const me = mine(), them = X.peers()[o.id], K = me.wk, a = weekOf(me, K), b = weekOf(them, K), w = winner(a, b, 'me', 'o');
+  const lang = X.lang(), left = 6 - Learn.weekday(X.today());
+  const hist = soc().duels.slice().sort((x, y) => y.wk < x.wk ? -1 : 1), wins = { me: 0, o: 0, tie: 0 };
+  hist.forEach(d => { if (!d.w) wins.tie++; else if (d.w === me.p) wins.me++; else wins.o++; });
+  const ach = them && them.ach ? them.ach.map(k => (window.Learn && Learn.t('ach_' + k)) || k) : [];
+  const card = `<div class="card peer"><h2>🤝 ${esc(t('other', { n: o.name }))}</h2>${them ? `<div class="kvs">
+     <div class="kvr"><span>🔥 ${esc(t('streak'))}</span><b>${them.streak || 0}</b></div><div class="kvr"><span>⭐ ${esc(t('xpw'))}</span><b>${them.xpw != null ? them.xpw : them.xpWeek || 0}</b></div>
+     <div class="kvr"><span>${esc(t('unit'))}</span><b>${esc((lang === 'pl' ? them.unitNamePl : them.unitName) || them.unit || '—')}${them.level ? ' · ' + them.level : ''}${them.pct != null ? ' · ' + them.pct + '%' : ''}</b></div>
+     <div class="kvr"><span>${esc(t('today'))}</span><b>${esc(them.today && them.day >= X.today() - 1 ? t('yes') : t('no'))}</b></div></div>
+     ${ach.length ? `<div class="achs mt">${ach.map(a => `<span class="ach on">🏅 ${esc(a)}</span>`).join('')}</div>` : ''}` : `<p class="small">${esc(t('never'))}</p>`}
+     <div class="rx mt"><span class="small">${esc(t('react'))}:</span>${EMOJI.map(e => `<button class="rxb" data-a="sreact" data-e="${e}" aria-label="${esc(t('react'))} ${e}">${e}</button>`).join('')}</div></div>`;
+  const duel = `<div class="card duel"><h2>⚔️ ${esc(t('duel'))}</h2><p class="small">${esc(t('duelSub'))}</p>
+     <div class="drow"><b>${esc(t('you'))}</b>${dots(a.met)}<span>${score(a).days} · ${a.xp} XP</span></div>
+     <div class="drow"><b>${esc(o.name)}</b>${dots(b.met)}<span>${score(b).days} · ${b.xp} XP</span></div>
+     <div class="dres">${esc(w === 'me' ? t('lead', { n: t('you') }) : w === 'o' ? t('lead', { n: o.name }) : t('tie'))} · ${esc(left > 0 ? t('left', { n: left }) : t('last'))}</div>
+     <div class="small">${esc(t('won', { a: t('you') + ' ' + wins.me, b: o.name + ' ' + wins.o, c: wins.tie }))}</div>
+     ${hist.length ? `<details class="mt"><summary class="small">${esc(t('hist'))}</summary>${hist.slice(0, 12).map(d => `<div class="small">${esc(d.w ? t('wkWin', { w: d.wk, n: d.w === me.p ? t('you') : o.name }) : t('wkTie', { w: d.wk }))}</div>`).join('')}</details>` : ''}</div>`;
+  const chs = soc().challenges.filter(ch => (ch.to === me.p || ch.from === me.p) && (!chOld(ch) || ch.done) && Date.now() - ch.t < 7 * 864e5).sort((x, y) => y.t - x.t).slice(0, 8);
+  const chLabel = ch => ch.kind === 'review' ? t('chRev') : t('chLesson', { l: lessonName(ch.target) || ch.label || ch.target });
+  const myLesson = them && them.lid ? lessonName(them.lid, them) : '';
+  const chal = `<div class="card"><h2>🎯 ${esc(t('ch'))}</h2>
+     ${them && them.lid ? `<button class="btn s" data-a="schal" data-k="lesson" id="schl">${esc(t('chLesson', { l: myLesson }))}</button>` : ''}
+     <button class="btn s mt" data-a="schal" data-k="review" id="schr">${esc(t('chRev'))}</button>
+     <div class="mt">${chs.length ? chs.map(ch => `<div class="chr"><div class="small">${esc(ch.to === me.p ? t('chFor') : t('chBy', { n: o.name }))}</div><b>${esc(chLabel(ch))}</b><div class="small">${esc(ch.done ? t('chDone', { x: BONUS }) : chOld(ch) ? t('chOld') : t('chOpen'))}</div></div>`).join('') : `<p class="small">${esc(t('chNone'))}</p>`}</div></div>`;
+  const rx = soc().reactions.filter(r => r.to === me.p || r.from === me.p).sort((x, y) => y.t - x.t).slice(0, 10);
+  const feed = rx.length ? `<div class="card"><h2>💬 ${esc(t('feed'))}</h2>${rx.map(r => `<div class="small">${esc(r.from === me.p ? t('rxMine', { e: r.e }) : t('rxTo', { n: o.name, e: r.e }))} · ${esc(ago(r.t))}</div>`).join('')}</div>` : '';
+  return card + duel + chal + feed;
+}
+const A = {
+  sreact: async d => {
+    const o = other(); if (!o) return;
+    const item = { id: uid('r'), from: X.me().id, to: o.id, e: d.e, t: Date.now() };
+    try { const r = await PBSync.update('social/reactions.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, `reacción ${d.e}`, { v: 1, items: [] }); PBSync.setSocial('reactions', r.items); X.toast(t('reacted', { e: d.e })); }
+    catch (e) { X.toast(t('nosync')); }
+  },
+  schal: async d => {
+    const o = other(); if (!o) return; const them = X.peers()[o.id] || {}, c = them.course || 'pl';
+    const item = { id: uid('c'), from: X.me().id, to: o.id, c, kind: d.k === 'lesson' ? 'lesson' : 'review', target: d.k === 'lesson' ? them.lid : null, label: d.k === 'lesson' ? them.lname + (them.unitName ? ' · ' + them.unitName : '') : '', t: Date.now(), done: null };
+    try { const r = await PBSync.update('social/challenges.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, 'reto', { v: 1, items: [] }); PBSync.setSocial('challenges', r.items); X.toast(t('chSent', { n: o.name })); X.render(); }
+    catch (e) { X.toast(t('nosync')); }
+  }
+};
+/* después de cada sincronización */
+let ticking = false;
+async function tick() { if (!X || !X.me() || ticking) return; ticking = true; try { await checkChallenges(); notifyNew(); await closeWeek(); } catch (e) { console.warn(e); } finally { ticking = false; } }
+window.Social = { init(ctx) { X = ctx; }, html, A, badge, tick, weekOf, winner, score, closeWeek, checkChallenges, t };
+})();

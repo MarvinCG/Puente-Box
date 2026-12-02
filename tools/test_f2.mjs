@@ -199,7 +199,7 @@ ok(Object.values(perf).every(x => x < 20), 'pintado con CPU x4 por debajo de 20 
 /* ---- 10. Karolina aprende español tico (interfaz en polaco) */
 const K = await device('karolina', 'karolina', 'learn:tico');
 tx = await txt(K.pg);
-ok(tx.includes('Ścieżka') && tx.includes('Powtórka') && tx.includes('Ulubione') && (await K.pg.$$('.card.unit')).length === 11, 'Karolina: ruta del curso tico con la interfaz en polaco');
+ok(tx.includes('Ścieżka') && tx.includes('Powtórka') && tx.includes('Razem') && (await K.pg.$$('.card.unit')).length === 11, 'Karolina: ruta del curso tico con la interfaz en polaco');
 ok(!ENGLISH.test(tx), 'interfaz de Karolina sin inglés');
 ok(await K.pg.evaluate(() => Learn.hidOf('tico', 'e19') === 2 && !Learn.lessons('tico').some(l => false)), 'la entrada que Aarón eliminó (e19) no aparece');
 const ex = await K.pg.evaluate(() => { const e = Learn.exercise('tico', 'e0', 1); return { ans: e.ans, neu: COURSES.tico.items.e0.neu }; });

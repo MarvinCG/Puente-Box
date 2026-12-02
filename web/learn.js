@@ -17,7 +17,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 /* ------------------------------------------------------------ textos (nada en inglés) */
 const LT = {
 es: {
- path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil',
+ path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil', social: 'Juntos',
  unit: 'Unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
  goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
@@ -43,7 +43,7 @@ es: {
  err: 'Algo salió mal. La navegación sigue.', keys: 'Teclado: 1–4 elegir · Enter continuar · Espacio escuchar · Esc volver'
 },
 pl: {
- path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil',
+ path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil', social: 'Razem',
  unit: 'Dział', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
  goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
@@ -191,6 +191,14 @@ function dueList(c) {
   const d = X.today(), cards = cs(c).cards;
   return Object.keys(cards).filter(k => C(c).items[k] && C(c).items[k].t === 'w' && hidOf(c, k) === 0 && (cards[k].due == null ? (cards[k].k ? false : true) : cards[k].due <= d))
     .sort((a, b) => (cards[a].due || 0) - (cards[b].due || 0) || (cards[a].b || 0) - (cards[b].b || 0));
+}
+
+/* ------------------------------------------------------------ semanas (lunes a domingo, en la zona de cada uno) */
+const weekday = d => (new Date(d * 864e5).getUTCDay() + 6) % 7;   // 0 = lunes; d = día local (días desde 1970)
+function isoWeek(d) {
+  const dt = new Date(d * 864e5), th = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate() + 3 - weekday(d)));
+  const y = th.getUTCFullYear(), w1 = new Date(Date.UTC(y, 0, 4)), n = 1 + Math.round(((th - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7);
+  return y + '-W' + String(n).padStart(2, '0');
 }
 
 /* ------------------------------------------------------------ XP, meta, racha con protector, logros */
@@ -341,7 +349,7 @@ function finish() {
     let bonus = s.kind === 'learn' ? XP.lesson : XP.review; if (perfect) bonus += XP.perfect;
     addXP(bonus); s.xp += bonus; s.perfect = perfect; extra.perfect = perfect && s.kind === 'learn';
   } else if (s.kind === 'dialog') { addXP(XP.dialog); s.xp += XP.dialog; }
-  else if (s.kind === 'cards') { addXP(XP.review); s.xp += XP.review; }
+  else if (s.kind === 'cards') { addXP(XP.review); s.xp += XP.review; cs(c).les._rev = { d, t: Date.now(), kind: 'cards' }; }
   if (s.kind !== 'cards') { const prev = cs(c).les[s.id] || {}; cs(c).les[s.id] = { d, t: Date.now(), n: (prev.n || 0) + 1, kind: s.kind, best: Math.max(prev.best || 0, s.tot ? Math.round(100 * s.ok / s.tot) : 100) }; }
   checkFreeze(); s.ach = checkAch(c, extra);
   s.end = true; X.save(); X.syncNow(); X.render();
@@ -469,8 +477,7 @@ function wordsList(c) {
   return (fl.length ? fl.slice(0, LV.wn).map(k => wrow(c, k)).join('') : `<p class="small">${esc(t('noRes'))}</p>`) + (fl.length > LV.wn ? `<button class="btn s sm mt" data-a="lmore">${esc(t('more'))} (${fl.length - LV.wn})</button>` : '');
 }
 function wordsHTML(c) {
-  return `<div class="seg mb"><button class="${LV.wf === 'all' ? 'on' : ''}" data-a="lwf" data-v="all">${esc(t('all'))}</button><button class="${LV.wf === 'hid' ? 'on' : ''}" data-a="lwf" data-v="hid">${esc(t('hidden'))}</button></div>
-   ${LV.wf === 'hid' ? `<p class="small">${esc(t('hiddenSub'))}</p>` : ''}<input class="field" id="lq" placeholder="${esc(t('search'))}" value="${esc(LV.q)}" autocomplete="off"><div class="card" id="lwres">${wordsList(c)}</div>`;
+  return `${LV.wf === 'hid' ? `<p class="small">${esc(t('hiddenSub'))}</p>` : ''}<input class="field" id="lq" placeholder="${esc(t('search'))}" value="${esc(LV.q)}" autocomplete="off"><div class="card" id="lwres">${wordsList(c)}</div>`;
 }
 function settingsHTML(c) {
   const g = goal(), xm = X.L().xmas || 'auto', v = PBSync.voice(c), ach = X.S().ach || {}, s = streak(), f = X.S().frz || {};
@@ -569,21 +576,25 @@ function sessHTML() {
 }
 
 /* ------------------------------------------------------------ vista y navegación */
-const TABS = ['path', 'review', 'fav', 'words', 'profile'];
+const TABS = ['path', 'review', 'words', 'social', 'profile'];
 const ICON = {
   path: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/></svg>',
   review: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>',
   fav: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
   words: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
-  profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
+  profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  social: '<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3 0 5.2 2 6 5"/></svg>'
 };
+const segWords = () => `<div class="seg mb"><button class="${LV.tab === 'words' && LV.wf === 'all' ? 'on' : ''}" data-a="lwf" data-v="all">${esc(t('all'))}</button><button class="${LV.tab === 'fav' ? 'on' : ''}" data-a="ltab" data-k="fav">⭐ ${esc(t('fav'))}</button><button class="${LV.tab === 'words' && LV.wf === 'hid' ? 'on' : ''}" data-a="lwf" data-v="hid">${esc(t('hidden'))}</button></div>`;
 function html(c, profileHTML) {
   LV.c = c;
   if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: '' };
   if (LV.sess) LV.sess = null;
-  if (TABS.indexOf(LV.tab) < 0) LV.tab = 'path';
-  const body = LV.tab === 'profile' ? profileHTML() + safe(() => settingsHTML(c)) : safe(() => ({ path: pathHTML, review: reviewHTML, fav: favHTML, words: wordsHTML })[LV.tab](c));
-  const nav = `<nav>${TABS.map(k => `<button class="${LV.tab === k ? 'on' : ''}" data-a="ltab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}</span></button>`).join('')}</nav>`;
+  if (TABS.indexOf(LV.tab) < 0 && LV.tab !== 'fav') LV.tab = 'path';
+  const body = LV.tab === 'profile' ? profileHTML() + safe(() => settingsHTML(c)) : LV.tab === 'social' ? safe(() => window.Social ? Social.html(c) : '')
+    : safe(() => (LV.tab === 'fav' || LV.tab === 'words' ? segWords() : '') + ({ path: pathHTML, review: reviewHTML, fav: favHTML, words: wordsHTML })[LV.tab](c));
+  const badge = window.Social ? Social.badge() : 0;
+  const nav = `<nav>${TABS.map(k => `<button class="${LV.tab === k || (k === 'words' && LV.tab === 'fav') ? 'on' : ''}" data-a="ltab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}${k === 'social' && badge ? ` <em class="badge">${badge}</em>` : ''}</span></button>`).join('')}</nav>`;
   let sheet = '';
   if (LV.sheet) {
     let b = '';
@@ -616,7 +627,7 @@ const A = {
     if (LV.tab === 'words' && !LV.sheet) { const r = $('#lwres'); if (r) { r.innerHTML = wordsList(LV.c); return; } }
     X.render(); },
   lmore: () => { LV.wn += 120; const r = $('#lwres'); if (r) r.innerHTML = wordsList(LV.c); },
-  lwf: d => { LV.wf = d.v === 'hid' ? 'hid' : 'all'; LV.wn = 40; X.render(); },
+  lwf: d => { LV.tab = 'words'; LV.wf = d.v === 'hid' ? 'hid' : 'all'; LV.wn = 40; X.render(); },
   ledit: () => { LV.sheet.mode = 'edit'; X.render(); },
   ledcancel: () => { LV.sheet.mode = null; X.render(); },
   ledsave: () => { const c = LV.c, k = LV.sheet.w, it = item(c, k), base = C(c).items[k], e = { t: Date.now(), by: X.me().id };
@@ -688,7 +699,11 @@ function input(ev) {
 function extra() {
   const ls = X.myLearn(); if (!ls.length || !window.COURSES) return {};
   const c = ls[0].c; if (!C(c)) return {};
-  const w = where(c); return { course: c, unit: w.u.k, unitName: w.u.es, unitNamePl: w.u.pl, level: w.level, pct: w.pct, frz: (X.S().frz || {}).n || 0 };
+  const w = where(c), d = X.today(), wk = isoWeek(d), mon = d - weekday(d), A = allLog(), g = goal();
+  const met = [], pmet = []; let xpw = 0, pxpw = 0;
+  for (let i = 0; i < 7; i++) { const x = (A[mon + i] || {}).xp || 0, y = (A[mon - 7 + i] || {}).xp || 0; met.push(mon + i <= d && x >= g); pmet.push(y >= g); if (mon + i <= d) xpw += x; pxpw += y; }
+  return { course: c, unit: w.u.k, unitName: w.u.es, unitNamePl: w.u.pl, level: w.level, pct: w.pct, lid: w.l.id, lname: lessonLabel(w.l), frz: (X.S().frz || {}).n || 0,
+    goal: g, wk, met, xpw, pwk: isoWeek(d - 7), pmet, pxpw, rev: dueList(c).length };
 }
 /* pruebas: respuesta correcta del paso actual y recorrido completo de una lección con las mismas funciones de la interfaz */
 function correct() { const e = cur(); return e ? e.ans : null; }
@@ -705,7 +720,7 @@ function autoplay(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
-  html, A, key, input, extra, inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
+  html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
   reset() { LV.sess = null; LV.sheet = null; LV.tab = 'path'; LV.q = ''; LV.fq = ''; LV.wn = 40; LV.wf = 'all'; }
 };
 })();
