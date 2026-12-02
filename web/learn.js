@@ -247,8 +247,18 @@ function checkAch(c, extra) {
 }
 
 /* ------------------------------------------------------------ ruta: lecciones hechas, abiertas y posición actual */
-function lessons(c) { const out = []; C(c).units.forEach(u => u.levels.forEach(lv => lv.lessons.forEach(l => out.push(Object.assign({ u: u.k, lv: lv.n }, l))))); return out; }
+const LMEMO = {};
+function lessons(c) {
+  const K = C(c); if (LMEMO[c] && LMEMO[c].K === K) return LMEMO[c].v;
+  const out = []; K.units.forEach(u => u.levels.forEach(lv => lv.lessons.forEach(l => out.push(Object.assign({ u: u.k, lv: lv.n }, l))))); LMEMO[c] = { K, v: out }; return out;
+}
+/* durante un mismo pintado, cada lección se evalúa una sola vez */
+let DONE = null;
 function lessonDone(c, l) {
+  if (DONE && DONE.has(c + l.id)) return DONE.get(c + l.id);
+  const r = lessonDone0(c, l); if (DONE) DONE.set(c + l.id, r); return r;
+}
+function lessonDone0(c, l) {
   if (cs(c).les[l.id]) return true;
   if (l.kind === 'learn') { const its = l.items.filter(k => hidOf(c, k) === 0); return its.length > 0 && its.every(k => cs(c).cards[k]); }   // progreso importado
   return false;
@@ -276,10 +286,20 @@ function checkText(input, tx) {
   for (const a of alts(tx)) { if (fold(a) === fold(input)) return 1; }   // bien, pero con acentos o letras polacas distintas
   return 0;
 }
+/* frases visibles, agrupadas por unidad (se recalcula solo si cambia lo oculto o el curso) */
+const LVM = {};
+function liveIdx(c) {
+  const K = C(c), key = Object.keys(cs(c).hid).length + ':' + Object.keys(((tutorFiles(c).edits || {}).hid) || {}).length;
+  if (LVM[c] && LVM[c].K === K && LVM[c].key === key) return LVM[c];
+  const all = live(c), by = {}; all.forEach(k => { const u = K.items[k].u; (by[u] = by[u] || []).push(k); });
+  return (LVM[c] = { K, key, all, by });
+}
 function distract(c, k, field, n) {
-  const it = item(c, k), val = field(it), pool = live(c).filter(x => x !== k), same = pool.filter(x => C(c).items[x].u === it.u);
-  const pick = []; const seen = new Set([val]);
-  for (const x of shuffle(same).concat(shuffle(pool))) { const v = field(item(c, x)); if (v && !seen.has(v)) { seen.add(v); pick.push(v); if (pick.length >= n) break; } }
+  const it = item(c, k), val = field(it), L = liveIdx(c), same = (L.by[it.u] || []).filter(x => x !== k);
+  const pick = [], seen = new Set([val]);
+  const tryAdd = x => { if (x === k) return; const v = field(item(c, x)); if (v && !seen.has(v)) { seen.add(v); pick.push(v); } };
+  for (const x of shuffle(same)) { tryAdd(x); if (pick.length >= n) break; }
+  for (let i = 0; pick.length < n && i < 60; i++) tryAdd(L.all[Math.floor(Math.random() * L.all.length)]);   // si la unidad no alcanza, al azar del curso
   return shuffle(pick.concat([val]));
 }
 const buildable = tx => !/\//.test(tx) && tx.split(/\s+/).length >= 3 && tx.split(/\s+/).length <= 9;
@@ -433,7 +453,7 @@ function pathHTML(c) {
 function lessonLabel(l) { return l.kind === 'dialog' ? t('dialog') : l.kind === 'review' ? t('unitRev') : l.kind === 'game' ? t('game') : t('lesson', { n: l.n }); }
 function unitCard(c, u, w) {
   const pct = unitPct(c, u), open = w.u.k === u.k || LV.open === u.k;
-  const nodes = u.levels.map(lv => `<div class="lvl"><div class="lvh">${esc(lv.review ? t('unitRev') : t('level', { n: lv.n }))}</div><div class="nodes">${lv.lessons.map((l, i) => {
+  const nodes = !open ? '' : u.levels.map(lv => `<div class="lvl"><div class="lvh">${esc(lv.review ? t('unitRev') : t('level', { n: lv.n }))}</div><div class="nodes">${lv.lessons.map((l, i) => {
     const L = Object.assign({ u: u.k, lv: lv.n }, l), d = lessonDone(c, L), o = lessonOpen(c, L), here = w.l.id === l.id;
     const ic = l.kind === 'dialog' ? '💬' : l.kind === 'review' ? '🏆' : l.kind === 'game' ? '🎮' : d ? '✓' : String(l.n);
     return `<button class="node${d ? ' done' : ''}${here ? ' here' : ''}${o ? '' : ' lock'} k-${l.kind}" data-a="lles" data-id="${esc(l.id)}" style="--o:${(i % 2) * 34}px" aria-label="${esc(lessonLabel(L))}${d ? ' · ' + esc(t('done')) : o ? '' : ' · ' + esc(t('locked'))}">${o || d ? ic : '🔒'}</button>`;
@@ -441,7 +461,13 @@ function unitCard(c, u, w) {
   return `<div class="card unit${open ? ' open' : ''}" id="u-${esc(u.k)}"><button class="uhd" data-a="lunit" data-k="${esc(u.k)}">${u.ic ? `<img class="uic" src="e/${u.ic}.svg" alt="" loading="lazy">` : ''}<span class="ut"><b>${esc(unitName(c, u))}</b><small>${esc(t('items', { n: u.n }))}${u.dl.length ? ' · ' + esc(t('dlLines', { n: u.dl.length })) : ''}</small></span><span class="up">${pct}%</span></button>
    <div class="bar"><i style="width:${pct}%"></i></div>${open ? `<div class="path">${nodes}</div>` : ''}</div>`;
 }
+const FMEMO = {};
 function fday(c) {
+  const v0 = window.PBSync && PBSync.voice(c), key = X.today() + ':' + (v0 ? v0.count() : 0) + ':' + Object.keys(cs(c).hid).length, K = C(c);
+  if (FMEMO[c] && FMEMO[c].key === key && FMEMO[c].K === K) return FMEMO[c].v && item(c, FMEMO[c].v.k);
+  const v = fday0(c); FMEMO[c] = { key, K, v }; return v;
+}
+function fday0(c) {
   const ks = live(c); if (!ks.length) return null;
   const v = window.PBSync && PBSync.voice(c), pref = ks.filter(k => v && v.has(k) && voiceSrc(c, k) && voiceSrc(c, k).kind === 'tutor');
   const pool = pref.length ? pref : ks; return item(c, pool[(X.today() * 7) % pool.length]);
@@ -578,7 +604,7 @@ function sessHTML() {
   else if (e.type === 'build') ctl = `<div class="built" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
       <div class="toks">${e.toks.map((w, i) => `<button class="tok" data-a="ltok" data-i="${i}" ${fb || e.used && e.used[i] ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="lbuild" id="lcheck">${esc(t('check'))}</button>`}`;
   else ctl = `<input class="field" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
-  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}"><b>${esc(fb.ok ? (fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
+  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
   return top + `<div class="lx"><h3>${esc(t(q))}</h3><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
 }
 
@@ -594,6 +620,9 @@ const ICON = {
 };
 const segWords = () => `<div class="seg mb"><button class="${LV.tab === 'words' && LV.wf === 'all' ? 'on' : ''}" data-a="lwf" data-v="all">${esc(t('all'))}</button><button class="${LV.tab === 'fav' ? 'on' : ''}" data-a="ltab" data-k="fav">⭐ ${esc(t('fav'))}</button><button class="${LV.tab === 'words' && LV.wf === 'hid' ? 'on' : ''}" data-a="lwf" data-v="hid">${esc(t('hidden'))}</button></div>`;
 function html(c, profileHTML) {
+  DONE = new Map(); try { return html0(c, profileHTML); } finally { DONE = null; }
+}
+function html0(c, profileHTML) {
   LV.c = c;
   if (window.Games && Games.on(c)) return { main: `<main id="main" class="sess">${safe(Games.html)}</main>`, nav: '', sheet: '' };
   if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: '' };

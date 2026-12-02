@@ -137,7 +137,7 @@ function addHTML(c) {
     ${fld('tx', t('fTx_' + c))}${c === 'pl' ? fld('es', t('fEs')) : fld('neu', t('fNeu')) + fld('pl', t('fPl'))}
     <label class="small">${esc(t('fReg'))}</label><div class="seg">${regs.map(r => `<button class="${(f.r || 'N') === r ? 'on' : ''}" data-a="treg" data-v="${r}">${esc(t('r_' + r))}</button>`).join('')}</div>
     ${c === 'tico' ? fld('ej', t('fEj')) : ''}${fld('n', t('fN'))}
-    <label class="small">${esc(t('fPhoto'))}</label><input class="field" type="file" id="ta_photo" accept="image/*">${f.photo ? `<img class="bigpic photo" src="data:image/jpeg;base64,${f.photo}" alt="">` : ''}
+    <label class="small" for="ta_photo">${esc(t('fPhoto'))}</label><input class="field" type="file" id="ta_photo" accept="image/*">${f.photo ? `<img class="bigpic photo" src="data:image/jpeg;base64,${f.photo}" alt="">` : ''}
     ${TV.lt ? `<div class="fb ${TV.lt.ok ? 'ok' : TV.lt.err ? 'warn' : 'bad'} mt small" id="tlt">${TV.lt.ok ? esc(t('ltOk')) : TV.lt.err ? esc(t('ltDown')) : TV.lt.m.map(m => `<div><b>${esc(m.w)}</b>: ${esc(m.msg)}${m.rep.length ? ' → ' + esc(m.rep.join(', ')) : ''} <button class="linkbtn" data-a="tallow" data-w="${esc(m.w)}">${esc(t('allow'))}</button></div>`).join('')}</div>` : ''}
     ${TV.err ? `<div class="fb bad mt small">${esc(TV.err)}</div>` : ''}
     <div class="btns two mt"><button class="btn s" data-a="tlt" id="tltb">${esc(TV.ltBusy ? t('checking') : t('check'))}</button><button class="btn" data-a="tadd" id="tadd">${esc(TV.saving ? t('saving') : t('save'))}</button></div>
@@ -160,7 +160,7 @@ function recHTML(c) {
   const sup = window.PBRec && PBRec.supported();
   return `<div class="card"><h2>🎙️ ${esc(t('recT'))}</h2><p class="small">${esc(t('recSub'))}</p><div class="big2" id="trecof">${esc(t('recOf', { n: okN, m: all.length }))}</div>
     <div class="seg mt">${['none', 'old', 'fav', 'hard'].map(f => `<button class="${TV.rf === f ? 'on' : ''}" data-a="trf" data-v="${f}">${esc(t('rf_' + f, { s }))}</button>`).join('')}</div>
-    <select class="field mt" id="tru"><option value="">${esc(t('allUnits'))}</option>${LC(c).units.map(u => `<option value="${esc(u.k)}" ${TV.ru === u.k ? 'selected' : ''}>${esc(u[X.lang()] || u.es)}</option>`).join('')}</select></div>
+    <select class="field mt" id="tru" aria-label="${esc(t('allUnits'))}"><option value="">${esc(t('allUnits'))}</option>${LC(c).units.map(u => `<option value="${esc(u.k)}" ${TV.ru === u.k ? 'selected' : ''}>${esc(u[X.lang()] || u.es)}</option>`).join('')}</select></div>
    ${!sup ? `<div class="card"><p>${esc(t('noMic'))}</p></div>` : !k ? `<div class="card"><p>${esc(t('recDone'))}</p></div>` : `<div class="card recbox"><div class="small">${TV.ri + 1} / ${ks.length} · ${esc(unitName(c, it.u))}${voiceState(c, k) === 2 ? ' · ⚠️ ' + esc(t('outdated')) : ''}</div>
      <div class="wtx" lang="${c === 'pl' ? 'pl' : 'es'}">${esc(it.tx)}</div><div class="small">${esc(gl(c, it))}</div>
      <div class="meter"><i id="tlvl"></i></div>
@@ -236,8 +236,15 @@ async function editTutor(c, k, fn, msg) {
   const d = await PBSync.update(`courses/${c}/edits.json`, x => { x.hid = x.hid || {}; x.ed = x.ed || {}; fn(x); }, msg, { v: 1, hid: {}, ed: {} });
   PBSync.setFile(c, 'edits', d); return d;
 }
+/* el codificador MP3 (150 KB) se carga solo cuando un tutor graba por primera vez */
+let lameP = null;
+function loadLame() {
+  if (window.lamejs) return Promise.resolve();
+  return lameP || (lameP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'vendor/lame.min.js'; sc.onload = res; sc.onerror = () => { lameP = null; rej(new Error('lame')); }; document.head.appendChild(sc); }));
+}
 async function startRec() {
   const R = TV.rec = { on: true }; X.render();
+  loadLame().catch(() => {});
   try { await PBRec.start(l => { const el = $('#tlvl'); if (el) el.style.width = Math.round(l * 100) + '%'; }, () => A.trstop()); }
   catch (e) { R.on = false; R.err = t('micDenied'); X.render(); }
 }
@@ -270,7 +277,7 @@ const A = {
   trf: d => { TV.rf = d.v; TV.ri = 0; X.render(); },
   trec1: d => { const c = TV.c; TV.tab = 'rec'; TV.sheet = null; TV.rf = 'one'; TV.one = d.k; TV.ri = 0; TV.rec = null; X.render(); },
   trstart: () => startRec(),
-  trstop: async () => { const R = TV.rec; if (!R || !R.on) return; R.on = false; try { const b = await PBRec.stop(); const m = await PBRec.toMp3(b); R.b64 = m.b64; R.url = m.url; R.secs = m.secs; } catch (e) { R.err = t('micDenied'); } X.render(); },
+  trstop: async () => { const R = TV.rec; if (!R || !R.on) return; R.on = false; try { const b = await PBRec.stop(); await loadLame(); const m = await PBRec.toMp3(b); R.b64 = m.b64; R.url = m.url; R.secs = m.secs; } catch (e) { R.err = t('micDenied'); } X.render(); },
   trsave: () => { const c = TV.c, ks = curList(c), k = ks[TV.ri], R = TV.rec; if (!k || !R || !R.b64) return;
     enqueue({ c, kind: 'voice', k, b64: R.b64, meta: { at: Date.now(), tx: window.Learn.item(c, k).tx, by: X.me().id } });
     TV.rec = null; if (TV.rf === 'one') { TV.rf = 'none'; TV.one = null; } else if (TV.rf === 'fav' || TV.rf === 'hard' || TV.rf === 'none' || TV.rf === 'old') TV.skip = Object.assign(TV.skip || {}, { [k]: 1 }); X.render(); },

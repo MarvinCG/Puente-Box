@@ -45,6 +45,8 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 
 **Fase 6** — juegos (`web/games.js`), en la ruta (🎮 al final de cada unidad) y en Repaso › Juegos: emparejar, escucha y elige, contrarreloj, ordena la frase, registro (formal/informal; en tico «¿Se lo dirías a la suegra?»), deletrear, dictado, polaco ↔ español / tico ↔ neutro, ¿usted, vos o tú?, completa el diálogo y direcciones a la tica. Los de escucha solo usan frases con voz (en tico, desde 8 grabaciones).
 
+**Fase 7** — pulido: accesibilidad revisada con axe-core en todas las pantallas (claro y oscuro), Perfil › Tema (automático, claro, oscuro), CSP sin scripts en línea, todas las pestañas por debajo de 20 ms con CPU x4. Informes: [`docs/rendimiento.md`](docs/rendimiento.md), [`docs/seguridad.md`](docs/seguridad.md) y el plan para retirar las apps viejas, que espera la aprobación de Aarón: [`docs/plan-retiro.md`](docs/plan-retiro.md).
+
 ### Actualizar el contenido desde Polski Box y Tico Box
 
 Mientras las apps viejas sigan en uso, su contenido se puede volver a traer (solo lectura sobre ellas):

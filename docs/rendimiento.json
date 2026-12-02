@@ -1,0 +1,36 @@
+{
+ "fecha": "2026-12-02T09:00:01.131Z",
+ "cpu": "x4",
+ "ms": {
+  "learn:pl › path": 11.200000000186265,
+  "learn:pl › review": 5.7000000001862645,
+  "learn:pl › words": 7.199999999254942,
+  "learn:pl › fav": 2,
+  "learn:pl › social": 6.8999999994412065,
+  "learn:pl › profile": 12.100000000558794,
+  "teach:tico › add": 3.599999999627471,
+  "teach:tico › rec": 6.5,
+  "teach:tico › items": 6.400000000372529,
+  "teach:tico › asks": 3.099999999627471,
+  "teach:tico › student": 3.2999999998137355,
+  "teach:tico › profile": 8.799999999813735,
+  "abrir lección": 3.5,
+  "abrir juego": 10.599999999627471,
+  "responder ejercicio": 8.599999999627471,
+  "carga inicial (DOMContentLoaded, CPU x4)": 226.20000000018626
+ },
+ "bytes": {
+  "app.js": 37958,
+  "learn.js": 72758,
+  "teach.js": 35029,
+  "social.js": 14229,
+  "push.js": 12343,
+  "games.js": 18089,
+  "sync.js": 28880,
+  "recorder.js": 5181,
+  "data-pl.js": 132935,
+  "data-tico.js": 84204,
+  "style.css": 43697,
+  "vendor/lame.min.js": 156043
+ }
+}

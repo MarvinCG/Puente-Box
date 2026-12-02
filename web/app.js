@@ -43,7 +43,7 @@ es: {
  linked: '¡Conectado!', inst: 'Instalar la app', instSub: 'Puente Box es una web app: la instalas una vez y se actualiza sola. Funciona sin internet.', instBtn: 'Instalar Puente Box',
  instIOS: 'En iPad / iPhone: en Safari toca Compartir ⬆️ y luego «Añadir a pantalla de inicio».', instOther: 'En Chrome o Edge: abre el menú ⋮ y elige «Instalar app».',
  about: 'Acerca de', aboutTxt: 'Puente Box une Polski Box y Tico Box: un perfil por persona, un solo repo de datos privado y, en las próximas fases, ruta por niveles, panel del tutor, duelos y recordatorios.',
- close: 'Cerrar', back: '‹ Volver', err: 'Algo salió mal al mostrar esta vista.', keys: 'Teclado: Esc volver'
+ close: 'Cerrar', back: '‹ Volver', err: 'Algo salió mal al mostrar esta vista.', theme: 'Tema', thAuto: 'Automático', thLight: 'Claro', thDark: 'Oscuro', keys: 'Teclado: Esc volver'
 },
 pl: {
  app: 'Puente Box', tagline: 'Polska 🤝 Kostaryka',
@@ -77,7 +77,7 @@ pl: {
  linked: 'Połączono!', inst: 'Zainstaluj aplikację', instSub: 'Puente Box to aplikacja webowa: instalujesz ją raz i aktualizuje się sama. Działa bez internetu.', instBtn: 'Zainstaluj Puente Box',
  instIOS: 'Na iPadzie / iPhonie: w Safari stuknij Udostępnij ⬆️, a potem „Do ekranu początkowego”.', instOther: 'W Chrome lub Edge: otwórz menu ⋮ i wybierz „Zainstaluj aplikację”.',
  about: 'O aplikacji', aboutTxt: 'Puente Box łączy Polski Box i Tico Box: jeden profil na osobę, jedno prywatne repozytorium danych, a w kolejnych etapach ścieżka poziomów, panel nauczyciela, pojedynki i przypomnienia.',
- close: 'Zamknij', back: '‹ Wróć', err: 'Coś poszło nie tak przy wyświetlaniu tego widoku.', keys: 'Klawiatura: Esc wstecz'
+ close: 'Zamknij', back: '‹ Wróć', err: 'Coś poszło nie tak przy wyświetlaniu tego widoku.', theme: 'Motyw', thAuto: 'Automatyczny', thLight: 'Jasny', thDark: 'Ciemny', keys: 'Klawiatura: Esc wstecz'
 }};
 
 /* opciones de inicio, en el orden del doc: Aprender español · Aprender polaco · Enseñar español · Enseñar polaco */
@@ -135,7 +135,7 @@ function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1).replace('.', ',') + ' 
 /* ------------------------------------------------------------ vistas */
 function topHTML() {
   const o = curOpt(), c = window.PBSync && PBSync.conf(), st = window.PBSync ? PBSync.state : {};
-  const sel = o ? `<button class="chip csel" data-a="picker" aria-label="${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
+  const sel = o ? `<button class="chip csel" data-a="picker" aria-label="${esc(optName(o))} · ${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
   const sy = c ? `<button class="chip sy${st.running ? ' spin' : ''}${!st.running && st.err && st.err !== 'offline' ? ' err' : ''}${st.err === 'offline' ? ' off' : ''}" data-a="syncnow" aria-label="${esc(t('syncNow'))}">⟳</button>` : '';
   return `<header class="top"><h1>${FLAG.pl}${FLAG.tico}<span>Puente Box</span></h1>${sel}${sy}</header>`;
 }
@@ -182,6 +182,7 @@ function profileHTML(o) {
    ${isAdmin() ? `<div class="card"><h2>🔑 ${esc(t('admin'))}</h2><p class="small">${esc(t('adminSub'))}</p>
      <div class="small" id="size">${V.size != null ? esc(t('size', { s: kb(V.size) })) : ''}</div>
      <div class="btns two mt"><button class="btn sm" data-a="setup">${esc(t('adminBtn'))}</button><button class="btn s sm" data-a="size">${esc(t('sizeBtn'))}</button></div></div>` : ''}
+   <div class="card"><h2>🎨 ${esc(t('theme'))}</h2><div class="seg">${[['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]].map(([k, l]) => `<button class="${(L.theme || 'auto') === k ? 'on' : ''}" data-a="theme" data-v="${k}" aria-pressed="${(L.theme || 'auto') === k}">${esc(l)}</button>`).join('')}</div></div>
    ${installCard()}
    <div class="card"><h2>${esc(t('about'))}</h2><p class="small" style="margin:0">${esc(t('aboutTxt'))}</p><p class="small">${esc(t('keys'))}</p></div>
    <button class="btn g sm" data-a="out">${esc(t('out'))}</button>`;
@@ -236,13 +237,13 @@ function setupHTML(s) {
 function render() {
   const app = $('#app'); if (!app) return;
   const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode + '|' + (window.Learn ? Learn.LV.tab + (Learn.inSession() ? 's' : '') : '') + (window.Teach ? Teach.TV.tab : '');
-  let h, lsheet = '';
+  let h, lsheet = '', nav = '';
   try {
     const c = window.PBSync && PBSync.conf();
     if (!c || !me()) h = welcomeHTML();
     else if (!curOpt()) h = homeHTML();
-    else if (curOpt().r === 'learn' && window.Learn) { const o = curOpt(), H = Learn.html(o.c, () => profileHTML(o)); h = H.main + H.nav; lsheet = H.sheet; }
-    else if (curOpt().r === 'teach' && window.Teach) { const o = curOpt(), H = Teach.html(o.c, () => profileHTML(o)); h = H.main + H.nav; lsheet = H.sheet; }
+    else if (curOpt().r === 'learn' && window.Learn) { const o = curOpt(), H = Learn.html(o.c, () => profileHTML(o)); h = H.main; nav = H.nav; lsheet = H.sheet; }
+    else if (curOpt().r === 'teach' && window.Teach) { const o = curOpt(), H = Teach.html(o.c, () => profileHTML(o)); h = H.main; nav = H.nav; lsheet = H.sheet; }
     else { const o = curOpt(); h = `<main id="main">${V.tab === 'profile' ? profileHTML(o) : courseHTML(o)}</main>${navHTML()}`; }
   } catch (e) { console.warn(e); h = `<main id="main"><div class="card"><p>${esc(t('err'))}</p></div></main>`; }
   document.documentElement.lang = lang();
@@ -250,14 +251,18 @@ function render() {
   /* lo escrito en los campos se conserva aunque se repinte (por ejemplo, al llegar una sincronización) */
   const keep = {}, act = document.activeElement && document.activeElement.id;
   app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
-  app.innerHTML = topHTML() + h + (V.sheet ? sheetHTML() : lsheet);
+  /* cuatro partes (barra, vista, pestañas, hoja): solo se reemplaza la que cambió */
+  const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
+  if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="slot"></div><div id="s-main" class="slot"></div><div id="s-nav" class="slot"></div><div id="s-sheet" class="slot"></div>';
+  ['s-top', 's-main', 's-nav', 's-sheet'].forEach((id, i) => { if (render.parts && render.parts[i] === parts[i] && i !== 1) return; document.getElementById(id).innerHTML = parts[i]; });
+  render.parts = parts;
   for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
   if (act && keep[act] != null) { const i = document.getElementById(act); if (i) try { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} }
-  const nm = $('#main'); if (nm && render.key === key) nm.scrollTop = sc; render.key = key;
+  const nm = $('#main'); if (nm && render.key === key && sc > 0) nm.scrollTop = sc; render.key = key;   // escribir scrollTop obliga a calcular el diseño: solo si hace falta
 }
 /* repintado en segundo plano (sincronización): solo el indicador y la tarjeta; nunca toda la vista */
 function bgStatus() {
-  const top = $('.top'); if (top) { const d = document.createElement('div'); d.innerHTML = topHTML(); top.replaceWith(d.firstElementChild); }
+  const top = $('.top'); if (top) { const th = topHTML(), d = document.createElement('div'); d.innerHTML = th; top.replaceWith(d.firstElementChild); if (render.parts) render.parts[0] = th; }
   const sc = $('#synccard'); if (sc) { const d = document.createElement('div'); d.innerHTML = syncCard(); if (d.firstElementChild) sc.replaceWith(d.firstElementChild); }
 }
 /* llegaron ediciones del tutor, preguntas o grabaciones: se repinta solo si no interrumpe (sin lección abierta ni texto a medio escribir) */
@@ -266,7 +271,7 @@ function bgCourse() {
   if (window.Learn && Learn.inSession()) return;
   clearTimeout(bgCourse.t); bgCourse.t = setTimeout(render, 80);
 }
-function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
+function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
 async function copyText(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); } toast(t('copied')); }
 
 /* ------------------------------------------------------------ acciones */
@@ -290,6 +295,7 @@ const A = {
   close: () => { V.sheet = null; render(); },
   ui: d => { const o = curOpt(); if (!o || o.r !== 'learn') return; L.uiL[o.c] = d.v === 'pl' ? 'pl' : 'es'; saveL(); render(); },
   syncnow: () => PBSync.run('manual'),
+  theme: d => { L.theme = d.v === 'light' || d.v === 'dark' ? d.v : 'auto'; saveL(); applyTheme(); render(); },
   out: () => { V.sheet = { k: 'out' }; render(); },
   outyes: () => { if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
@@ -339,6 +345,7 @@ function back() {
 }
 function deviceName() { const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'web'; }
 function boot() {
+  applyTheme();
   const app = $('#app');
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
@@ -391,6 +398,12 @@ function boot() {
   const code = PBSync.readCode(location.hash);
   if (code) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} linkWith(code); }
 }
+/* service worker (sin conexión y avisos); antes estaba en línea en index.html, ahora aquí para poder usar CSP sin 'unsafe-inline' */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} });
+}
+/* tema (Perfil › Tema): automático según el sistema, claro u oscuro; por dispositivo */
+function applyTheme() { const th = L.theme === 'light' || L.theme === 'dark' ? L.theme : ''; if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme; }
 /* para las pruebas */
 window.__pb = { S: () => S, L: () => L, V, T, OPTS, lang, me, myOpts, render, PEERS: () => PEERS, setS: n => { S = norm(n); saveS(); PBSync.soon(); } };
 boot();
