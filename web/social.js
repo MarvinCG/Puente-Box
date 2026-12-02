@@ -12,11 +12,11 @@ const BONUS = 20, EMOJI = ['👏', '🔥', '🇨🇷', '🇵🇱'];
 const LT = {
 es: {
  other: 'Así va {n}', upd: 'actualizado {t}', never: 'todavía sin datos', streak: 'racha', xpw: 'XP esta semana', unit: 'Va en', today: 'Hoy', yes: '✅ ya practicó', no: '⏳ todavía no', ach: 'Logros',
- duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', tie: 'Van empatados', left: 'Quedan {n} días', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
+ duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', tie: 'Van empatados', left: 'Quedan {n} días', left_1: 'Queda {n} día', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
  wkWin: 'Semana {w}: ganó {n}', wkTie: 'Semana {w}: empate',
  react: 'Reacciona', reacted: 'Enviado {e}', feed: 'Reacciones', rxTo: '{n} reaccionó {e}', rxMine: 'Le mandaste {e}',
  ch: 'Retos', chLesson: 'Te reto a terminar «{l}» hoy', chRev: 'Repasa conmigo hoy', chSend: 'Retar', chSent: 'Reto enviado a {n}.', chFor: 'Para ti', chBy: 'De ti a {n}', chDone: '✅ cumplido · +{x} XP para los dos', chOpen: '⏳ pendiente', chOld: 'vencido', chNone: 'Sin retos activos.', chGot: '¡{n} te retó!', chOk: '¡Reto cumplido! +{x} XP',
- days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], nosync: 'Para competir hace falta conexión.', now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', daysAgo: 'hace {n} días'
+ days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], nosync: 'Para competir hace falta conexión.', now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', daysAgo: 'hace {n} días', daysAgo_1: 'hace {n} día'
 },
 pl: {
  other: 'Postępy: {n}', upd: 'aktualizacja {t}', never: 'jeszcze brak danych', streak: 'seria', xpw: 'XP w tym tygodniu', unit: 'Jest w', today: 'Dziś', yes: '✅ już ćwiczył(a)', no: '⏳ jeszcze nie', ach: 'Osiągnięcia',
@@ -24,9 +24,9 @@ pl: {
  wkWin: 'Tydzień {w}: wygrał(a) {n}', wkTie: 'Tydzień {w}: remis',
  react: 'Zareaguj', reacted: 'Wysłano {e}', feed: 'Reakcje', rxTo: '{n} reaguje {e}', rxMine: 'Wysłałeś/aś {e}',
  ch: 'Wyzwania', chLesson: 'Wyzywam cię: skończ dziś „{l}”', chRev: 'Powtarzaj dziś ze mną', chSend: 'Wyzwij', chSent: 'Wyzwanie wysłane: {n}.', chFor: 'Dla ciebie', chBy: 'Od ciebie dla: {n}', chDone: '✅ wykonane · +{x} XP dla obojga', chOpen: '⏳ czeka', chOld: 'wygasło', chNone: 'Brak aktywnych wyzwań.', chGot: '{n} rzuca ci wyzwanie!', chOk: 'Wyzwanie wykonane! +{x} XP',
- days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], nosync: 'Do rywalizacji potrzebne jest połączenie.', now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', daysAgo: '{n} dni temu'
+ days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], nosync: 'Do rywalizacji potrzebne jest połączenie.', now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', daysAgo: '{n} dni temu', daysAgo_1: '{n} dzień temu'
 }};
-const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const ago = ts => { const s = (Date.now() - ts) / 1000; return s < 60 ? t('now') : s < 3600 ? t('mins', { n: Math.floor(s / 60) }) : s < 86400 ? t('hours', { n: Math.floor(s / 3600) }) : t('daysAgo', { n: Math.floor(s / 86400) }); };
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 

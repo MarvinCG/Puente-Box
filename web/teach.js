@@ -15,7 +15,7 @@ es: {
  save: 'Guardar', saving: 'Guardando…', added: 'Frase agregada. Ya está en la app de {s}.', need: 'Completa el texto y su traducción.', plRev: 'polaco pendiente',
  recT: 'Grabar en serie', recSub: 'Una tras otra: ver el texto, grabar, escuchar, guardar o repetir.', recOf: '{n} de {m} con tu voz', recFilter: 'Qué grabar', rf_none: 'Sin voz', rf_old: 'Desactualizadas', rf_fav: 'Favoritas de {s}', rf_hard: 'Difíciles para {s}', allUnits: 'Todas las unidades',
  recStart: '● Grabar', recStop: '■ Parar', recAgain: 'Repetir', recSave: 'Guardar y seguir', recSkip: 'Saltar', recDone: '¡Listo! No queda nada por grabar con este filtro.', noMic: 'Este navegador no puede grabar. Prueba con Chrome o Safari actualizados.', micDenied: 'No hay permiso para el micrófono.',
- queue: 'Subiendo {n}…', queueErr: 'Reintentando {n} subidas…', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
+ queue: 'Subiendo {n}…', queueErr: 'Reintentando {n} subidas…', queueErr_1: 'Reintentando {n} subida…', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
  f_all: 'Todas', f_none: 'Sin voz', f_old: 'Desactualizadas', f_nophoto: 'Sin foto', f_hid: 'Ocultas', f_rev: 'Por revisar', f_ed: 'Corregidas por {s}', f_ask: 'Con preguntas', f_fav: 'Favoritas de {s}', search: 'Buscar…', more: 'Mostrar más', none: 'Nada con este filtro.',
  edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
  askT: 'Bandeja de preguntas', askPend: '{n} sin responder', askNone: 'No hay preguntas todavía.', reply: 'Responder', replyPh: 'Tu respuesta…', send: 'Enviar', replied: 'Respuesta enviada.', answered: 'respondida',
@@ -29,14 +29,14 @@ pl: {
  save: 'Zapisz', saving: 'Zapisuję…', added: 'Zwrot dodany. Jest już w aplikacji: {s}.', need: 'Uzupełnij tekst i tłumaczenie.', plRev: 'brak polskiego',
  recT: 'Nagrywanie seryjne', recSub: 'Jeden po drugim: zobacz tekst, nagraj, posłuchaj, zapisz albo powtórz.', recOf: '{n} z {m} twoim głosem', recFilter: 'Co nagrać', rf_none: 'Bez nagrania', rf_old: 'Nieaktualne', rf_fav: 'Ulubione: {s}', rf_hard: 'Trudne dla: {s}', allUnits: 'Wszystkie działy',
  recStart: '● Nagraj', recStop: '■ Stop', recAgain: 'Powtórz', recSave: 'Zapisz i dalej', recSkip: 'Pomiń', recDone: 'Gotowe! Z tym filtrem nie ma już nic do nagrania.', noMic: 'Ta przeglądarka nie może nagrywać. Spróbuj aktualnego Chrome albo Safari.', micDenied: 'Brak dostępu do mikrofonu.',
- queue: 'Wysyłam {n}…', queueErr: 'Ponawiam {n} wysyłek…', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
+ queue: 'Wysyłam {n}…', queueErr: 'Ponawiam {n} wysyłek…', queueErr_1: 'Ponawiam {n} wysyłkę…', queueErr_few: 'Ponawiam {n} wysyłki…', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
  f_all: 'Wszystkie', f_none: 'Bez nagrania', f_old: 'Nieaktualne', f_nophoto: 'Bez zdjęcia', f_hid: 'Ukryte', f_rev: 'Do sprawdzenia', f_ed: 'Poprawione przez: {s}', f_ask: 'Z pytaniami', f_fav: 'Ulubione: {s}', search: 'Szukaj…', more: 'Pokaż więcej', none: 'Nic z tym filtrem.',
  edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
  askT: 'Skrzynka pytań', askPend: 'bez odpowiedzi: {n}', askNone: 'Na razie nie ma pytań.', reply: 'Odpowiedz', replyPh: 'Twoja odpowiedź…', send: 'Wyślij', replied: 'Odpowiedź wysłana.', answered: 'z odpowiedzią',
  stT: 'Postępy: {s}', stStreak: 'Seria', stWeek: 'XP w tym tygodniu', stUnit: 'Jest w', stToday: 'Ćwiczył(a) dziś', yes: 'tak', no: 'jeszcze nie', stDays: 'XP dziennie (14 dni)', stHard: 'Trudne zwroty (dużo „Jeszcze raz”)', stFirst: 'Co nagrać najpierw', stNo: 'Na razie brak danych: {s}.', cards: 'Karty', mastered: 'opanowane',
  err: 'Coś poszło nie tak. Nawigacja działa dalej.', offline: 'Brak połączenia: spróbuję ponownie.', lt: 'Sprawdzanie pisowni: LanguageTool'
 }};
-const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const TV = { tab: 'add', f: 'all', q: '', n: 40, sheet: null, rf: 'none', ru: '', ri: 0, rec: null, form: {}, lt: null, queue: [], qerr: 0 };
 
 /* ---- datos */

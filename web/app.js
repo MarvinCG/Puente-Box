@@ -25,8 +25,8 @@ es: {
  ui: 'Idioma de la app', uiFixed: 'Al enseñar, la app va en tu idioma.',
  roles: 'Tus roles', r_learn: 'aprende', r_teach: 'enseña', c_pl: 'polaco', c_tico: 'español tico',
  sync: 'Sincronización', syncing: 'Sincronizando…', syncLast: 'Última sincronización: {t}', syncNever: 'nunca', syncNow: 'Sincronizar ahora',
- syncOn: 'Conectado como {p}', devices: 'Dispositivos: {n}',
- now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', days: 'hace {n} días',
+ syncOn: 'Conectado como {p}', devices: 'Dispositivos: {n}', devSee: 'Ver dispositivos', devT: 'Dispositivos conectados', devSub: 'Cada navegador y la app instalada cuentan aparte: en el iPad, Safari y la app de la pantalla de inicio son dos. Quitar uno lo borra de esta lista y de los recordatorios; su progreso ya está guardado. Si vuelves a abrir Puente Box en ese dispositivo, aparece otra vez.', devThis: 'Este dispositivo', devSeen: 'Último uso: {t}', devRen: 'Renombrar', devDel: 'Quitar', devSave: 'Guardar', devOld: 'Quitar los que no se usan hace más de 30 días ({n})', devGone: 'Quitado de la lista.', devApp: 'app instalada', devNamePh: 'Por ejemplo: iPad de la sala', devNameL: 'Nombre del dispositivo',
+ now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', days: 'hace {n} días', days_1: 'hace {n} día',
  e_token: 'GitHub rechazó el token. Puede que haya vencido o se haya revocado.', e_forbidden: 'El token no tiene permiso para ese repo (Contents: lectura y escritura).',
  e_repo: 'No se encontró el repo, o el token no tiene acceso a él.', e_offline: 'Sin conexión. Se sincroniza al volver.', e_conflict: 'Otro dispositivo escribió al mismo tiempo. Se reintentará.',
  e_profile: 'Ese perfil no existe en profiles.json.', e_noinit: 'El repo de datos todavía no está preparado. Aarón debe prepararlo primero.', e_public: 'El repo de datos es público. Hazlo privado antes de seguir.', e_other: 'Algo salió mal: {e}',
@@ -59,8 +59,8 @@ pl: {
  ui: 'Język aplikacji', uiFixed: 'Gdy uczysz, aplikacja jest w twoim języku.',
  roles: 'Twoje role', r_learn: 'uczy się', r_teach: 'uczy', c_pl: 'polski', c_tico: 'hiszpański z Kostaryki',
  sync: 'Synchronizacja', syncing: 'Synchronizuję…', syncLast: 'Ostatnia synchronizacja: {t}', syncNever: 'nigdy', syncNow: 'Synchronizuj teraz',
- syncOn: 'Połączono jako {p}', devices: 'Urządzenia: {n}',
- now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', days: '{n} dni temu',
+ syncOn: 'Połączono jako {p}', devices: 'Urządzenia: {n}', devSee: 'Pokaż urządzenia', devT: 'Połączone urządzenia', devSub: 'Każda przeglądarka i zainstalowana aplikacja liczą się osobno: na iPadzie Safari i aplikacja z ekranu początkowego to dwa urządzenia. Usunięcie urządzenia usuwa je z tej listy i z przypomnień; jego postępy są już zapisane. Jeśli znów otworzysz Puente Box na tym urządzeniu, pojawi się ponownie.', devThis: 'To urządzenie', devSeen: 'Ostatnio używane: {t}', devRen: 'Zmień nazwę', devDel: 'Usuń', devSave: 'Zapisz', devOld: 'Usuń nieużywane od ponad 30 dni ({n})', devGone: 'Usunięto z listy.', devApp: 'aplikacja', devNamePh: 'Na przykład: iPad w salonie', devNameL: 'Nazwa urządzenia',
+ now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', days: '{n} dni temu', days_1: '{n} dzień temu',
  e_token: 'GitHub odrzucił token. Mógł wygasnąć albo zostać unieważniony.', e_forbidden: 'Token nie ma uprawnień do tego repozytorium (Contents: odczyt i zapis).',
  e_repo: 'Nie znaleziono repozytorium albo token nie ma do niego dostępu.', e_offline: 'Brak połączenia. Synchronizacja nastąpi po powrocie.', e_conflict: 'Inne urządzenie zapisało w tym samym czasie. Spróbuję ponownie.',
  e_profile: 'Tego profilu nie ma w profiles.json.', e_noinit: 'Repozytorium danych nie jest jeszcze przygotowane. Najpierw musi to zrobić Aarón.', e_public: 'Repozytorium danych jest publiczne. Zmień je na prywatne.', e_other: 'Coś poszło nie tak: {e}',
@@ -112,7 +112,7 @@ function lang() {
   if (o && o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; }
   return nat;
 }
-const t = (k, p) => { let s = (T[lang()] || T.es)[k]; if (s == null) s = T.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = T[lang()] || T.es; let s = (p && p.n != null && D[k + PBF(lang(), p.n)]) || D[k]; if (s == null) s = T.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 
 /* ------------------------------------------------------------ dibujos */
@@ -189,8 +189,8 @@ function profileHTML(o) {
 }
 function syncCard() {
   const c = PBSync.conf(), st = PBSync.state, m = me(); if (!c) return '';
-  const nd = Object.keys(S.devs || {}).length;
-  return `<div class="card" id="synccard"><h2>🔄 ${esc(t('sync'))}</h2><div class="kv"><span>${esc(t('syncOn', { p: m ? m.name : c.p }))}</span><span>${esc(t('devices', { n: nd }))}</span></div>
+  const nd = devList().length;
+  return `<div class="card" id="synccard"><h2>🔄 ${esc(t('sync'))}</h2><div class="kv"><span>${esc(t('syncOn', { p: m ? m.name : c.p }))}</span><button class="lnk" data-a="devs" id="devsee">${esc(t('devices', { n: nd }))} · ${esc(t('devSee'))}</button></div>
    <div class="small">${st.running ? esc(t('syncing')) : esc(t('syncLast', { t: st.last ? ago(st.last) : t('syncNever') }))}</div>
    ${st.err ? `<div class="fb ${st.err === 'offline' ? 'amb' : 'bad'} mt small">${errMsg(st.err)}</div>` : ''}
    <button class="btn s sm mt" data-a="syncnow">${esc(t('syncNow'))}</button></div>`;
@@ -214,6 +214,7 @@ function sheetHTML() {
   } else if (s.k === 'out') {
     b = `<h3>${esc(t('outQ'))}</h3><p class="small">${esc(t('outSub'))}</p><div class="btns two"><button class="btn s" data-a="close">${esc(t('cancel'))}</button><button class="btn bad" data-a="outyes">${esc(t('outYes'))}</button></div>`;
   } else if (s.k === 'setup') b = setupHTML(s);
+  else if (s.k === 'devs') b = devsHTML(s);
   return `<div class="ov" data-a="close" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="close">${esc(t('close'))}</button></div></div>`;
 }
 function setupHTML(s) {
@@ -253,7 +254,8 @@ function render() {
   app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
   /* cuatro partes (barra, vista, pestañas, hoja): solo se reemplaza la que cambió */
   const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
-  if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="slot"></div><div id="s-main" class="slot"></div><div id="s-nav" class="slot"></div><div id="s-sheet" class="slot"></div>';
+  app.classList.toggle('shell', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
+  if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';
   ['s-top', 's-main', 's-nav', 's-sheet'].forEach((id, i) => { if (render.parts && render.parts[i] === parts[i] && i !== 1) return; document.getElementById(id).innerHTML = parts[i]; });
   render.parts = parts;
   for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
@@ -295,6 +297,11 @@ const A = {
   close: () => { V.sheet = null; render(); },
   ui: d => { const o = curOpt(); if (!o || o.r !== 'learn') return; L.uiL[o.c] = d.v === 'pl' ? 'pl' : 'es'; saveL(); render(); },
   syncnow: () => PBSync.run('manual'),
+  devs: () => { V.sheet = { k: 'devs' }; render(); },
+  devren: d => { if (V.sheet && V.sheet.k === 'devs') { V.sheet.ren = d.v || null; render(); const i = $('#dvname'); if (i) { i.focus(); i.select(); } } },
+  devrensave: d => { const i = $('#dvname'), v = i ? i.value.trim().slice(0, 40) : '', cur = S.devs[d.v]; if (!cur) return; const o = Object.assign({}, cur, { t: Date.now() }); if (v && v !== devLabel(Object.assign({}, cur, { nm: '' }))) o.nm = v; else delete o.nm; S.devs[d.v] = o; saveS(); PBSync.soon(); V.sheet.ren = null; render(); },
+  devdel: d => { dropDevs([d.v]); render(); toast(t('devGone')); },
+  devold: () => { dropDevs(devList().filter(x => x.id !== S.dev && Date.now() - devSeen(x) > 30 * DAY_MS).map(x => x.id)); render(); toast(t('devGone')); },
   theme: d => { L.theme = d.v === 'light' || d.v === 'dark' ? d.v : 'auto'; saveL(); applyTheme(); render(); },
   out: () => { V.sheet = { k: 'out' }; render(); },
   outyes: () => { if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
@@ -344,6 +351,33 @@ function back() {
   if (V.tab !== 'course') { V.tab = 'course'; render(); return true; } return false;
 }
 function deviceName() { const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'web'; }
+/* navegador o app instalada: así se distinguen, por ejemplo, Safari y la app del iPad */
+function browserName() { if (standalone()) return 'app'; const u = navigator.userAgent; return /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /OPR\//.test(u) ? 'Opera' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : ''; }
+/* devs: { id: { n: sistema, b: navegador, nm: nombre elegido, seen: último uso, t: último cambio (gana el más reciente), del: quitado } } */
+const DAY_MS = 864e5;
+function touchDev(force) {
+  const cur = S.devs[S.dev] || {}, now = Date.now(), b = browserName();
+  if (!force && !cur.del && cur.seen && now - cur.seen < 6 * 36e5 && cur.b === b) return false;
+  const o = { n: deviceName(), b, seen: now, t: now }; if (cur.nm) o.nm = cur.nm;
+  S.devs[S.dev] = o; saveS(); return true;
+}
+const devSeen = d => d.seen || d.t || 0;
+const devLabel = d => d.nm || [d.n || 'web', d.b === 'app' ? t('devApp') : d.b].filter(Boolean).join(' · ');
+const devList = () => Object.keys(S.devs || {}).filter(k => S.devs[k] && !S.devs[k].del).map(k => Object.assign({ id: k }, S.devs[k])).sort((a, b) => (b.id === S.dev) - (a.id === S.dev) || devSeen(b) - devSeen(a));
+function devsHTML(s) {
+  const L0 = devList(), old = L0.filter(d => d.id !== S.dev && Date.now() - devSeen(d) > 30 * DAY_MS);
+  const row = d => s.ren === d.id
+    ? `<div class="dvrow"><label class="small" for="dvname">${esc(t('devNameL'))}</label><input class="field" id="dvname" maxlength="40" value="${esc(d.nm || devLabel(d))}" placeholder="${esc(t('devNamePh'))}"><div class="btns two"><button class="btn s sm" data-a="devren" data-v="">${esc(t('cancel'))}</button><button class="btn sm" data-a="devrensave" data-v="${esc(d.id)}">${esc(t('devSave'))}</button></div></div>`
+    : `<div class="dvrow"><div class="dvt"><b>${esc(devLabel(d))}</b><small>${d.id === S.dev ? esc(t('devThis')) : esc(t('devSeen', { t: ago(devSeen(d)) }))}</small></div>
+       <button class="btn s sm" data-a="devren" data-v="${esc(d.id)}" aria-label="${esc(t('devRen') + ': ' + devLabel(d))}">${esc(t('devRen'))}</button>${d.id === S.dev ? '' : `<button class="btn bad sm" data-a="devdel" data-v="${esc(d.id)}" aria-label="${esc(t('devDel') + ': ' + devLabel(d))}">${esc(t('devDel'))}</button>`}</div>`;
+  return `<h3>📱 ${esc(t('devT'))}</h3><p class="small">${esc(t('devSub'))}</p><div class="dvlist" id="dvlist">${L0.map(row).join('')}</div>
+    ${old.length ? `<button class="btn s sm mt" data-a="devold">${esc(t('devOld', { n: old.length }))}</button>` : ''}`;
+}
+function dropDevs(ids) {
+  const now = Date.now();
+  ids.forEach(id => { const d = S.devs[id]; if (d && id !== S.dev) S.devs[id] = Object.assign({}, d, { del: 1, t: now }); });
+  saveS(); PBSync.soon(); if (window.Push) Push.dropDevs(ids);
+}
 function boot() {
   applyTheme();
   const app = $('#app');
@@ -360,7 +394,8 @@ function boot() {
     if (ev.key === 'Escape') { back(); ev.preventDefault(); return; }
     if (window.Learn && curOpt() && curOpt().r === 'learn' && !V.sheet && Learn.key(ev)) ev.preventDefault();
   });
-  S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
+  touchDev(true);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && PBSync.conf() && touchDev()) PBSync.soon(); });
   const ctx = {
     S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
     lang, render, toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
@@ -388,7 +423,7 @@ function boot() {
     bind: (p, repo) => {
       if (S.p === p && S.repo === repo) return;
       if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
-      S.p = p; S.repo = repo; S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
+      S.p = p; S.repo = repo; touchDev(true);
     },
     device: deviceName,
     day: today,

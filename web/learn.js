@@ -20,11 +20,11 @@ es: {
  path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil', social: 'Juntos',
  unit: 'Unidad', game: 'Juego de la unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
- goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
+ goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
  qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…',
  right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
- sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', perfect: '¡Perfecta, sin errores!',
+ sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', sumNew_1: '{n} nueva', perfect: '¡Perfecta, sin errores!',
  rvTitle: 'Repaso espaciado', rvDue: '{n} para repasar hoy', rvNone: 'Nada pendiente hoy. ¡Al día!', rvStart: 'Repasar ahora', rvShow: 'Mostrar respuesta', rvAgain: 'Otra vez', rvGood: 'Bien', rvEasy: 'Fácil',
  rvNow: 'hoy', rv1: 'mañana', rvN: 'en {n} días', boxes: 'Tus cajas', box: 'Caja {n}', boxNew: 'Sin empezar', mastered: 'Dominadas',
  favSub: 'Tus frases guardadas, para repasarlas sin buscarlas.', favEmpty: 'Todavía no tienes favoritas. Toca ☆ en una frase para guardarla.', favRev: 'Repasar favoritas', favOn: 'Guardar en favoritas', favOff: 'Quitar de favoritas',
@@ -38,15 +38,15 @@ es: {
  settings: 'Ajustes de estudio', goalSet: 'Meta diaria (XP)', xmSet: 'Tema navideño', xmAuto: 'Auto (1 dic – 6 ene)', xmOn: 'Siempre', xmOff: 'No',
  offline: 'Sin conexión', dlAll: 'Descargar todo el audio', dlAllSub: '{n} de {m} grabaciones en este dispositivo. El audio generado se guarda al escucharlo o al descargar.', dlOn: 'Descargando…', dlDone: 'Todo el audio está en este dispositivo.',
  ach: 'Logros', achNew: '¡Logro nuevo: {n}!', ach_les1: 'Primera lección', ach_les10: '10 lecciones', ach_unit1: 'Primera unidad completa', ach_d7: '7 días seguidos', ach_d30: '30 días seguidos', ach_fav10: '10 favoritas', ach_w100: '100 frases empezadas', ach_perf: 'Lección perfecta',
- secRoute: 'Tu ruta', items: '{n} frases', dlLines: '{n} líneas', xmT: 'Navidad en dos países', xmSub: 'Costa Rica 🇨🇷 y Polonia 🇵🇱: cada día, una tradición de cada lado.', xmHello: '¡Feliz Navidad! · Wesołych Świąt!',
- xmLeft: 'Faltan {n} días para Nochebuena (Wigilia)', xmLeft1: 'Mañana es Nochebuena (Wigilia)', xmEve: '¡Hoy es Nochebuena y Wigilia!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Faltan {n} días para Año Nuevo', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Las fiestas siguen hasta el 6 de enero (Trzech Króli).', xmPrev: 'Tradición anterior', xmNext: 'Tradición siguiente',
+ secRoute: 'Tu ruta', items: '{n} frases', items_1: '{n} frase', dlLines: '{n} líneas', dlLines_1: '{n} línea', xmT: 'Navidad en dos países', xmSub: 'Costa Rica 🇨🇷 y Polonia 🇵🇱: cada día, una tradición de cada lado.', xmHello: '¡Feliz Navidad! · Wesołych Świąt!',
+ xmLeft: 'Faltan {n} días para Nochebuena (Wigilia)', xmLeft_1: 'Falta {n} día para Nochebuena (Wigilia)', xmLeft1: 'Mañana es Nochebuena (Wigilia)', xmEve: '¡Hoy es Nochebuena y Wigilia!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Faltan {n} días para Año Nuevo', xmNY_1: 'Falta {n} día para Año Nuevo', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Las fiestas siguen hasta el 6 de enero (Trzech Króli).', xmPrev: 'Tradición anterior', xmNext: 'Tradición siguiente',
  err: 'Algo salió mal. La navegación sigue.', keys: 'Teclado: 1–4 elegir · Enter continuar · Espacio escuchar · Esc volver'
 },
 pl: {
  path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil', social: 'Razem',
  unit: 'Dział', game: 'Gra działu', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
- goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
+ goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
  qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…',
  right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
@@ -65,10 +65,10 @@ pl: {
  offline: 'Bez połączenia', dlAll: 'Pobierz wszystkie nagrania', dlAllSub: '{n} z {m} nagrań na tym urządzeniu. Głos syntetyczny zapisuje się po odsłuchaniu lub pobraniu.', dlOn: 'Pobieram…', dlDone: 'Wszystkie nagrania są na tym urządzeniu.',
  ach: 'Osiągnięcia', achNew: 'Nowe osiągnięcie: {n}!', ach_les1: 'Pierwsza lekcja', ach_les10: '10 lekcji', ach_unit1: 'Pierwszy cały dział', ach_d7: '7 dni z rzędu', ach_d30: '30 dni z rzędu', ach_fav10: '10 ulubionych', ach_w100: '100 rozpoczętych zwrotów', ach_perf: 'Idealna lekcja',
  secRoute: 'Twoja ścieżka', items: 'zwroty: {n}', dlLines: 'kwestie: {n}', xmT: 'Święta w dwóch krajach', xmSub: 'Kostaryka 🇨🇷 i Polska 🇵🇱: codziennie jedna tradycja z każdej strony.', xmHello: '¡Feliz Navidad! · Wesołych Świąt!',
- xmLeft: 'Do Wigilii (Nochebuena) zostało {n} dni', xmLeft1: 'Jutro Wigilia (Nochebuena)', xmEve: 'Dziś Wigilia i Nochebuena!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Do Nowego Roku zostało {n} dni', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Święta trwają do 6 stycznia (Trzech Króli).', xmPrev: 'Poprzednia tradycja', xmNext: 'Następna tradycja',
+ xmLeft: 'Do Wigilii (Nochebuena) zostało {n} dni', xmLeft_1: 'Do Wigilii (Nochebuena) został {n} dzień', xmLeft1: 'Jutro Wigilia (Nochebuena)', xmEve: 'Dziś Wigilia i Nochebuena!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Do Nowego Roku zostało {n} dni', xmNY_1: 'Do Nowego Roku został {n} dzień', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Święta trwają do 6 stycznia (Trzech Króli).', xmPrev: 'Poprzednia tradycja', xmNext: 'Następna tradycja',
  err: 'Coś poszło nie tak. Nawigacja działa dalej.', keys: 'Klawiatura: 1–4 wybór · Enter dalej · Spacja posłuchaj · Esc wstecz'
 }};
-const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 
 /* ------------------------------------------------------------ tema navideño (copiado de Tico Box, mismos 14 pares) */
 const XMAS = [
@@ -436,7 +436,7 @@ const playBtns = (c, k) => hasAudio(c, k)
 const voiceTag = (c, k) => { const s = voiceSrc(c, k); return !s ? '' : s.kind === 'tutor' ? `<span class="tag tv">🎙️ ${esc(t('tutorVoice', { n: tutorName(c) }))}</span>` : `<span class="tag gv">🤖 ${esc(t('genVoice'))}</span>`; };
 function ring(x, g) {
   const p = Math.min(1, x / g), r = 30, L = 2 * Math.PI * r;
-  return `<svg class="ring" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="#ffd447" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(L * p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${Math.round(p * 100)}%</text></svg>`;
+  return `<svg class="hring" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="#ffd447" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(L * p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${Math.round(p * 100)}%</text></svg>`;
 }
 function unitName(c, u) { return u[X.lang()] || u.es; }
 

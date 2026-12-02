@@ -25,7 +25,7 @@ pl: {
  days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], o_learn: 'Nauka: {c}', o_teach: 'Uczenie: {c}', c_pl: 'polski', c_tico: 'hiszpański', last: 'Ostatnie zaplanowane wysłanie: {t}', lastOld: '⚠️ Zadanie przypomnień nie działa od {t}. GitHub wyłącza je po 60 dniach bez aktywności w repozytorium: wejdź w Actions › „Recordatorios” i włącz je.', lastNever: 'Zadanie przypomnień jeszcze nie działało.',
  keyT: 'Klucze przypomnień', keySub: 'Robi się to raz. Klucz publiczny zapisuje się w repozytorium danych; prywatny trafia TYLKO do GitHub Secrets repozytorium aplikacji.', keyGen: 'Wygeneruj klucze', keyHave: 'Klucze gotowe (publiczny zapisany).', keyPriv: 'Klucz prywatny: skopiuj go teraz do GitHub › Puente-Box › Settings › Secrets and variables › Actions › „New repository secret” pod nazwą VAPID_PRIVATE. Nie pokaże się ponownie.', keyTok: 'Dodaj też sekret DATA_TOKEN z tym samym tokenem repozytorium danych.', copy: 'Kopiuj', copied: 'Skopiowano', keyRegen: 'Wygeneruj nowe klucze (trzeba będzie ponownie włączyć przypomnienia)'
 }};
-const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const PV = { data: null, vapid: undefined, state: null, msg: '', priv: '' };
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
@@ -107,5 +107,9 @@ async function change(ev) {
   if (el.id === 'ppause') { await save(x => { x.pause = el.checked; }); X.toast(t('saved')); return true; }
   return false;
 }
-window.Push = { init(ctx) { X = ctx; }, card, A, change, PV, reload: () => { PV.data = null; } };
+/* al quitar dispositivos de la lista, también dejan de recibir recordatorios */
+async function dropDevs(ids) {
+  try { const d = await PBSync.readJSON(path()); if (!d || !(d.subs || []).some(s => ids.indexOf(s.dev) >= 0)) return; await save(x => { x.subs = (x.subs || []).filter(s => ids.indexOf(s.dev) < 0); }); } catch (e) { console.warn(e); }
+}
+window.Push = { init(ctx) { X = ctx; }, card, A, change, PV, dropDevs, reload: () => { PV.data = null; } };
 })();

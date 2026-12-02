@@ -10,6 +10,8 @@
      courses/<pl|tico>/words.json, edits.json, voice.json (+ voice/*.mp3), img.json (+ img/*.jpg), asks.json
      social/duels.json, challenges.json, reactions.json
      push/<perfil>.json               suscripciones de Web Push y horarios de recordatorio */
+/* singular y plural: «_1» para 1; en polaco «_few» para 2-4 (salvo 12-14) */
+window.PBF = (lg, n) => { n = Number(n); if (!isFinite(n)) return ''; if (n === 1) return '_1'; const a = n % 10, b = n % 100; return lg === 'pl' && a >= 2 && a <= 4 && (b < 12 || b > 14) ? '_few' : ''; };
 (function () {
 'use strict';
 const KEY = 'puente.sync', LAST = 'puente.synclast', ETAGS = 'puente.etags', SUM = 'puente.sumlast';

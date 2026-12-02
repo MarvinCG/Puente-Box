@@ -10,7 +10,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LT = {
 es: {
- games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos',
+ games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
  g_mem: 'Emparejar', g_listen: 'Escucha y elige', g_blitz: 'Contrarreloj', g_order: 'Ordena la frase', g_reg_pl: '¿Formal o informal?', g_reg_tico: '¿Se lo dirías a la suegra?', g_spell: 'Deletrear', g_dict: 'Dictado', g_trad_pl: 'Polaco ↔ español', g_trad_tico: 'Tico ↔ neutro', g_uvt: '¿Usted, vos o tú?', g_cloze: 'Completa el diálogo', g_dir: 'Direcciones a la tica',
  d_mem: 'Une cada frase con su significado.', d_listen: 'Escucha y elige qué significa.', d_blitz: '60 segundos: todas las que puedas.', d_order: 'Toca las palabras en orden.', d_reg: 'Elige el registro de cada frase.', d_spell: 'Escribe la frase letra por letra.', d_dict: 'Escucha y escribe.', d_trad: 'Traduce en los dos sentidos.', d_uvt: 'Elige el tratamiento que va.', d_cloze: 'Elige la palabra que falta.', d_dir: '¿Qué te están indicando?',
  r_F: 'formal', r_N: 'neutral', r_I: 'informal', r_C: 'coloquial', typeHere: 'Escribe aquí…', unitGame: 'Juego de la unidad'
@@ -21,7 +21,7 @@ pl: {
  d_mem: 'Połącz zwrot ze znaczeniem.', d_listen: 'Posłuchaj i wybierz znaczenie.', d_blitz: '60 sekund: ile zdążysz.', d_order: 'Dotykaj słów po kolei.', d_reg: 'Wybierz rejestr zwrotu.', d_spell: 'Napisz zwrot litera po literze.', d_dict: 'Posłuchaj i napisz.', d_trad: 'Tłumacz w obie strony.', d_uvt: 'Wybierz właściwą formę zwracania się.', d_cloze: 'Wybierz brakujące słowo.', d_dir: 'Co ci wskazują?',
  r_F: 'formalny', r_N: 'neutralny', r_I: 'nieformalny', r_C: 'potoczny', typeHere: 'Pisz tutaj…', unitGame: 'Gra działu'
 }};
-const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const GV = { g: null };
 /* ---- temporizadores del juego actual: se cancelan todos al salir */
 const T = { ids: new Set() };

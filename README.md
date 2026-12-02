@@ -86,7 +86,7 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0, F1 y F2) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F8) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 
