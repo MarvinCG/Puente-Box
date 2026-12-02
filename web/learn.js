@@ -1,0 +1,693 @@
+(function () {
+'use strict';
+/* Puente Box — aprender (Fase 2). Ruta por niveles, lecciones con ejercicios, repaso espaciado único, favoritas,
+   frases (ocultar, editar, eliminar, «Pregunta al tutor»), diálogos, XP, meta diaria, racha con protector y logros.
+   Lo mejor de Polski Box (ejercicios, caja) y de Tico Box (ficha con Otra vez / Bien / Fácil, favoritas, tema navideño).
+   Voces: curso polaco → la profesora primero y, donde no grabó, la voz generada; curso tico → solo la voz de Aarón. */
+let X = null;   // contexto de la app: S(), save(), lang(), render(), toast(), me(), today(), dev(), L(), saveL()
+const INT = [0, 1, 2, 4, 8, 16, 32];   // días de espera por caja (0–6)
+const SIZE_REVIEW = 20, FAV_MAX = 40, UNIT_REV = 10;
+const XP = { ok: 1, lesson: 10, perfect: 5, review: 5, dialog: 10 };
+const GOALS = [10, 20, 30, 50];
+const ME_SPK = { pl: ['Tú'], tico: ['Yo'] };
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ------------------------------------------------------------ textos (nada en inglés) */
+const LT = {
+es: {
+ path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil',
+ unit: 'Unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
+ start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
+ goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
+ curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
+ qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…',
+ right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
+ sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', perfect: '¡Perfecta, sin errores!',
+ rvTitle: 'Repaso espaciado', rvDue: '{n} para repasar hoy', rvNone: 'Nada pendiente hoy. ¡Al día!', rvStart: 'Repasar ahora', rvShow: 'Mostrar respuesta', rvAgain: 'Otra vez', rvGood: 'Bien', rvEasy: 'Fácil',
+ rvNow: 'hoy', rv1: 'mañana', rvN: 'en {n} días', boxes: 'Tus cajas', box: 'Caja {n}', boxNew: 'Sin empezar', mastered: 'Dominadas',
+ favSub: 'Tus frases guardadas, para repasarlas sin buscarlas.', favEmpty: 'Todavía no tienes favoritas. Toca ☆ en una frase para guardarla.', favRev: 'Repasar favoritas', favOn: 'Guardar en favoritas', favOff: 'Quitar de favoritas',
+ search: 'Busca una frase o su traducción…', noRes: 'No se encontró nada.', more: 'Mostrar más', all: 'Todas', hidden: 'Quitadas', hiddenSub: 'No aparecen en las lecciones ni en el repaso.',
+ listen: 'Escuchar', slow: 'Lenta', noVoice: 'sin voz todavía', tutorVoice: 'voz de {n}', genVoice: 'voz generada', playDl: 'Escuchar el diálogo', rolePlay: 'Juego de roles', rpSay: 'Tu turno: dilo en voz alta', rpShow: 'Mostrar y escuchar', rpNext: 'Siguiente',
+ note: 'Nota', example: 'Ejemplo', zone: 'Zona', reg: 'Registro', neu: 'Español neutro', pol: 'Polaco', esp: 'Español', status: 'Estado', stNew: 'sin empezar', stBox: 'caja {n} · repaso {d}',
+ hide: 'Quitar de mi estudio', unhide: 'Volver a estudiarla', hidToast: 'Quitada. La encuentras en Frases › Quitadas.', unhidToast: 'Volvió a tu estudio.', edit: 'Modificar', editSub: 'Cámbiala a tu gusto. Si cambias el texto, la grabación deja de sonar hasta que el tutor la grabe de nuevo.',
+ save: 'Guardar', saved: 'Cambios guardados.', restore: 'Volver al original', restored: 'Se restauró el original.', edited: 'modificada', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delToast: 'Eliminada.', cancel: 'Cancelar',
+ ask: 'Pregunta al tutor', askPh: 'Escribe tu pregunta…', askSend: 'Enviar', askSent: 'Pregunta enviada.', asks: 'Tus preguntas', noAnswer: 'sin respuesta todavía', askNeedSync: 'Para preguntar hace falta conexión.',
+ a_tico1: '¿Así se dice en Costa Rica?', a_pl1: '¿Así se dice en Polonia?', a_tr: 'la traducción no calza', a_when: '¿cuándo se usa?', a_audio: 'el audio no coincide',
+ settings: 'Ajustes de estudio', goalSet: 'Meta diaria (XP)', xmSet: 'Tema navideño', xmAuto: 'Auto (1 dic – 6 ene)', xmOn: 'Siempre', xmOff: 'No',
+ offline: 'Sin conexión', dlAll: 'Descargar todo el audio', dlAllSub: '{n} de {m} grabaciones en este dispositivo. El audio generado se guarda al escucharlo o al descargar.', dlOn: 'Descargando…', dlDone: 'Todo el audio está en este dispositivo.',
+ ach: 'Logros', achNew: '¡Logro nuevo: {n}!', ach_les1: 'Primera lección', ach_les10: '10 lecciones', ach_unit1: 'Primera unidad completa', ach_d7: '7 días seguidos', ach_d30: '30 días seguidos', ach_fav10: '10 favoritas', ach_w100: '100 frases empezadas', ach_perf: 'Lección perfecta',
+ secRoute: 'Tu ruta', items: '{n} frases', dlLines: '{n} líneas', xmT: 'Navidad en dos países', xmSub: 'Costa Rica 🇨🇷 y Polonia 🇵🇱: cada día, una tradición de cada lado.', xmHello: '¡Feliz Navidad! · Wesołych Świąt!',
+ xmLeft: 'Faltan {n} días para Nochebuena (Wigilia)', xmLeft1: 'Mañana es Nochebuena (Wigilia)', xmEve: '¡Hoy es Nochebuena y Wigilia!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Faltan {n} días para Año Nuevo', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Las fiestas siguen hasta el 6 de enero (Trzech Króli).', xmPrev: 'Tradición anterior', xmNext: 'Tradición siguiente',
+ err: 'Algo salió mal. La navegación sigue.', keys: 'Teclado: 1–4 elegir · Enter continuar · Espacio escuchar · Esc volver'
+},
+pl: {
+ path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil',
+ unit: 'Dział', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
+ start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
+ goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
+ curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
+ qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…',
+ right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
+ sumTitle: 'Lekcja skończona!', sumRev: 'Powtórka skończona!', sumDl: 'Dialog skończony!', sumXp: '+{x} XP', sumAcc: '{p}% dobrych odpowiedzi', sumNew: 'nowe: {n}', perfect: 'Idealnie, bez błędów!',
+ rvTitle: 'Powtórki', rvDue: '{n} do powtórki dzisiaj', rvNone: 'Na dziś nic. Jesteś na bieżąco!', rvStart: 'Powtarzaj teraz', rvShow: 'Pokaż odpowiedź', rvAgain: 'Jeszcze raz', rvGood: 'Dobrze', rvEasy: 'Łatwe',
+ rvNow: 'dziś', rv1: 'jutro', rvN: 'za {n} dni', boxes: 'Twoje przegródki', box: 'Przegródka {n}', boxNew: 'Nierozpoczęte', mastered: 'Opanowane',
+ favSub: 'Twoje zapisane zwroty, do powtórki bez szukania.', favEmpty: 'Nie masz jeszcze ulubionych. Dotknij ☆ przy zwrocie, aby go zapisać.', favRev: 'Powtórz ulubione', favOn: 'Dodaj do ulubionych', favOff: 'Usuń z ulubionych',
+ search: 'Szukaj zwrotu lub tłumaczenia…', noRes: 'Nic nie znaleziono.', more: 'Pokaż więcej', all: 'Wszystkie', hidden: 'Usunięte', hiddenSub: 'Nie pojawiają się w lekcjach ani w powtórkach.',
+ listen: 'Posłuchaj', slow: 'Wolno', noVoice: 'jeszcze bez nagrania', tutorVoice: 'głos: {n}', genVoice: 'głos syntetyczny', playDl: 'Odtwórz dialog', rolePlay: 'Odgrywanie ról', rpSay: 'Twoja kolej: powiedz to na głos', rpShow: 'Pokaż i posłuchaj', rpNext: 'Dalej',
+ note: 'Uwaga', example: 'Przykład', zone: 'Region', reg: 'Rejestr', neu: 'Neutralny hiszpański', pol: 'Po polsku', esp: 'Po hiszpańsku', status: 'Stan', stNew: 'nierozpoczęte', stBox: 'przegródka {n} · powtórka {d}',
+ hide: 'Usuń z mojej nauki', unhide: 'Ucz się znowu', hidToast: 'Usunięto. Znajdziesz je w Zwroty › Usunięte.', unhidToast: 'Wróciło do nauki.', edit: 'Zmień', editSub: 'Zmień po swojemu. Jeśli zmienisz tekst, nagranie przestanie grać, dopóki nauczyciel nie nagra go ponownie.',
+ save: 'Zapisz', saved: 'Zmiany zapisane.', restore: 'Przywróć oryginał', restored: 'Przywrócono oryginał.', edited: 'zmienione', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delToast: 'Usunięto.', cancel: 'Anuluj',
+ ask: 'Zapytaj nauczyciela', askPh: 'Napisz pytanie…', askSend: 'Wyślij', askSent: 'Pytanie wysłane.', asks: 'Twoje pytania', noAnswer: 'jeszcze bez odpowiedzi', askNeedSync: 'Do wysłania pytania potrzebne jest połączenie.',
+ a_tico1: 'Czy tak się mówi w Kostaryce?', a_pl1: 'Czy tak się mówi w Polsce?', a_tr: 'tłumaczenie nie pasuje', a_when: 'kiedy się tego używa?', a_audio: 'nagranie się nie zgadza',
+ settings: 'Ustawienia nauki', goalSet: 'Cel dzienny (XP)', xmSet: 'Motyw świąteczny', xmAuto: 'Auto (1 gru – 6 sty)', xmOn: 'Zawsze', xmOff: 'Nie',
+ offline: 'Bez połączenia', dlAll: 'Pobierz wszystkie nagrania', dlAllSub: '{n} z {m} nagrań na tym urządzeniu. Głos syntetyczny zapisuje się po odsłuchaniu lub pobraniu.', dlOn: 'Pobieram…', dlDone: 'Wszystkie nagrania są na tym urządzeniu.',
+ ach: 'Osiągnięcia', achNew: 'Nowe osiągnięcie: {n}!', ach_les1: 'Pierwsza lekcja', ach_les10: '10 lekcji', ach_unit1: 'Pierwszy cały dział', ach_d7: '7 dni z rzędu', ach_d30: '30 dni z rzędu', ach_fav10: '10 ulubionych', ach_w100: '100 rozpoczętych zwrotów', ach_perf: 'Idealna lekcja',
+ secRoute: 'Twoja ścieżka', items: 'zwroty: {n}', dlLines: 'kwestie: {n}', xmT: 'Święta w dwóch krajach', xmSub: 'Kostaryka 🇨🇷 i Polska 🇵🇱: codziennie jedna tradycja z każdej strony.', xmHello: '¡Feliz Navidad! · Wesołych Świąt!',
+ xmLeft: 'Do Wigilii (Nochebuena) zostało {n} dni', xmLeft1: 'Jutro Wigilia (Nochebuena)', xmEve: 'Dziś Wigilia i Nochebuena!', xmDay: '¡Feliz Navidad! · Wesołych Świąt!', xmNY: 'Do Nowego Roku zostało {n} dni', xmNY0: '¡Feliz Año Nuevo! · Szczęśliwego Nowego Roku!', xmKings: 'Święta trwają do 6 stycznia (Trzech Króli).', xmPrev: 'Poprzednia tradycja', xmNext: 'Następna tradycja',
+ err: 'Coś poszło nie tak. Nawigacja działa dalej.', keys: 'Klawiatura: 1–4 wybór · Enter dalej · Spacja posłuchaj · Esc wstecz'
+}};
+const t = (k, p) => { let s = (LT[X.lang()] || LT.es)[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
+
+/* ------------------------------------------------------------ tema navideño (copiado de Tico Box, mismos 14 pares) */
+const XMAS = [
+  { cr: { w: 'La cena del 24', es: 'Muchas familias cenan tamales o pierna la noche del 24.', pl: 'Wiele rodzin je 24 grudnia wieczorem tamales albo pieczoną wieprzowinę.' }, pl: { w: 'Wigilia', es: 'La cena del 24: se espera la primera estrella, suele haber doce platos sin carne y un lugar libre en la mesa.', pl: 'Kolacja 24 grudnia: czeka się na pierwszą gwiazdkę, zwykle jest dwanaście potraw bez mięsa i wolne miejsce przy stole.' } },
+  { cr: { k: 'e287', es: 'Se hacen en familia, en la tamaleada, y se envuelven en hoja de plátano.', pl: 'Robi się je razem z rodziną (tamaleada) i zawija w liście bananowca.' }, pl: { w: 'Pierogi z kapustą i grzybami', es: 'No faltan en la Wigilia y también se preparan en familia.', pl: 'Nie może ich zabraknąć na Wigilii; też lepi się je razem z rodziną.' } },
+  { cr: { k: 'e291', es: 'Es quien trae los regalos la noche del 24.', pl: 'To on przynosi prezenty w noc z 24 na 25 grudnia.' }, pl: { w: 'Prezenty pod choinką', es: 'Los regalos se abren el 24 después de la cena; según la región los trae Mikołaj, el Gwiazdor o el Aniołek.', pl: 'Prezenty otwiera się 24 grudnia po kolacji; zależnie od regionu przynosi je Mikołaj, Gwiazdor albo Aniołek.' } },
+  { cr: { k: 'e290', es: 'El belén que se arma en la casa.', pl: 'Szopka ustawiana w domu.' }, pl: { w: 'Szopka', es: 'El belén; en Cracovia hay un concurso de belenes muy famoso.', pl: 'W Krakowie odbywa się słynny konkurs szopek.' } },
+  { cr: { k: 'e293', es: 'Bebida de huevo, leche y licor.', pl: 'Napój z jajek, mleka i likieru.' }, pl: { w: 'Kompot z suszu', es: 'Bebida de frutas secas que se toma en la Wigilia.', pl: 'Napój z suszonych owoców, pity w Wigilię.' } },
+  { cr: { k: 'e297', es: 'Desfile nocturno navideño en San José.', pl: 'Nocna świąteczna parada w San José.' }, pl: { w: 'Jarmark bożonarodzeniowy', es: 'Mercado navideño en las plazas de las ciudades.', pl: 'Świąteczny targ na rynkach miast.' } },
+  { cr: { w: 'La misa de gallo', es: 'La misa de la noche del 24.', pl: 'Msza w noc z 24 na 25 grudnia.' }, pl: { w: 'Pasterka', es: 'La misa de medianoche, del 24 al 25.', pl: 'Msza o północy z 24 na 25 grudnia.' } },
+  { cr: { k: 'e295', es: 'Pierna de cerdo al horno para la cena navideña.', pl: 'Pieczony udziec wieprzowy na świąteczną kolację.' }, pl: { w: 'Opłatek', es: 'Antes de la cena de Wigilia se comparte una oblea y se dan buenos deseos.', pl: 'Przed kolacją wigilijną dzieli się opłatkiem i składa życzenia.' } },
+  { cr: { w: 'Los villancicos', es: 'Las canciones de Navidad.', pl: 'Piosenki bożonarodzeniowe.' }, pl: { w: 'Kolędy', es: 'Villancicos tradicionales que se cantan en familia.', pl: 'Tradycyjne pieśni śpiewane razem z rodziną.' } },
+  { cr: { k: 'e296', es: 'Desfile de caballos el 26 de diciembre.', pl: 'Parada koni 26 grudnia.' }, pl: { w: 'Drugi dzień świąt', es: 'El 26 de diciembre también es feriado: se visita a la familia.', pl: '26 grudnia to też dzień wolny: odwiedza się rodzinę.' } },
+  { cr: { k: 'e262', es: 'En diciembre empieza la época seca: sol y viento.', pl: 'W grudniu zaczyna się pora sucha: słońce i wiatr.' }, pl: { w: 'Zima', es: 'Frío, a veces nieve, y oscurece muy temprano por la tarde.', pl: 'Zimno, czasem śnieg, a po południu bardzo wcześnie robi się ciemno.' } },
+  { cr: { k: 'e310', es: 'Fuegos artificiales y petardos de fin de año.', pl: 'Fajerwerki i petardy na koniec roku.' }, pl: { w: 'Sylwester', es: 'La noche del 31: fiesta y fuegos artificiales a medianoche.', pl: 'Noc 31 grudnia: zabawa i fajerwerki o północy.' } },
+  { cr: { k: 'e298', es: 'Feria de fin de año con toros a la tica.', pl: 'Jarmark na koniec roku z «toros a la tica»: ludzie wchodzą na arenę z bykiem, którego się nie zabija.' }, pl: { w: 'Trzech Króli', es: 'El 6 de enero es feriado; en la puerta se escribe con tiza K+M+B y el año.', pl: '6 stycznia to dzień wolny; na drzwiach pisze się kredą K+M+B i rok.' } },
+  { cr: { k: 'e292', es: 'Rezo para guardar el portal, en enero o febrero.', pl: 'Modlitwa przy chowaniu szopki, w styczniu albo lutym.' }, pl: { w: 'Kolęda', es: 'En las semanas después de Navidad, el párroco visita las casas.', pl: 'W tygodniach po świętach ksiądz odwiedza domy.' } }
+];
+const xmasOn = () => { const c = X.L().xmas || 'auto'; if (c === 'on') return true; if (c === 'off') return false; const n = new Date(), m = n.getMonth(), d = n.getDate(); return m === 11 || (m === 0 && d <= 6); };
+function xmCount() {
+  const n = new Date(), y = n.getMonth() === 0 ? n.getFullYear() - 1 : n.getFullYear(), d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  const days = to => Math.round((to - d0) / 864e5), eve = days(new Date(y, 11, 24)), ny = days(new Date(y + 1, 0, 1));
+  return eve > 1 ? t('xmLeft', { n: eve }) : eve === 1 ? t('xmLeft1') : eve === 0 ? t('xmEve') : eve >= -2 ? t('xmDay') : ny > 0 ? t('xmNY', { n: ny }) : ny === 0 ? t('xmNY0') : t('xmKings');
+}
+function xmIdx() { const n = new Date(); if (n.getMonth() === 11 && n.getDate() === 24) return 0; return ((X.today() + (LV.xp || 0)) % XMAS.length + XMAS.length) % XMAS.length; }
+
+/* ------------------------------------------------------------ estado de la vista */
+const LV = { c: null, tab: 'path', sheet: null, sess: null, q: '', wn: 40, wf: 'all', fq: '', xp: 0, dl: false };
+const C = c => (window.COURSES || {})[c];
+const CSOK = new WeakSet();   // cursos ya revisados (se llama muchas veces por pintado)
+function cs(c) {
+  const S = X.S(); S.courses = S.courses || {};
+  const o = S.courses[c] = S.courses[c] || {};
+  if (CSOK.has(o)) return o;
+  ['cards', 'fav', 'hid', 'ed', 'les'].forEach(k => { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; });
+  CSOK.add(o); return o;
+}
+const tOf = x => (x && x.t) || 0;
+const tutorFiles = c => (window.PBSync && PBSync.files(c)) || { edits: null, asks: [] };
+/* ediciones: gana la más nueva entre la del estudiante y la del tutor; «reset» vuelve al original */
+function edOf(c, k) {
+  const a = cs(c).ed[k], b = ((tutorFiles(c).edits || {}).ed || {})[k], e = tOf(b) > tOf(a) ? b : a;
+  if (!e || e.reset) return null;
+  const o = {};
+  ['tx', 'es', 'neu', 'pl', 'n'].forEach(f => { if (e[f] != null && e[f] !== '') o[f] = e[f]; });
+  if (c === 'pl' && e.pl != null && e.tx == null) { o.tx = e.pl; delete o.pl; }   // formato de Polski Box: pl = texto polaco
+  if (e.ne != null && o.n == null) o.n = e.ne;
+  return Object.keys(o).length ? o : null;
+}
+function hidOf(c, k) {   // 0 visible · 1 quitada · 2 eliminada
+  const a = cs(c).hid[k], b = ((tutorFiles(c).edits || {}).hid || {})[k], h = tOf(b) > tOf(a) ? b : a;
+  return !h || !h.h ? 0 : h.x ? 2 : 1;
+}
+function item(c, k) {
+  const base = C(c).items[k]; if (!base) return null;
+  const e = edOf(c, k); return e ? Object.assign({}, base, e, { _ed: 1 }) : base;
+}
+const gloss = (c, it) => c === 'pl' ? it.es : (it.neu || it.pl || '');
+const gloss2 = (c, it) => c === 'tico' ? (it.pl || '') : '';
+const words = c => Object.keys(C(c).items).filter(k => C(c).items[k].t === 'w');
+const live = c => words(c).filter(k => hidOf(c, k) === 0);
+
+/* ------------------------------------------------------------ voz: la del tutor primero; generada solo en el curso polaco */
+function voiceSrc(c, k) {
+  const it = item(c, k); if (!it) return null;
+  const v = window.PBSync && PBSync.voice(c), m = v && v.meta(k);
+  if (m && (!m.tx || m.tx === it.tx)) return { kind: 'tutor' };
+  if (c === 'pl' && C('pl').cfg.voices.indexOf('generated') >= 0 && !(it._ed && it.tx !== C(c).items[k].tx)) return { kind: 'gen', url: 'a/pl/' + k + '.mp3' };
+  return null;
+}
+const hasAudio = (c, k) => !!voiceSrc(c, k);
+let AU = null;
+async function play(c, k, slow) {
+  const s = voiceSrc(c, k); if (!s) return false;
+  let url = s.url;
+  if (s.kind === 'tutor') { const b = await PBSync.voice(c).get(k); if (!b) return false; url = 'data:audio/mpeg;base64,' + b; }
+  try {
+    if (!AU) AU = new Audio();
+    AU.pause(); AU.src = url; AU.playbackRate = slow ? 0.75 : 1;
+    if ('preservesPitch' in AU) AU.preservesPitch = true;
+    await AU.play(); return true;
+  } catch (e) { return false; }
+}
+function stopAudio() { try { AU && AU.pause(); } catch (e) {} }
+function tutorName(c) {
+  const P = X.profiles(); if (!P) return '';
+  for (const id in P.profiles) if ((P.profiles[id].roles || []).some(r => r.c === c && r.r === 'teach')) return P.profiles[id].name;
+  return '';
+}
+
+/* ------------------------------------------------------------ repaso espaciado único (cajas 0–6) */
+function grade(c, k, g) {   // g: 0 otra vez · 1 bien · 2 fácil
+  const d = X.today(), o = Object.assign({}, cs(c).cards[k] || {}), isNew = o.due == null && !o.b;
+  o.b = g === 0 ? 1 : Math.min(6, (o.b || 0) + g);
+  o.due = g === 0 ? d : d + Math.max(1, INT[o.b]);
+  o.r = (o.r || 0) + 1; o.l = d; o.t = Date.now();
+  if (g === 0) o.x = (o.x || 0) + 1; else o.ok = (o.ok || 0) + 1;
+  if (isNew) o.n1 = d;
+  cs(c).cards[k] = o;
+}
+const nextIn = (c, k, g) => { const o = cs(c).cards[k] || {}, b = g === 0 ? 1 : Math.min(6, (o.b || 0) + g), n = g === 0 ? 0 : Math.max(1, INT[b]); return n === 0 ? t('rvNow') : n === 1 ? t('rv1') : t('rvN', { n }); };
+function dueList(c) {
+  const d = X.today(), cards = cs(c).cards;
+  return Object.keys(cards).filter(k => C(c).items[k] && C(c).items[k].t === 'w' && hidOf(c, k) === 0 && (cards[k].due == null ? (cards[k].k ? false : true) : cards[k].due <= d))
+    .sort((a, b) => (cards[a].due || 0) - (cards[b].due || 0) || (cards[a].b || 0) - (cards[b].b || 0));
+}
+
+/* ------------------------------------------------------------ XP, meta, racha con protector, logros */
+function logToday() { const S = X.S(), d = X.today(); S.log = S.log || {}; return S.log[d] || (S.log[d] = { v: 0, xp: 0 }); }
+function addXP(n) { const l = logToday(); l.xp = (l.xp || 0) + n; }
+function allLog() {
+  const S = X.S(), out = {};   // suma de todos los dispositivos, por día
+  const add = lg => { for (const d in (lg || {})) { const x = lg[d] || {}, o = out[d] || (out[d] = { v: 0, xp: 0 }); o.v += x.v || 0; o.xp += x.xp || 0; } };
+  add(S.log); for (const dev in (S.ol || {})) add(S.ol[dev]);
+  return out;
+}
+const goal = () => { const g = Number(X.S().cfg && X.S().cfg.goal); return GOALS.indexOf(g) >= 0 ? g : 20; };
+function xpOn(d) { const a = allLog()[d]; return (a && a.xp) || 0; }
+function active(d, A) { A = A || allLog(); const x = A[d]; return !!x && ((x.v || 0) + (x.xp || 0)) > 0; }
+function streak() {
+  const A = allLog(), used = (X.S().frz && X.S().frz.used) || {}, ok = d => active(d, A) || !!used[d];
+  let d = X.today(), n = 0; if (!active(d, A)) d--; while (ok(d)) { n++; d--; } return n;
+}
+/* protector de racha: se gana uno cada 7 días seguidos (máx. 2); si faltaste días y tienes protectores, se usan */
+function checkFreeze() {
+  const S = X.S(), d = X.today(), A = allLog();
+  const f = S.frz = S.frz || { n: 0, used: {}, got: {}, t: 0 }; f.used = f.used || {}; f.got = f.got || {};
+  let changed = false;
+  if (!active(d - 1, A) && !f.used[d - 1]) {   // ayer no practicó: ¿cuántos días faltó?
+    let g = 0, x = d - 1; while (x > d - 4 && !active(x, A) && !f.used[x]) { g++; x--; }
+    if (g > 0 && g <= (f.n || 0) && (active(x, A) || f.used[x])) { for (let i = 1; i <= g; i++) f.used[d - i] = 1; f.n -= g; changed = true; }
+  }
+  const s = streak(), end = active(d, A) ? d : d - 1;
+  if (s > 0 && s % 7 === 0 && !f.got[end] && active(end, A)) { f.got[end] = 1; f.n = Math.min(2, (f.n || 0) + 1); changed = true; }
+  if (changed) { f.t = Date.now(); X.save(); }
+  return changed;
+}
+const ACH = ['les1', 'les10', 'unit1', 'perf', 'd7', 'd30', 'fav10', 'w100'];
+function checkAch(c, extra) {
+  const S = X.S(); S.ach = S.ach && !Array.isArray(S.ach) ? S.ach : {};
+  const all = X.myLearn().map(x => x.c); let nles = 0, units = 0, favs = 0, started = 0;
+  all.forEach(k => { const o = cs(k); nles += Object.keys(o.les).filter(id => o.les[id].kind === 'learn').length;
+    units += Object.keys(o.les).filter(id => /:rev$/.test(id)).length; favs += Object.keys(o.fav).filter(f => o.fav[f].f).length; started += Object.keys(o.cards).length; });
+  const s = streak(), got = [];
+  const cond = { les1: nles >= 1, les10: nles >= 10, unit1: units >= 1, perf: !!(extra && extra.perfect), d7: s >= 7, d30: s >= 30, fav10: favs >= 10, w100: started >= 100 };
+  ACH.forEach(a => { if (cond[a] && !S.ach[a]) { S.ach[a] = { t: Date.now(), c }; got.push(a); } });
+  got.forEach((a, i) => setTimeout(() => X.toast(t('achNew', { n: t('ach_' + a) })), 600 + i * 1900));
+  return got;
+}
+
+/* ------------------------------------------------------------ ruta: lecciones hechas, abiertas y posición actual */
+function lessons(c) { const out = []; C(c).units.forEach(u => u.levels.forEach(lv => lv.lessons.forEach(l => out.push(Object.assign({ u: u.k, lv: lv.n }, l))))); return out; }
+function lessonDone(c, l) {
+  if (cs(c).les[l.id]) return true;
+  if (l.kind === 'learn') { const its = l.items.filter(k => hidOf(c, k) === 0); return its.length > 0 && its.every(k => cs(c).cards[k]); }   // progreso importado
+  return false;
+}
+function lessonOpen(c, l) {
+  if (lessonDone(c, l)) return true;
+  const u = C(c).units.find(x => x.k === l.u), ls = u.levels.flatMap(lv => lv.lessons), i = ls.findIndex(x => x.id === l.id);
+  if (l.kind === 'learn') return i === 0 || lessonDone(c, ls[i - 1]);
+  return ls.filter(x => x.kind === 'learn').every(x => lessonDone(c, x)) && (l.kind === 'dialog' || ls.filter(x => x.kind === 'dialog').every(x => lessonDone(c, x)));
+}
+function current(c) { const all = lessons(c); return all.find(l => !lessonDone(c, l)) || all[all.length - 1]; }
+function unitPct(c, u) { const ls = u.levels.flatMap(lv => lv.lessons); return Math.round(100 * ls.filter(l => lessonDone(c, l)).length / ls.length); }
+function where(c) {
+  const l = current(c), u = C(c).units.find(x => x.k === l.u);
+  return { l, u, level: l.lv, pct: unitPct(c, u) };
+}
+
+/* ------------------------------------------------------------ sesiones: lección, diálogo, repaso con ficha */
+const norm = s => String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[¡!¿?.,;:…"«»„”“()\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+const fold = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+const alts = tx => String(tx).split(/\s+\/\s+/).map(x => x.trim()).filter(Boolean);
+function checkText(input, tx) {
+  const n = norm(input); if (!n) return 0;
+  for (const a of alts(tx)) { if (norm(a) === n) return 2; }
+  for (const a of alts(tx)) { if (fold(a) === fold(input)) return 1; }   // bien, pero con acentos o letras polacas distintas
+  return 0;
+}
+function distract(c, k, field, n) {
+  const it = item(c, k), val = field(it), pool = live(c).filter(x => x !== k), same = pool.filter(x => C(c).items[x].u === it.u);
+  const pick = []; const seen = new Set([val]);
+  for (const x of shuffle(same).concat(shuffle(pool))) { const v = field(item(c, x)); if (v && !seen.has(v)) { seen.add(v); pick.push(v); if (pick.length >= n) break; } }
+  return shuffle(pick.concat([val]));
+}
+const buildable = tx => !/\//.test(tx) && tx.split(/\s+/).length >= 3 && tx.split(/\s+/).length <= 9;
+function exercise(c, k, round) {
+  const it = item(c, k), au = hasAudio(c, k), g = x => gloss(c, x), tx = x => x.tx;
+  if (round === 1) {
+    if (au && Math.random() < 0.4) return { type: 'listen', k, ans: g(it), opts: distract(c, k, g, 3) };
+    return { type: 'mean', k, ans: g(it), opts: distract(c, k, g, 3) };
+  }
+  const kinds = ['say'];
+  if (buildable(it.tx)) kinds.push('build', 'build');
+  if (it.tx.split(/\s+/).length <= 4) kinds.push('write');
+  if (au && it.tx.split(/\s+/).length <= 6) kinds.push('dict');
+  const type = kinds[Math.floor(Math.random() * kinds.length)];
+  if (type === 'say') return { type, k, ans: it.tx, opts: distract(c, k, tx, 3) };
+  if (type === 'build') { const toks = alts(it.tx)[0].split(/\s+/); const extra = distract(c, k, x => (x.tx.split(/\s+/)[0] || ''), 2).filter(w => toks.indexOf(w) < 0).slice(0, 2); return { type, k, ans: it.tx, toks: shuffle(toks.concat(extra)), pick: [] }; }
+  return { type, k, ans: it.tx };
+}
+function startLesson(c, id) {
+  const l = lessons(c).find(x => x.id === id); if (!l) return;
+  stopAudio();
+  if (l.kind === 'dialog') {
+    const lines = l.items.map(k => C(c).items[k]).filter(Boolean);
+    LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0 };
+  } else {
+    let its = l.items.filter(k => hidOf(c, k) === 0);
+    if (l.kind === 'review') {   // repaso de unidad: primero lo más débil
+      const cards = cs(c).cards; its = shuffle(its).sort((a, b) => ((cards[a] || {}).b || 0) - ((cards[b] || {}).b || 0)).slice(0, UNIT_REV);
+    }
+    const steps = [];
+    its.forEach(k => { if (!cs(c).cards[k] && l.kind === 'learn') steps.push({ type: 'intro', k }); });
+    shuffle(its).forEach(k => steps.push(exercise(c, k, 1)));
+    shuffle(its).forEach(k => steps.push(exercise(c, k, 2)));
+    LV.sess = { kind: l.kind, c, id, steps, i: 0, res: {}, miss: {}, xp: 0, ok: 0, tot: 0, fb: null, items: its };
+  }
+  LV.sheet = null; X.render(); after();
+}
+function startReview(c, list, label) {
+  stopAudio();
+  const ks = (list || dueList(c)).slice(0, label === 'fav' ? FAV_MAX : SIZE_REVIEW);
+  if (!ks.length) return;
+  LV.sess = { kind: 'cards', c, id: label || 'rev', ks, i: 0, shown: false, xp: 0, ok: 0, tot: 0, again: {} };
+  LV.sheet = null; X.render(); after();
+}
+function cur() { const s = LV.sess; return s && s.steps ? s.steps[s.i] : null; }
+/* respuesta a un ejercicio (la misma función para los toques y para las pruebas) */
+function answer(v) {
+  const s = LV.sess, e = cur(); if (!s || !e || s.fb) return;
+  let r = 0;
+  if (e.type === 'mean' || e.type === 'listen' || e.type === 'say') r = v === e.ans ? 2 : 0;
+  else r = checkText(v, e.ans);
+  s.tot++; s.fb = { ok: r > 0, acc: r === 1, v };
+  if (r > 0) { if (!s.miss[e.k + e.type]) { s.ok++; s.xp += XP.ok; addXP(XP.ok); } logToday().v++; s.res[e.k] = s.res[e.k] == null ? true : s.res[e.k]; }
+  else { s.res[e.k] = false; const m = s.miss[e.k + e.type] = (s.miss[e.k + e.type] || 0) + 1; if (m <= 2) s.steps.push(Object.assign({}, e, { pick: [] })); logToday().v++; }
+  X.saveQuiet(); X.render(); after();
+}
+function nextStep() {
+  const s = LV.sess; if (!s) return;
+  s.fb = null; s.i++;
+  if (s.i >= s.steps.length) return finish();
+  X.render(); after();
+}
+function finish() {
+  const s = LV.sess, c = s.c, d = X.today();
+  let extra = {};
+  if (s.kind === 'learn' || s.kind === 'review') {
+    s.items.forEach(k => grade(c, k, s.res[k] === false ? 0 : 1));
+    const perfect = s.items.length > 0 && s.items.every(k => s.res[k] !== false);
+    let bonus = s.kind === 'learn' ? XP.lesson : XP.review; if (perfect) bonus += XP.perfect;
+    addXP(bonus); s.xp += bonus; s.perfect = perfect; extra.perfect = perfect && s.kind === 'learn';
+  } else if (s.kind === 'dialog') { addXP(XP.dialog); s.xp += XP.dialog; }
+  else if (s.kind === 'cards') { addXP(XP.review); s.xp += XP.review; }
+  if (s.kind !== 'cards') { const prev = cs(c).les[s.id] || {}; cs(c).les[s.id] = { d, t: Date.now(), n: (prev.n || 0) + 1, kind: s.kind, best: Math.max(prev.best || 0, s.tot ? Math.round(100 * s.ok / s.tot) : 100) }; }
+  checkFreeze(); s.ach = checkAch(c, extra);
+  s.end = true; X.save(); X.syncNow(); X.render();
+}
+function cardStep(g) {
+  const s = LV.sess, k = s.ks[s.i]; if (!s.shown) return;
+  grade(s.c, k, g); s.tot++; addXP(XP.ok); s.xp += XP.ok; logToday().v++; if (g > 0) s.ok++;
+  if (g === 0 && !s.again[k]) { s.again[k] = 1; s.ks.push(k); }
+  s.i++; s.shown = false; X.saveQuiet();
+  if (s.i >= s.ks.length) return finish();
+  X.render(); after();
+}
+function dialogStep() {
+  const s = LV.sess, ln = s.lines[s.i]; if (!ln) return;
+  const mine = ME_SPK[s.c].indexOf(ln.w) >= 0;
+  if (mine && !s.shown) { s.shown = true; s.tot++; s.ok++; X.render(); play(s.c, ln.k); return; }
+  s.i++; s.shown = false; logToday().v++;
+  if (s.i >= s.lines.length) return finish();
+  X.render(); after();
+}
+async function playDialog(c, keys) {
+  if (LV.dl) { LV.dl = false; stopAudio(); X.render(); return; }
+  LV.dl = true; X.render();
+  for (const k of keys) {
+    if (!LV.dl) break;
+    if (!hasAudio(c, k)) continue;
+    const ok = await play(c, k); if (!ok) continue;
+    await new Promise(r => { const done = () => { AU.removeEventListener('ended', done); r(); }; AU.addEventListener('ended', done); setTimeout(done, 20000); });
+    await new Promise(r => setTimeout(r, 350));
+  }
+  LV.dl = false; X.render();
+}
+/* después de pintar: suena la palabra de los ejercicios de escuchar y de la ficha */
+function after() {
+  const s = LV.sess; if (!s || s.end) return;
+  setTimeout(() => {
+    if (LV.sess !== s) return;
+    if (s.steps) { const e = cur(); if (!e) return; if (!s.fb && (e.type === 'listen' || e.type === 'dict' || e.type === 'intro' || e.type === 'mean')) play(s.c, e.k);
+      const inp = $('#ans'); if (inp) inp.focus(); }
+    else if (s.kind === 'cards') play(s.c, s.ks[s.i]);
+    else if (s.kind === 'dialog') { const ln = s.lines[s.i]; if (ln && ME_SPK[s.c].indexOf(ln.w) < 0) play(s.c, ln.k); }
+  }, 60);
+}
+
+/* ------------------------------------------------------------ dibujo */
+const pic = (c, it, cls) => {
+  const u = window.PBSync && PBSync.img(c).url(it.k); if (u) return `<img class="${cls || 'pic'} photo" src="${u}" alt="">`;
+  const p = it.p; if (!p) return '';
+  if (/^[0-9a-f]{4,}/.test(p)) return `<img class="${cls || 'pic'}" src="e/${p}.svg" alt="" loading="lazy">`;
+  if (p[0] === '#') return `<span class="${cls || 'pic'} tile">${esc(p.slice(1))}</span>`;
+  const m = p.match(/^([dm])(\d+)$/); if (m) return `<span class="${cls || 'pic'} tile">${m[1] === 'd' ? ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'][m[2] - 1] : ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][m[2] - 1]}</span>`;
+  return '';
+};
+const playBtns = (c, k) => hasAudio(c, k)
+  ? `<span class="pbtns"><button class="btn s sm pl" data-a="lplay" data-c="${c}" data-k="${esc(k)}" aria-label="${esc(t('listen'))}">🔊</button><button class="btn s sm pl" data-a="lplay" data-c="${c}" data-k="${esc(k)}" data-slow="1" aria-label="${esc(t('slow'))}">🐢</button></span>`
+  : `<span class="tag nv">${esc(t('noVoice'))}</span>`;
+const voiceTag = (c, k) => { const s = voiceSrc(c, k); return !s ? '' : s.kind === 'tutor' ? `<span class="tag tv">🎙️ ${esc(t('tutorVoice', { n: tutorName(c) }))}</span>` : `<span class="tag gv">🤖 ${esc(t('genVoice'))}</span>`; };
+function ring(x, g) {
+  const p = Math.min(1, x / g), r = 30, L = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="${r}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle cx="37" cy="37" r="${r}" fill="none" stroke="#ffd447" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(L * p).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 37 37)"/><text x="37" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${Math.round(p * 100)}%</text></svg>`;
+}
+function unitName(c, u) { return u[X.lang()] || u.es; }
+
+function pathHTML(c) {
+  const K = C(c), w = where(c), x = xpOn(X.today()), g = goal(), s = streak(), f = X.S().frz || {}, xm = xmasOn();
+  const hero = `<div class="card hero learn${xm ? ' xm' : ''}">${xm ? '<div class="snow"></div>' : ''}<div class="row">${ring(x, g)}<div style="flex:1">
+    <h2>${esc(xm ? t('xmHello') : t('goal'))}</h2><div class="big">${esc(t('xpToday', { x, g }))}</div>
+    <p style="margin:0">🔥 ${esc(t('streakN', { n: s }))} · 🛡️ ${f.n || 0}</p></div></div>
+    <button class="btn w mt" data-a="lstart" data-id="${esc(w.l.id)}" id="lgo">${esc(t('start'))} · ${esc(unitName(c, w.u))} · ${esc(lessonLabel(w.l))}</button></div>`;
+  const fd = fday(c), fdh = fd ? `<div class="card fday"><h2>${esc(t('fDay'))}</h2><button class="wrow" data-a="lword" data-k="${esc(fd.k)}">${pic(c, fd)}<span class="wt"><b lang="${K.target}">${esc(fd.tx)}</b><small>${esc(gloss(c, fd))}</small></span></button>${playBtns(c, fd.k)}</div>` : '';
+  const sec = K.sections.map(se => `<h3 class="sech">${esc(se[X.lang()] || se.es)}</h3>` + se.units.map(uk => unitCard(c, K.units.find(u => u.k === uk), w)).join('')).join('');
+  return hero + (xm && c === 'tico' ? xmCard(c) : '') + (xm && c === 'pl' ? xmCard(c) : '') + fdh + `<div class="card"><h2>${esc(t('curUnit'))}</h2><b>${esc(unitName(c, w.u))}</b> · ${esc(t('level', { n: w.level }))} · ${esc(t('unitPct', { p: w.pct }))}<div class="bar"><i style="width:${w.pct}%"></i></div></div>` + sec;
+}
+function lessonLabel(l) { return l.kind === 'dialog' ? t('dialog') : l.kind === 'review' ? t('unitRev') : t('lesson', { n: l.n }); }
+function unitCard(c, u, w) {
+  const pct = unitPct(c, u), open = w.u.k === u.k || LV.open === u.k;
+  const nodes = u.levels.map(lv => `<div class="lvl"><div class="lvh">${esc(lv.review ? t('unitRev') : t('level', { n: lv.n }))}</div><div class="nodes">${lv.lessons.map((l, i) => {
+    const L = Object.assign({ u: u.k, lv: lv.n }, l), d = lessonDone(c, L), o = lessonOpen(c, L), here = w.l.id === l.id;
+    const ic = l.kind === 'dialog' ? '💬' : l.kind === 'review' ? '🏆' : d ? '✓' : String(l.n);
+    return `<button class="node${d ? ' done' : ''}${here ? ' here' : ''}${o ? '' : ' lock'} k-${l.kind}" data-a="lles" data-id="${esc(l.id)}" style="--o:${(i % 2) * 34}px" aria-label="${esc(lessonLabel(L))}${d ? ' · ' + esc(t('done')) : o ? '' : ' · ' + esc(t('locked'))}">${o || d ? ic : '🔒'}</button>`;
+  }).join('')}</div></div>`).join('');
+  return `<div class="card unit${open ? ' open' : ''}" id="u-${esc(u.k)}"><button class="uhd" data-a="lunit" data-k="${esc(u.k)}">${u.ic ? `<img class="uic" src="e/${u.ic}.svg" alt="" loading="lazy">` : ''}<span class="ut"><b>${esc(unitName(c, u))}</b><small>${esc(t('items', { n: u.n }))}${u.dl.length ? ' · ' + esc(t('dlLines', { n: u.dl.length })) : ''}</small></span><span class="up">${pct}%</span></button>
+   <div class="bar"><i style="width:${pct}%"></i></div>${open ? `<div class="path">${nodes}</div>` : ''}</div>`;
+}
+function fday(c) {
+  const ks = live(c); if (!ks.length) return null;
+  const v = window.PBSync && PBSync.voice(c), pref = ks.filter(k => v && v.has(k) && voiceSrc(c, k) && voiceSrc(c, k).kind === 'tutor');
+  const pool = pref.length ? pref : ks; return item(c, pool[(X.today() * 7) % pool.length]);
+}
+function xmCard(c) {
+  const p = XMAS[xmIdx()], ui = X.lang(), ce = c === 'tico' && p.cr.k && C('tico').items[p.cr.k] && hidOf('tico', p.cr.k) === 0 ? item('tico', p.cr.k) : null;
+  const crName = ce ? `<button class="linkbtn" data-a="lword" data-k="${esc(ce.k)}"><b>${esc(ce.tx)}</b></button>` : `<b>${esc(p.cr.w || (C('tico') && C('tico').items[p.cr.k] || {}).tx || '')}</b>`;
+  return `<div class="card xm-card"><div class="xm-hd"><h2>🎄 ${esc(t('xmT'))}</h2><span class="xm-cd">${esc(xmCount())}</span></div><p class="small" style="margin:0 0 10px">${esc(t('xmSub'))}</p>
+  <div class="xm-pair"><div class="xm-side xcr"><span class="xm-fl">🇨🇷 Costa Rica</span>${crName}${ce ? playBtns('tico', ce.k) : ''}<p>${esc(p.cr[ui])}</p></div>
+  <div class="xm-side xpl"><span class="xm-fl">🇵🇱 Polska</span><b lang="pl">${esc(p.pl.w)}</b><p>${esc(p.pl[ui])}</p></div></div>
+  <div class="xm-nav"><button class="btn g sm" data-a="lxm" data-v="-1" aria-label="${esc(t('xmPrev'))}">‹</button><span class="small">${xmIdx() + 1}/${XMAS.length}</span><button class="btn g sm" data-a="lxm" data-v="1" aria-label="${esc(t('xmNext'))}">›</button></div></div>`;
+}
+function reviewHTML(c) {
+  const due = dueList(c), cards = cs(c).cards, b = [0, 0, 0, 0, 0, 0, 0];
+  Object.keys(cards).forEach(k => { if (C(c).items[k] && hidOf(c, k) === 0) b[Math.min(6, cards[k].b || 0)]++; });
+  const fresh = live(c).filter(k => !cards[k]).length;
+  return `<div class="card"><h2>🔁 ${esc(t('rvTitle'))}</h2><div class="big2">${esc(due.length ? t('rvDue', { n: due.length }) : t('rvNone'))}</div>
+    ${due.length ? `<button class="btn mt" data-a="lrev" id="rvgo">${esc(t('rvStart'))}</button>` : ''}</div>
+   <div class="card"><h2>${esc(t('boxes'))}</h2><div class="boxes7">${[1, 2, 3, 4, 5].map(n => `<div class="bx"><b>${b[n]}</b><span>${esc(t('box', { n }))}</span></div>`).join('')}<div class="bx m"><b>${b[6]}</b><span>${esc(t('mastered'))}</span></div></div>
+   <div class="small mt">${fresh} · ${esc(t('boxNew').toLowerCase())}</div></div>
+   <div class="card"><h2>⭐ ${esc(t('fav'))}</h2><button class="btn s" data-a="ltab" data-k="fav">${esc(t('favRev'))}</button></div>`;
+}
+function wrow(c, k) {
+  const it = item(c, k), o = cs(c).cards[k], f = cs(c).fav[k] && cs(c).fav[k].f;
+  return `<div class="wr"><button class="wrow" data-a="lword" data-k="${esc(k)}">${pic(c, it)}<span class="wt"><b lang="${C(c).target}">${esc(it.tx)}</b><small>${esc(gloss(c, it))}${gloss2(c, it) ? ' · ' + esc(gloss2(c, it)) : ''}</small></span>${o ? `<span class="bxs">${o.b >= 6 ? '🏆' : o.b}</span>` : ''}</button><button class="star${f ? ' on' : ''}" data-a="lfav" data-k="${esc(k)}" aria-label="${esc(t(f ? 'favOff' : 'favOn'))}">${f ? '★' : '☆'}</button></div>`;
+}
+function favList(c) {
+  const q = fold(LV.fq), ks = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k] && hidOf(c, k) < 2);
+  const fl = q ? ks.filter(k => { const it = item(c, k); return [it.tx, gloss(c, it), gloss2(c, it)].some(v => fold(v).includes(q)); }) : ks;
+  return fl.length ? fl.map(k => wrow(c, k)).join('') : `<p class="small">${esc(ks.length ? t('noRes') : t('favEmpty'))}</p>`;
+}
+function favHTML(c) {
+  const n = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k]).length;
+  return `<div class="card"><h2>⭐ ${esc(t('fav'))} · ${n}</h2><p class="small">${esc(t('favSub'))}</p>${n ? `<button class="btn" data-a="lfavrev" id="favgo">${esc(t('favRev'))}</button>` : ''}</div>
+   ${n > 8 ? `<input class="field" id="lfq" placeholder="${esc(t('search'))}" value="${esc(LV.fq)}" autocomplete="off">` : ''}<div class="card" id="lfres">${favList(c)}</div>`;
+}
+function wordsList(c) {
+  const q = fold(LV.q), base = words(c).filter(k => LV.wf === 'hid' ? hidOf(c, k) === 1 : hidOf(c, k) === 0);
+  const fl = q ? base.filter(k => { const it = item(c, k); return [it.tx, gloss(c, it), gloss2(c, it)].some(v => fold(v).includes(q)); }) : base;
+  return (fl.length ? fl.slice(0, LV.wn).map(k => wrow(c, k)).join('') : `<p class="small">${esc(t('noRes'))}</p>`) + (fl.length > LV.wn ? `<button class="btn s sm mt" data-a="lmore">${esc(t('more'))} (${fl.length - LV.wn})</button>` : '');
+}
+function wordsHTML(c) {
+  return `<div class="seg mb"><button class="${LV.wf === 'all' ? 'on' : ''}" data-a="lwf" data-v="all">${esc(t('all'))}</button><button class="${LV.wf === 'hid' ? 'on' : ''}" data-a="lwf" data-v="hid">${esc(t('hidden'))}</button></div>
+   ${LV.wf === 'hid' ? `<p class="small">${esc(t('hiddenSub'))}</p>` : ''}<input class="field" id="lq" placeholder="${esc(t('search'))}" value="${esc(LV.q)}" autocomplete="off"><div class="card" id="lwres">${wordsList(c)}</div>`;
+}
+function settingsHTML(c) {
+  const g = goal(), xm = X.L().xmas || 'auto', v = PBSync.voice(c), ach = X.S().ach || {}, s = streak(), f = X.S().frz || {};
+  const asks = (tutorFiles(c).asks || []).filter(q => q.by === X.me().id || !q.by);
+  return `<div class="card"><h2>⚙️ ${esc(t('settings'))}</h2>
+    <div class="srow"><div class="l">${esc(t('goalSet'))}</div><div class="seg">${GOALS.map(n => `<button class="${g === n ? 'on' : ''}" data-a="lgoal" data-v="${n}">${n}</button>`).join('')}</div></div>
+    <div class="srow"><div class="l">🎄 ${esc(t('xmSet'))}</div><div class="seg">${[['auto', t('xmAuto')], ['on', t('xmOn')], ['off', t('xmOff')]].map(([k, l]) => `<button class="${xm === k ? 'on' : ''}" data-a="lxmset" data-v="${k}">${esc(l)}</button>`).join('')}</div></div>
+    <div class="srow"><div class="l">🔥 ${esc(t('streakN', { n: s }))}</div><div class="small">🛡️ ${esc(t('frz', { n: f.n || 0 }))}</div></div><p class="small">${esc(t('frzSub'))}</p>
+    <div class="srow"><div class="l">📥 ${esc(t('dlAll'))}</div><button class="btn s sm" style="width:auto" data-a="ldl" id="ldl">${esc(LV.dling ? t('dlOn') : t('dlAll'))}</button></div>
+    <p class="small" id="ldls">${esc(t('dlAllSub', { n: v.localCount(), m: v.count() }))}</p></div>
+   <div class="card"><h2>🏅 ${esc(t('ach'))}</h2><div class="achs">${ACH.map(a => `<span class="ach${ach[a] ? ' on' : ''}">${ach[a] ? '🏅' : '🔒'} ${esc(t('ach_' + a))}</span>`).join('')}</div></div>
+   ${asks.length ? `<div class="card"><h2>💬 ${esc(t('asks'))}</h2>${asks.slice().reverse().map(q => { const it = item(c, q.k); return `<div class="askr"><b>${esc(it ? it.tx : q.k)}</b><div>${esc(q.q)}</div><div class="small">${q.a ? '↳ ' + esc(q.a) : esc(t('noAnswer'))}</div></div>`; }).join('')}</div>` : ''}
+   <p class="small">${esc(t('keys'))}</p>`;
+}
+/* hoja de una frase */
+function wordSheet(c, k) {
+  const it = item(c, k), o = cs(c).cards[k], f = cs(c).fav[k] && cs(c).fav[k].f, h = hidOf(c, k), s = LV.sheet;
+  if (!it) return '';
+  if (s.mode === 'edit') {
+    const fields = c === 'pl' ? [['tx', t('pol')], ['es', t('esp')], ['n', t('note')]] : [['tx', 'Tico'], ['neu', t('neu')], ['pl', t('pol')], ['n', t('note')]];
+    return `<h3>✏️ ${esc(t('edit'))}</h3><p class="small">${esc(t('editSub'))}</p>${fields.map(([fk, l]) => `<label class="small">${esc(l)}</label><input class="field" id="le_${fk}" value="${esc(it[fk] || '')}">`).join('')}
+      <div class="btns two mt"><button class="btn s" data-a="ledcancel">${esc(t('cancel'))}</button><button class="btn" data-a="ledsave">${esc(t('save'))}</button></div>${it._ed ? `<button class="btn g sm mt" data-a="ledreset">${esc(t('restore'))}</button>` : ''}`;
+  }
+  if (s.mode === 'ask') {
+    const tags = [c === 'tico' ? 'a_tico1' : 'a_pl1', 'a_tr', 'a_when', 'a_audio'];
+    return `<h3>💬 ${esc(t('ask'))}</h3><p><b lang="${C(c).target}">${esc(it.tx)}</b></p><div class="tags">${tags.map(g => `<button class="tag sel${s.tag === g ? ' on' : ''}" data-a="lasktag" data-v="${g}">${esc(t(g))}</button>`).join('')}</div>
+      <textarea class="field mt" id="laskq" rows="3" placeholder="${esc(t('askPh'))}">${esc(s.q || '')}</textarea>${s.err ? `<div class="fb bad mt small">${esc(s.err)}</div>` : ''}
+      <div class="btns two mt"><button class="btn s" data-a="ledcancel">${esc(t('cancel'))}</button><button class="btn" data-a="lasksend" id="lasksend">${esc(t('askSend'))}</button></div>`;
+  }
+  const rows = [];
+  if (c === 'pl') rows.push([t('esp'), it.es]); else { rows.push([t('neu'), it.neu]); rows.push([t('pol'), it.pl]); }
+  if (it.ej) rows.push([t('example'), it.ej]);
+  if (it.n) rows.push([t('note'), it.n]);
+  if (it.r) rows.push([t('reg'), ((C(c).cfg.regs[it.r] || {})[X.lang()]) || it.r]);
+  if (it.z) rows.push([t('zone'), it.z]);
+  if (it.ipa) rows.push(['IPA', '[' + it.ipa + ']']);
+  rows.push([t('status'), o ? t('stBox', { n: o.b, d: o.due <= X.today() ? t('rvNow') : o.due === X.today() + 1 ? t('rv1') : t('rvN', { n: o.due - X.today() }) }) : t('stNew')]);
+  const asks = (tutorFiles(c).asks || []).filter(q => q.k === k);
+  return `<div class="whd">${pic(c, it, 'bigpic')}<div><div class="wtx" lang="${C(c).target}">${esc(it.tx)}</div>${it._ed ? `<span class="tag">${esc(t('edited'))}</span>` : ''} ${voiceTag(c, k)}</div></div>
+    <div class="mt">${playBtns(c, k)}</div>
+    <div class="kvs mt">${rows.map(([a, b]) => `<div class="kvr"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
+    ${asks.length ? `<div class="mt">${asks.map(q => `<div class="askr"><div>${esc(q.q)}</div><div class="small">${q.a ? '↳ ' + esc(q.a) : esc(t('noAnswer'))}</div></div>`).join('')}</div>` : ''}
+    <div class="btns two mt"><button class="btn s" data-a="lfav" data-k="${esc(k)}">${f ? '★ ' + esc(t('favOff')) : '☆ ' + esc(t('favOn'))}</button><button class="btn s" data-a="lask">💬 ${esc(t('ask'))}</button></div>
+    <div class="btns two mt"><button class="btn s" data-a="ledit">✏️ ${esc(t('edit'))}</button><button class="btn s" data-a="lhide">${esc(h ? t('unhide') : t('hide'))}</button></div>
+    <button class="btn g sm mt bad" data-a="ldel">${esc(s.del ? t('delQ') : t('del'))}</button>`;
+}
+
+/* sesión en pantalla */
+function sessHTML() {
+  const s = LV.sess, c = s.c, K = C(c);
+  const total = s.steps ? s.steps.length : s.ks ? s.ks.length : s.lines.length, done = s.end ? total : s.i;
+  const top = `<div class="shd"><button class="btn g sm x" data-a="lquit" aria-label="${esc(t('close'))}">✕</button><div class="bar big"><i style="width:${Math.round(100 * done / Math.max(1, total))}%"></i></div><span class="sxp">+${s.xp}</span></div>`;
+  if (s.end) {
+    const acc = s.tot ? Math.round(100 * s.ok / s.tot) : 100;
+    return top + `<div class="lsum"><div class="sumic">${s.perfect ? '🌟' : '🎉'}</div><h2>${esc(s.kind === 'cards' ? t('sumRev') : s.kind === 'dialog' ? t('sumDl') : t('sumTitle'))}</h2>
+      <div class="sumxp">${esc(t('sumXp', { x: s.xp }))}</div><p>${esc(t('sumAcc', { p: acc }))}${s.items ? ' · ' + esc(t('sumNew', { n: s.steps.filter(x => x.type === 'intro').length })) : ''}</p>${s.perfect ? `<p><b>${esc(t('perfect'))}</b></p>` : ''}
+      <p class="small">🔥 ${esc(t('streakN', { n: streak() }))} · ${esc(t('xpToday', { x: xpOn(X.today()), g: goal() }))}</p>
+      <button class="btn mt" data-a="lend" id="lend">${esc(t('cont'))}</button></div>`;
+  }
+  if (s.kind === 'cards') {
+    const k = s.ks[s.i], it = item(c, k);
+    return top + `<div class="lx flash">${pic(c, it, 'bigpic')}<div class="wtx" lang="${K.target}">${esc(it.tx)}</div>${playBtns(c, k)}
+      ${s.shown ? `<div class="ans"><b>${esc(gloss(c, it))}</b>${gloss2(c, it) ? `<div>${esc(gloss2(c, it))}</div>` : ''}${it.n ? `<div class="small">${esc(it.n)}</div>` : ''}</div>
+      <div class="grades"><button class="btn bad" data-a="lgrade" data-g="0">${esc(t('rvAgain'))}<small>${esc(nextIn(c, k, 0))}</small></button><button class="btn" data-a="lgrade" data-g="1">${esc(t('rvGood'))}<small>${esc(nextIn(c, k, 1))}</small></button><button class="btn s" data-a="lgrade" data-g="2">${esc(t('rvEasy'))}<small>${esc(nextIn(c, k, 2))}</small></button></div>`
+      : `<button class="btn mt" data-a="lshow" id="lshow">${esc(t('rvShow'))}</button>`}</div>`;
+  }
+  if (s.kind === 'dialog') {
+    const shown = s.lines.slice(0, s.i + 1);
+    const rows = shown.map((ln, j) => { const mine = ME_SPK[c].indexOf(ln.w) >= 0, hidden = j === s.i && mine && !s.shown;
+      return `<div class="dln${mine ? ' me' : ''}"><span class="who">${esc(ln.w || '·')}</span>${hidden ? `<div class="bub"><i>${esc(t('rpSay'))}</i><div class="small">${esc(gloss(c, ln))}</div></div>` : `<div class="bub"><b lang="${K.target}">${esc(ln.tx)}</b><div class="small">${esc(gloss(c, ln))}</div></div>`}${!hidden && hasAudio(c, ln.k) ? `<button class="btn g sm pl" data-a="lplay" data-c="${c}" data-k="${esc(ln.k)}">🔊</button>` : ''}</div>`; }).join('');
+    const ln = s.lines[s.i], mine = ME_SPK[c].indexOf(ln.w) >= 0;
+    return top + `<div class="lx"><h3>💬 ${esc(t('rolePlay'))}</h3><div class="dlns">${rows}</div>
+      <button class="btn mt" data-a="ldstep" id="ldstep">${esc(mine && !s.shown ? t('rpShow') : t('rpNext'))}</button>
+      ${s.i === 0 ? `<button class="btn s sm mt" data-a="lplaydl" data-id="${esc(s.id)}">▶ ${esc(LV.dl ? t('close') : t('playDl'))}</button>` : ''}</div>`;
+  }
+  const e = cur(), it = item(c, e.k), fb = s.fb;
+  let body = '';
+  if (e.type === 'intro') {
+    body = `<div class="tagnew">✨ ${esc(t('newItem'))}</div>${pic(c, it, 'bigpic')}<div class="wtx" lang="${K.target}">${esc(it.tx)}</div>${it.ipa ? `<div class="small">[${esc(it.ipa)}]</div>` : ''}${playBtns(c, e.k)}
+      <div class="ans"><b>${esc(gloss(c, it))}</b>${gloss2(c, it) ? `<div>${esc(gloss2(c, it))}</div>` : ''}${it.n ? `<div class="small">${esc(it.n)}</div>` : ''}${it.ej ? `<div class="small"><i>${esc(it.ej)}</i></div>` : ''}</div>
+      <p class="small">${esc(t('introTip'))}</p><button class="btn mt" data-a="lnext" id="lnext">${esc(t('gotIt'))}</button>`;
+    return top + `<div class="lx">${body}</div>`;
+  }
+  const q = { mean: 'qMean', listen: 'qListen', say: 'qSay', write: 'qWrite', dict: 'qDict', build: 'qBuild' }[e.type];
+  let prompt = '';
+  if (e.type === 'mean') prompt = `${pic(c, it, 'bigpic')}<div class="wtx" lang="${K.target}">${esc(it.tx)}</div>${hasAudio(c, e.k) ? playBtns(c, e.k) : ''}`;
+  else if (e.type === 'listen' || e.type === 'dict') prompt = `<button class="bigplay" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" aria-label="${esc(t('listen'))}">🔊</button><button class="btn g sm" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" data-slow="1">🐢 ${esc(t('slow'))}</button>`;
+  else prompt = `${pic(c, it, 'bigpic')}<div class="wtx">${esc(gloss(c, it))}</div>${gloss2(c, it) ? `<div class="small">${esc(gloss2(c, it))}</div>` : ''}`;
+  let ctl = '';
+  if (e.opts) ctl = `<div class="opts">${e.opts.map((o, i) => `<button class="opt${fb ? (o === e.ans ? ' ok' : o === fb.v ? ' bad' : '') : ''}" data-a="lpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
+  else if (e.type === 'build') ctl = `<div class="built" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
+      <div class="toks">${e.toks.map((w, i) => `<button class="tok" data-a="ltok" data-i="${i}" ${fb || e.used && e.used[i] ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="lbuild" id="lcheck">${esc(t('check'))}</button>`}`;
+  else ctl = `<input class="field" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
+  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}"><b>${esc(fb.ok ? (fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
+  return top + `<div class="lx"><h3>${esc(t(q))}</h3><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
+}
+
+/* ------------------------------------------------------------ vista y navegación */
+const TABS = ['path', 'review', 'fav', 'words', 'profile'];
+const ICON = {
+  path: '<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/></svg>',
+  review: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 5v6h-6"/></svg>',
+  fav: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  words: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  profile: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'
+};
+function html(c, profileHTML) {
+  LV.c = c;
+  if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: '' };
+  if (LV.sess) LV.sess = null;
+  if (TABS.indexOf(LV.tab) < 0) LV.tab = 'path';
+  const body = LV.tab === 'profile' ? profileHTML() + safe(() => settingsHTML(c)) : safe(() => ({ path: pathHTML, review: reviewHTML, fav: favHTML, words: wordsHTML })[LV.tab](c));
+  const nav = `<nav>${TABS.map(k => `<button class="${LV.tab === k ? 'on' : ''}" data-a="ltab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}</span></button>`).join('')}</nav>`;
+  let sheet = '';
+  if (LV.sheet) {
+    let b = '';
+    if (LV.sheet.k === 'word') b = safe(() => wordSheet(c, LV.sheet.w));
+    else if (LV.sheet.k === 'les') { const l = lessons(c).find(x => x.id === LV.sheet.id), u = C(c).units.find(x => x.k === l.u), o = lessonOpen(c, l), d = lessonDone(c, l);
+      b = `<h3>${esc(unitName(c, u))} · ${esc(lessonLabel(l))}</h3><p class="small">${esc(t('level', { n: l.lv }))} · ${l.items.length} ${esc(l.kind === 'dialog' ? t('dlLines', { n: '' }).replace(/[:\s]+$/, '') : t('items', { n: '' }).replace(/[:\s]+$/, ''))}</p>
+        <div class="minis">${l.items.slice(0, 8).map(k => { const it = item(c, k); return it ? `<span class="mini">${esc(it.tx)}</span>` : ''; }).join('')}</div>
+        ${o ? `<button class="btn mt" data-a="lstart" data-id="${esc(l.id)}" id="lstart">${esc(d ? t('again') : t('start'))}</button>` : `<p class="small mt">🔒 ${esc(t('locked'))}</p>`}`; }
+    else if (LV.sheet.k === 'quit') b = `<h3>${esc(t('quit'))}</h3><p class="small">${esc(t('quitSub'))}</p><div class="btns two"><button class="btn s" data-a="lclose">${esc(t('keep'))}</button><button class="btn bad" data-a="lquityes">${esc(t('quitYes'))}</button></div>`;
+    sheet = `<div class="ov" data-a="lclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="lclose">${esc(t('close'))}</button></div></div>`;
+  }
+  return { main: `<main id="main">${body}</main>`, nav, sheet };
+}
+function safe(fn) { try { return fn(); } catch (e) { console.warn(e); return `<div class="card"><p>${esc(t('err'))}</p></div>`; } }
+
+const A = {
+  ltab: d => { LV.tab = d.k; LV.sheet = null; X.render(); },
+  lunit: d => { LV.open = LV.open === d.k ? null : d.k; X.render(); },
+  lles: d => { LV.sheet = { k: 'les', id: d.id }; X.render(); },
+  lstart: d => startLesson(LV.c, d.id),
+  lrev: () => startReview(LV.c),
+  lfavrev: () => { const c = LV.c, cards = cs(c).cards, d = X.today(); const ks = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k] && hidOf(c, k) === 0)
+    .sort((a, b) => ((cards[a] || {}).due == null ? -1 : cards[a].due <= d ? 0 : 1) - ((cards[b] || {}).due == null ? -1 : cards[b].due <= d ? 0 : 1)); startReview(c, ks, 'fav'); },
+  lplay: d => play(d.c, d.k, !!d.slow),
+  lplaydl: d => { const l = lessons(LV.c).find(x => x.id === d.id); if (l) playDialog(LV.c, l.items); },
+  lword: d => { LV.sheet = { k: 'word', w: d.k }; X.render(); },
+  lclose: () => { if (LV.sheet && LV.sheet.k === 'quit') { LV.sheet = null; X.render(); return; } LV.sheet = null; X.render(); },
+  lfav: d => { const o = cs(LV.c), was = !!(o.fav[d.k] && o.fav[d.k].f); o.fav[d.k] = { f: !was, t: Date.now() }; checkAch(LV.c); X.save();
+    if (LV.tab === 'fav' && !LV.sheet) { const r = $('#lfres'); if (r) { r.innerHTML = favList(LV.c); return; } }
+    if (LV.tab === 'words' && !LV.sheet) { const r = $('#lwres'); if (r) { r.innerHTML = wordsList(LV.c); return; } }
+    X.render(); },
+  lmore: () => { LV.wn += 120; const r = $('#lwres'); if (r) r.innerHTML = wordsList(LV.c); },
+  lwf: d => { LV.wf = d.v === 'hid' ? 'hid' : 'all'; LV.wn = 40; X.render(); },
+  ledit: () => { LV.sheet.mode = 'edit'; X.render(); },
+  ledcancel: () => { LV.sheet.mode = null; X.render(); },
+  ledsave: () => { const c = LV.c, k = LV.sheet.w, it = item(c, k), base = C(c).items[k], e = { t: Date.now(), by: X.me().id };
+    (c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'n']).forEach(f => { const v = (($('#le_' + f) || {}).value || '').trim(); if (v !== (base[f] || '')) e[f] = v; });
+    cs(c).ed[k] = Object.keys(e).length > 2 ? e : { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('saved')); void it; },
+  ledreset: () => { const c = LV.c; cs(c).ed[LV.sheet.w] = { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('restored')); },
+  lhide: () => { const c = LV.c, k = LV.sheet.w, h = hidOf(c, k); cs(c).hid[k] = { h: !h, t: Date.now(), by: X.me().id }; X.save(); LV.sheet = null; X.render(); X.toast(t(h ? 'unhidToast' : 'hidToast')); },
+  ldel: () => { const s = LV.sheet; if (!s.del) { s.del = true; X.render(); return; } const c = LV.c; cs(c).hid[s.w] = { h: true, x: true, t: Date.now(), by: X.me().id }; delete cs(c).cards[s.w]; X.save(); LV.sheet = null; X.render(); X.toast(t('delToast')); },
+  lask: () => { LV.sheet.mode = 'ask'; LV.sheet.q = ''; LV.sheet.tag = ''; X.render(); const q = $('#laskq'); if (q) q.focus(); },
+  lasktag: d => { const s = LV.sheet; s.q = (($('#laskq') || {}).value || ''); s.tag = s.tag === d.v ? '' : d.v; X.render(); },
+  lasksend: async () => {
+    const s = LV.sheet, c = LV.c; let q = (($('#laskq') || {}).value || '').trim(); if (!q && !s.tag) return;
+    if (s.tag) q = t(s.tag) + (q ? ' — ' + q : '');
+    const b = $('#lasksend'); if (b) b.disabled = true;
+    try { await PBSync.ask(c, s.w, q, X.dev()); s.mode = null; X.render(); X.toast(t('askSent')); }
+    catch (e) { s.err = e.message === 'offline' || e.message === 'nosync' ? t('askNeedSync') : e.message; s.q = q; X.render(); }
+  },
+  lpick: d => { const e = cur(); if (e && e.opts) answer(e.opts[Number(d.i)]); },
+  lcheck: () => { const v = ($('#ans') || {}).value || ''; if (v.trim()) answer(v); },
+  lskip: () => answer('\u0000'),
+  ltok: d => { const e = cur(); if (!e || LV.sess.fb) return; e.used = e.used || {}; const i = Number(d.i); if (e.used[i]) return; e.used[i] = true; e.pick.push(e.toks[i]); e.pickI = (e.pickI || []).concat(i); X.render(); },
+  ltokun: d => { const e = cur(); if (!e || LV.sess.fb) return; const i = Number(d.i); const ti = e.pickI[i]; e.pick.splice(i, 1); e.pickI.splice(i, 1); delete e.used[ti]; X.render(); },
+  lbuild: () => { const e = cur(); if (e && e.pick.length) answer(e.pick.join(' ')); },
+  lnext: () => nextStep(),
+  lshow: () => { LV.sess.shown = true; X.render(); },
+  lgrade: d => cardStep(Number(d.g)),
+  ldstep: () => dialogStep(),
+  lquit: () => { if (LV.sess && LV.sess.end) return A.lend(); LV.sheet = { k: 'quit' }; X.render(); },
+  lquityes: () => { stopAudio(); LV.dl = false; LV.sess = null; LV.sheet = null; X.save(); X.render(); },
+  lend: () => { LV.sess = null; LV.sheet = null; X.render(); },
+  lgoal: d => { const S = X.S(); S.cfg = S.cfg || {}; S.cfg.goal = Number(d.v); S.cfgT = Date.now(); X.save(); X.render(); },
+  lxmset: d => { X.L().xmas = ['on', 'off'].indexOf(d.v) >= 0 ? d.v : 'auto'; X.saveL(); X.render(); },
+  lxm: d => { LV.xp = (LV.xp || 0) + Number(d.v); X.render(); },
+  ldl: async () => {
+    const c = LV.c; if (LV.dling) return; LV.dling = true; X.render();
+    try {
+      await PBSync.downloadAll(c, true);
+      if (c === 'pl') { const ks = Object.keys(C('pl').items); for (let i = 0; i < ks.length; i += 8) await Promise.all(ks.slice(i, i + 8).map(k => fetch('a/pl/' + k + '.mp3').catch(() => null))); }
+      X.toast(t('dlDone'));
+    } finally { LV.dling = false; X.render(); }
+  }
+};
+/* teclado: 1–4 elegir, Enter continuar, Espacio escuchar */
+function key(ev) {
+  const s = LV.sess; if (!s || s.end && ev.key !== 'Enter') return false;
+  const tg = ev.target, typing = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA');
+  if (ev.key === 'Enter') {
+    if (s.end) { A.lend(); return true; }
+    if (s.steps) { if (s.fb || (cur() && cur().type === 'intro')) { nextStep(); return true; } if (typing && tg.id === 'ans') { A.lcheck(); return true; } if (cur() && cur().type === 'build') { A.lbuild(); return true; } }
+    if (s.kind === 'cards' && !s.shown) { A.lshow(); return true; }
+    if (s.kind === 'dialog') { dialogStep(); return true; }
+    return false;
+  }
+  if (typing) return false;
+  if (/^[1-4]$/.test(ev.key)) {
+    if (s.steps && cur() && cur().opts && !s.fb) { answer(cur().opts[Number(ev.key) - 1]); return true; }
+    if (s.kind === 'cards' && s.shown && Number(ev.key) <= 3) { cardStep(Number(ev.key) - 1); return true; }
+  }
+  if (ev.key === ' ') { const k = s.steps ? (cur() || {}).k : s.ks ? s.ks[s.i] : s.lines[s.i].k; if (k) play(s.c, k); return true; }
+  return false;
+}
+function input(ev) {
+  if (ev.target.id === 'lq') { LV.q = ev.target.value; LV.wn = 40; const r = $('#lwres'); if (r) r.innerHTML = wordsList(LV.c); return true; }
+  if (ev.target.id === 'lfq') { LV.fq = ev.target.value; const r = $('#lfres'); if (r) r.innerHTML = favList(LV.c); return true; }
+  if (ev.target.id === 'ans') { const e = cur(); if (e) e.draft = ev.target.value; return true; }
+  return false;
+}
+/* resumen que ve el otro (se suma a summary.json) */
+function extra() {
+  const ls = X.myLearn(); if (!ls.length || !window.COURSES) return {};
+  const c = ls[0].c; if (!C(c)) return {};
+  const w = where(c); return { course: c, unit: w.u.k, unitName: w.u.es, unitNamePl: w.u.pl, level: w.level, pct: w.pct, frz: (X.S().frz || {}).n || 0 };
+}
+/* pruebas: respuesta correcta del paso actual y recorrido completo de una lección con las mismas funciones de la interfaz */
+function correct() { const e = cur(); return e ? e.ans : null; }
+function autoplay(c, id, mistakes) {
+  startLesson(c, id); let guard = 0; const s = LV.sess;
+  while (LV.sess === s && !s.end && guard++ < 500) {
+    if (s.kind === 'dialog') { dialogStep(); continue; }
+    const e = cur(); if (e.type === 'intro') { nextStep(); continue; }
+    const wrong = mistakes && !s.miss[e.k + e.type] && Math.random() < mistakes;
+    answer(wrong ? '\u0000' : (e.type === 'build' ? alts(e.ans)[0] : e.ans)); nextStep();
+  }
+  return { end: s.end, xp: s.xp, ok: s.ok, tot: s.tot, steps: s.steps ? s.steps.length : s.lines.length, types: s.steps ? s.steps.map(x => x.type) : [] };
+}
+window.Learn = {
+  init(ctx) { X = ctx; checkFreeze(); },
+  html, A, key, input, extra, inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
+  reset() { LV.sess = null; LV.sheet = null; LV.tab = 'path'; LV.q = ''; LV.fq = ''; LV.wn = 40; LV.wf = 'all'; }
+};
+})();

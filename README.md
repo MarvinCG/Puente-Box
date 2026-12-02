@@ -22,6 +22,17 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 - Voz generada solo en el curso polaco (`web/a/pl/`, eSpeak de Polski Box; el deploy la reemplaza por Piper). El curso tico no tiene voz sintética.
 - Datos importados al repo de datos (progreso, grabaciones, ocultas, ediciones y preguntas): informe en `docs/informe-importacion-f1.md`.
 
+**Fase 2** — aprender (`web/learn.js`):
+
+- Pestañas: Ruta · Repaso · Favoritas · Frases · Perfil (teclado: 1–4 elegir, Enter continuar, Espacio escuchar, Esc volver).
+- **Ruta** con el mapa de cada unidad, la lección actual, el % de la unidad, la meta diaria con su anillo, la racha y la frase del día.
+- **Lecciones** con 6 tipos de ejercicio: significado, escuchar, ¿cómo se dice?, escribir, dictado y ordenar la frase. Sin vidas: lo que falla vuelve al final. **Diálogos** con juego de roles y «Escuchar el diálogo». **Repaso de unidad**.
+- **Repaso espaciado único** (cajas 0–6, intervalos 0, 1, 2, 4, 8, 16 y 32 días) con la ficha de Tico Box: revelar y Otra vez / Bien / Fácil.
+- **Favoritas** con su repaso; **Frases** con búsqueda, ocultar, modificar, eliminar y «Pregunta al tutor» con motivos rápidos.
+- **XP**, meta diaria configurable (10, 20, 30 o 50 XP), **racha con protector** (uno cada 7 días seguidos, máximo 2) y **logros**.
+- **Voces**: en el curso polaco, la de Karolina donde grabó y la voz generada donde no; en el curso tico, solo la de Aarón. Descarga de todo el audio para usar sin conexión.
+- Tema navideño Costa Rica · Polonia (Perfil › Tema navideño).
+
 ### Actualizar el contenido desde Polski Box y Tico Box
 
 Mientras las apps viejas sigan en uso, su contenido se puede volver a traer (solo lectura sobre ellas):
@@ -61,7 +72,7 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 y F1) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0, F1 y F2) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 

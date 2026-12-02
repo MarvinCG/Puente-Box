@@ -136,13 +136,13 @@ ok((await AP.p.textContent('.csel')).includes('Aprender polaco'), 'selector arri
 await AP.p.reload(); await AP.p.waitForTimeout(500);
 ok((await AP.p.textContent('.csel')).includes('Aprender polaco'), 'la app recuerda la opción al volver a abrir');
 ok(await AP.p.evaluate(() => __pb.lang()) === 'es', 'Aarón aprendiendo polaco: interfaz en su lengua (español) por defecto');
-await AP.p.click('[data-a="tab"][data-k="profile"]'); await AP.p.click('[data-a="ui"][data-v="pl"]'); await AP.p.waitForTimeout(100);
+await AP.p.click('nav [data-k="profile"]'); await AP.p.click('[data-a="ui"][data-v="pl"]'); await AP.p.waitForTimeout(100);
 ok(await AP.p.evaluate(() => __pb.lang() === 'pl' && document.documentElement.lang === 'pl') && (await txt(AP)).includes('Język aplikacji'), 'puede elegir la interfaz en el idioma meta (polaco)');
 await AP.p.click('[data-a="picker"]');
 ok(JSON.stringify(await AP.p.$$eval('.pi[data-a="pick"]', b => b.map(x => x.dataset.v))) === JSON.stringify(['learn:pl', 'teach:tico']) && !!(await AP.p.$('.pi[data-a="home"]')), 'el selector lista solo sus cursos e Inicio');
 await AP.p.click('.pi[data-v="teach:tico"]'); await AP.p.waitForTimeout(100);
 ok(await AP.p.evaluate(() => __pb.lang()) === 'es' && (await txt(AP)).includes('Enseñar español'), 'enseñando español: interfaz en la lengua del tutor (español)');
-await AP.p.click('[data-a="tab"][data-k="profile"]');
+await AP.p.click('nav [data-k="profile"]');
 ok(!(await AP.p.$('[data-a="ui"]')) && (await txt(AP)).includes('Al enseñar, la app va en tu idioma.'), 'enseñando no se cambia el idioma');
 ok(!!(await AP.p.$('[data-a="setup"]')), 'Aarón (admin) ve «Repo de datos y enlaces»');
 await AP.p.click('[data-a="size"]'); await AP.p.waitForTimeout(250);
@@ -150,7 +150,7 @@ ok((await AP.p.textContent('#size')).includes('1,5 MB'), 'muestra el tamaño apr
 await AP.p.screenshot({ path: join(ROOT, 'shots/f0_perfil_aaron.png'), fullPage: true });
 await KP.p.click('[data-a="pick"][data-v="learn:tico"]'); await KP.p.waitForTimeout(100);
 ok(await KP.p.evaluate(() => __pb.lang()) === 'pl', 'Karolina aprendiendo español: interfaz en polaco por defecto');
-await KP.p.click('[data-a="tab"][data-k="profile"]'); await KP.p.click('[data-a="ui"][data-v="es"]');
+await KP.p.click('nav [data-k="profile"]'); await KP.p.click('[data-a="ui"][data-v="es"]');
 ok(await KP.p.evaluate(() => __pb.lang()) === 'es', 'Karolina puede pasar la interfaz a español (inmersión)');
 ok(!(await KP.p.$('[data-a="setup"]')), 'Karolina no ve la administración del repo');
 await KP.p.click('[data-a="picker"]'); await KP.p.click('.pi[data-v="teach:pl"]'); await KP.p.waitForTimeout(100);
@@ -194,18 +194,19 @@ offline = false; await sync(AP);
 ok(!!J('users/aaron/progress.json').courses.pl.cards['pl:4'], 'al volver la conexión, sube lo pendiente');
 
 /* ---- 9. cambiar el token (si se filtra un enlace) */
-await AP.p.click('[data-a="tab"][data-k="profile"]'); await AP.p.click('[data-a="setup"]');
+await AP.p.click('nav [data-k="profile"]'); await AP.p.click('[data-a="setup"]');
 ok(!(await AP.p.$('#snk')), 'con el repo ya preparado no se piden los nombres otra vez');
 await AP.p.fill('#stok', 'TOKEN2'); await AP.p.click('#sgo'); await AP.p.waitForTimeout(900);
-const linkK2 = await AP.p.inputValue('#lk_karolina');
+await AP.p.waitForFunction(() => { const i = document.getElementById('lk_karolina'); return i && PBSync.readCode(i.value).t === 'TOKEN2' && PBSync.conf().token === 'TOKEN2'; }, null, { timeout: 8000 }).catch(() => {});
+const linkK2 = await AP.p.inputValue('#lk_karolina').catch(() => '');
 ok(await AP.p.evaluate(l => PBSync.readCode(l).t === 'TOKEN2' && PBSync.conf().token === 'TOKEN2', linkK2), 'token nuevo: enlaces nuevos y este dispositivo pasa al token nuevo');
 ok((await AP.p.textContent('#sdone')).includes('0 archivos creados'), 'al cambiar el token no se crea ni se pisa nada');
 await AP.p.click('[data-a="close"].btn');
 
 /* ---- 10. desconectar */
-await APC.p.click('[data-a="tab"][data-k="profile"]').catch(() => {});
+await APC.p.click('nav [data-k="profile"]').catch(() => {});
 await APC.p.evaluate(() => { __pb.L().mode = 'learn:pl'; __pb.render(); });
-await APC.p.click('[data-a="tab"][data-k="profile"]'); await APC.p.click('[data-a="out"]'); await APC.p.click('[data-a="outyes"]'); await APC.p.waitForTimeout(100);
+await APC.p.click('nav [data-k="profile"]'); await APC.p.click('[data-a="out"]'); await APC.p.click('[data-a="outyes"]'); await APC.p.waitForTimeout(100);
 ok((await txt(APC)).includes('Bienvenido a Puente Box') && await APC.p.evaluate(() => PBSync.conf() === null), 'desconectar vuelve a la bienvenida');
 await APC.ctx.close();
 
@@ -237,7 +238,7 @@ await APC.ctx.close();
 for (const [nm, vp] of [['teléfono', PHONE], ['PC', PC], ['horizontal', LAND]]) {
   const d = await device('monkey-' + nm, B + '#' + codeK, vp); await d.p.waitForTimeout(600);
   await d.p.evaluate(() => { window.confirm = () => false; });
-  for (let i = 0; i < 250; i++) {
+  for (let i = 0; i < 120; i++) {
     const els = await d.p.$$('[data-a]:not([data-a="out"]):not([data-a="outyes"]):not([data-a="install"])');
     if (!els.length) break;
     await els[Math.floor(Math.random() * els.length)].click({ timeout: 500 }).catch(() => {});

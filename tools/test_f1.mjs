@@ -84,13 +84,13 @@ await A.pg.evaluate(() => { const S = JSON.parse(JSON.stringify(__pb.S())); S.co
 const rp = J('users/aaron/progress.json');
 ok(rp.imp && rp.imp.pl.old.intro.n === 2 && rp.courses.pl.gb.mem === 3, 'la app conserva lo importado que todavía no usa (imp, récords de juegos)');
 ok(rp.courses.pl.cards.w000.b === 4 && rp.courses.pl.cards.w002 && rp.logs.dOLD && await A.pg.evaluate(() => __pb.S().courses.pl.cards.w000.b === 4), 'las tarjetas importadas llegan a la app y se conservan al sincronizar');
-ok((await A.pg.textContent('#cstats')).includes('29 unidades · 633 palabras y frases · 175 líneas de diálogo'), 'Aprender polaco: la app muestra el contenido importado');
+ok((await A.pg.$$('.card.unit')).length === 29, 'Aprender polaco: la ruta muestra las 29 unidades importadas');
 await A.pg.screenshot({ path: join(ROOT, 'shots/f1_aprender_polaco.png') });
 await A.pg.click('[data-a="picker"]'); await A.pg.click('.pi[data-v="teach:tico"]'); await A.pg.waitForTimeout(100);
 ok((await A.pg.textContent('#cstats')).includes('11 unidades · 246 palabras y frases · 72 líneas de diálogo'), 'Enseñar español: la app muestra el curso tico');
 const K = await device('karolina', 'karolina');
 await K.pg.click('[data-a="pick"][data-v="learn:tico"]'); await K.pg.waitForTimeout(100);
-ok((await K.pg.textContent('#cstats')).includes('11 działów · 246 słówek i zwrotów · 72 kwestii w dialogach'), 'Karolina (en polaco): el curso tico con su contenido');
+ok((await K.pg.$$('.card.unit')).length === 11 && (await K.pg.textContent('nav')).includes('Ścieżka'), 'Karolina (en polaco): el curso tico con sus 11 unidades');
 const media = await K.pg.evaluate(async () => {
   const pl = window.COURSES.pl, k = Object.keys(pl.items)[0], it = Object.values(pl.items).find(i => /^[0-9a-f]{4,}/.test(i.p || ''));
   const r = await Promise.all([fetch('a/pl/' + k + '.mp3'), fetch('e/' + it.p + '.svg')]); return r.every(x => x.ok);

@@ -92,8 +92,8 @@ const store = {
   del: k => { try { localStorage.removeItem(k); } catch (e) {} }
 };
 const newDev = () => 'd' + Math.random().toString(36).slice(2, 10);
-const blank = () => ({ v: 1, dev: newDev(), courses: {}, log: {}, ol: {}, devs: {}, cfg: { goal: 10 }, cfgT: 0, resetAt: 0, ach: [] });
-function norm(s) { const b = blank(); s = s && typeof s === 'object' ? s : {}; Object.keys(b).forEach(k => { if (s[k] == null) s[k] = b[k]; }); return s; }
+const blank = () => ({ v: 1, dev: newDev(), courses: {}, log: {}, ol: {}, devs: {}, cfg: { goal: 20 }, cfgT: 0, resetAt: 0, ach: {}, frz: null });
+function norm(s) { const b = blank(); s = s && typeof s === 'object' ? s : {}; Object.keys(b).forEach(k => { if (s[k] == null) s[k] = b[k]; }); if (Array.isArray(s.ach)) s.ach = {}; return s; }
 let S = norm(store.get('puente.v1'));
 let L = Object.assign({ mode: null, uiL: {} }, store.get('puente.local') || {});
 let PROF = store.get('puente.profiles');
@@ -234,22 +234,35 @@ function setupHTML(s) {
 
 function render() {
   const app = $('#app'); if (!app) return;
-  const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode;
-  let h;
+  const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode + '|' + (window.Learn ? Learn.LV.tab + (Learn.inSession() ? 's' : '') : '');
+  let h, lsheet = '';
   try {
     const c = window.PBSync && PBSync.conf();
     if (!c || !me()) h = welcomeHTML();
     else if (!curOpt()) h = homeHTML();
+    else if (curOpt().r === 'learn' && window.Learn) { const o = curOpt(), H = Learn.html(o.c, () => profileHTML(o)); h = H.main + H.nav; lsheet = H.sheet; }
     else { const o = curOpt(); h = `<main id="main">${V.tab === 'profile' ? profileHTML(o) : courseHTML(o)}</main>${navHTML()}`; }
   } catch (e) { console.warn(e); h = `<main id="main"><div class="card"><p>${esc(t('err'))}</p></div></main>`; }
   document.documentElement.lang = lang();
-  app.innerHTML = topHTML() + h + sheetHTML();
+  if (document.body) document.body.classList.toggle('xmas', !!(window.Learn && me() && Learn.xmasOn()));
+  /* lo escrito en los campos se conserva aunque se repinte (por ejemplo, al llegar una sincronización) */
+  const keep = {}, act = document.activeElement && document.activeElement.id;
+  app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
+  app.innerHTML = topHTML() + h + (V.sheet ? sheetHTML() : lsheet);
+  for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
+  if (act && keep[act] != null) { const i = document.getElementById(act); if (i) try { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} }
   const nm = $('#main'); if (nm && render.key === key) nm.scrollTop = sc; render.key = key;
 }
 /* repintado en segundo plano (sincronización): solo el indicador y la tarjeta; nunca toda la vista */
 function bgStatus() {
   const top = $('.top'); if (top) { const d = document.createElement('div'); d.innerHTML = topHTML(); top.replaceWith(d.firstElementChild); }
   const sc = $('#synccard'); if (sc) { const d = document.createElement('div'); d.innerHTML = syncCard(); if (d.firstElementChild) sc.replaceWith(d.firstElementChild); }
+}
+/* llegaron ediciones del tutor, preguntas o grabaciones: se repinta solo si no interrumpe (sin lección abierta ni texto a medio escribir) */
+function bgCourse() {
+  const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+  if (window.Learn && Learn.inSession()) return;
+  clearTimeout(bgCourse.t); bgCourse.t = setTimeout(render, 80);
 }
 function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
 async function copyText(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); } toast(t('copied')); }
@@ -269,14 +282,14 @@ async function linkWith(code) {
 }
 const A = {
   tab: d => { V.tab = d.k === 'profile' ? 'profile' : 'course'; render(); },
-  pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; render(); },
-  home: () => { L.mode = null; saveL(); V.sheet = null; render(); },
+  pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; if (window.Learn) Learn.reset(); render(); },
+  home: () => { L.mode = null; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); render(); },
   picker: () => { V.sheet = { k: 'picker' }; render(); },
   close: () => { V.sheet = null; render(); },
   ui: d => { const o = curOpt(); if (!o || o.r !== 'learn') return; L.uiL[o.c] = d.v === 'pl' ? 'pl' : 'es'; saveL(); render(); },
   syncnow: () => PBSync.run('manual'),
   out: () => { V.sheet = { k: 'out' }; render(); },
-  outyes: () => { PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
+  outyes: () => { if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
     const code = PBSync.readCode(($('#wcode') || {}).value);
     if (!code) { V.werr = `${esc(T.es.wBad)}<br>${esc(T.pl.wBad)}`; render(); return; }
@@ -306,17 +319,36 @@ const A = {
 };
 
 /* ------------------------------------------------------------ arranque */
-function back() { if (V.sheet) { V.sheet = null; render(); return true; } if (V.tab !== 'course') { V.tab = 'course'; render(); return true; } return false; }
+function back() {
+  if (V.sheet) { V.sheet = null; render(); return true; }
+  if (window.Learn && curOpt() && curOpt().r === 'learn') {
+    const LV = Learn.LV;
+    if (LV.sheet) { Learn.A.lclose(); return true; }
+    if (Learn.inSession()) { Learn.A.lquit(); return true; }
+    if (LV.tab !== 'path') { Learn.A.ltab({ k: 'path' }); return true; }
+    return false;
+  }
+  if (V.tab !== 'course') { V.tab = 'course'; render(); return true; } return false;
+}
 function deviceName() { const u = navigator.userAgent; return /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /iPhone/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'web'; }
 function boot() {
   const app = $('#app');
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
-    const f = A[a.dataset.a]; if (f) { ev.preventDefault(); f(a.dataset, a); }
+    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]); if (f) { ev.preventDefault(); f(a.dataset, a); }
   });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { back(); ev.preventDefault(); } });
+  app.addEventListener('input', ev => { if (window.Learn) Learn.input(ev); });
+  document.addEventListener('keydown', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.key === 'Escape') { back(); ev.preventDefault(); return; }
+    if (window.Learn && curOpt() && curOpt().r === 'learn' && !V.sheet && Learn.key(ev)) ev.preventDefault();
+  });
   S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
+  if (window.Learn) Learn.init({
+    S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
+    lang, render, toast, me, today, dev: deviceName, L: () => L, saveL, profiles: () => PROF, myLearn: () => myOpts().filter(o => o.r === 'learn')
+  });
   const c0 = PBSync.conf(); if (c0 && !S.p) { S.p = c0.p; S.repo = c0.repo; saveS(); }
   /* otra pestaña de este navegador cambió de perfil o se desconectó: esta se recarga para no mezclar datos */
   window.addEventListener('storage', e => { if (e.key === 'puente.sync') location.reload(); });
@@ -326,6 +358,9 @@ function boot() {
     set: n => { const before = JSON.stringify(S); S = norm(n); if (JSON.stringify(S) === before) return; saveS(); },
     profiles: p => { if (JSON.stringify(p) === JSON.stringify(PROF)) return; PROF = p; store.set('puente.profiles', p); if (L.mode && !curOpt()) { L.mode = null; saveL(); } render(); },
     peers: p => { PEERS = p || {}; },
+    extra: () => (window.Learn ? Learn.extra() : {}),
+    course: () => bgCourse(),
+    media: () => bgCourse(),
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {
       if (S.p === p && S.repo === repo) return;

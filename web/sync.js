@@ -137,9 +137,16 @@ const tOf = x => (x && x.t) || 0;
 function mergeDay(x, y) { if (!x) return y; if (!y) return x; const o = Object.assign({}, x); for (const k in y) o[k] = Math.max(o[k] || 0, y[k] || 0); return o; }
 function mergeLog(a, b) { const o = Object.assign({}, a || {}); for (const d in (b || {})) o[d] = mergeDay(o[d], b[d]); return o; }
 function lastWins(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) if (!o[k] || tOf(b[k]) > tOf(o[k])) o[k] = b[k]; return o; }
-const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {} });
+const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {}, les: {} });
 /* campos que esta versión no maneja (por ejemplo «imp», lo importado de Polski Box y Tico Box): se conservan tal cual */
-const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt'], CKNOWN = ['cards', 'fav', 'hid', 'ed'];
+const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
+/* protector de racha: n = cuántos tiene (gana el más nuevo); used/got = días en que se usó o se ganó uno (se suman) */
+function mergeFrz(a, b) {
+  if (!a) return b ? JSON.parse(JSON.stringify(b)) : a; if (!b) return a;
+  const o = tOf(b) > tOf(a) ? Object.assign({}, b) : Object.assign({}, a);
+  o.used = Object.assign({}, a.used || {}, b.used || {}); o.got = Object.assign({}, a.got || {}, b.got || {});
+  return o;
+}
 /** local: estado S de la app (con S.dev y S.log de este dispositivo). remote: users/<p>/progress.json. */
 function merge(local, remote) {
   const S = JSON.parse(JSON.stringify(local));
@@ -151,10 +158,12 @@ function merge(local, remote) {
   for (const k in rcs) {
     const a = S.courses[k] = Object.assign(blankCourse(), S.courses[k]), b = rcs[k] || {};
     for (const id in (b.cards || {})) { const x = a.cards[id], y = b.cards[id]; if (tOf(y) < ra) continue; if (!x || tOf(y) > tOf(x)) a.cards[id] = y; }
-    a.fav = lastWins(a.fav, b.fav); a.hid = lastWins(a.hid, b.hid); a.ed = lastWins(a.ed, b.ed);
+    a.fav = lastWins(a.fav, b.fav); a.hid = lastWins(a.hid, b.hid); a.ed = lastWins(a.ed, b.ed); a.les = lastWins(a.les, b.les);
     for (const f in b) if (CKNOWN.indexOf(f) < 0) a[f] = b[f];
   }
   S.xtra = {}; for (const f in remote) if (KNOWN.indexOf(f) < 0) S.xtra[f] = remote[f];
+  S.frz = mergeFrz(S.frz, remote.frz);
+  S.ach = lastWins(S.ach, remote.ach);   // logros: { clave: { t } }
   if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
@@ -164,17 +173,108 @@ function merge(local, remote) {
 function toRemote(S, p) {
   const cfg = {}; SYNC_CFG.forEach(k => { if (S.cfg && k in S.cfg) cfg[k] = S.cfg[k]; });
   const logs = Object.assign({}, S.ol || {}); logs[S.dev] = S.log || {};
-  return Object.assign({}, S.xtra || {}, { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 });
+  const o = Object.assign({}, S.xtra || {}, { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 });
+  if (S.frz) o.frz = S.frz; if (S.ach && Object.keys(S.ach).length) o.ach = S.ach;
+  return o;
 }
 /** Resumen que ve el otro: solo esto se comparte. day = día local de quien escribe (las zonas horarias se tratan en F4). */
 function summary(S, p, day) {
   const all = mergeLog({}, S.log); for (const d in (S.ol || {})) Object.assign(all, mergeLog(all, S.ol[d]));
   const act = d => { const x = all[d]; return !!x && ((x.v || 0) + (x.xp || 0)) > 0; };
-  let streak = 0, d = day; if (!act(d)) d--; while (act(d)) { streak++; d--; }
+  const used = (S.frz && S.frz.used) || {};   // días protegidos por un protector de racha
+  let streak = 0, d = day; if (!act(d)) d--; while (act(d) || used[d]) { streak++; d--; }
   let xpWeek = 0; for (let i = 0; i < 7; i++) xpWeek += (all[day - i] && all[day - i].xp) || 0;
-  return { v: 1, p, streak, day, today: act(day), xpWeek, level: null, unit: null, ach: (S.ach && S.ach.slice()) || [] };
+  return { v: 1, p, streak, day, today: act(day), xpWeek, level: null, unit: null, ach: Object.keys(S.ach || {}).sort() };
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/* ---------------- medios del tutor por curso (courses/<c>/voice/*.mp3, img/*.jpg), guardados en IndexedDB para usarlos sin conexión
+   Copiado y adaptado de Tico Box. */
+const okKey = k => /^[A-Za-z0-9_-]{1,40}$/.test(k);
+let idb = null;
+const STORES = []; COURSES.forEach(c => STORES.push(c + '-voice', c + '-img'));
+function db() {
+  if (idb) return idb;
+  idb = new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open('puentebox', 1);
+      r.onupgradeneeded = () => { const d = r.result; STORES.forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n); }); };
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+  return idb;
+}
+function store(name) {
+  const mem = {};
+  return {
+    async get(k) {
+      if (mem[k]) return mem[k];
+      try { const d = await db(); return await new Promise(r => { const q = d.transaction(name).objectStore(name).get(k); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); }); } catch (e) { return null; }
+    },
+    async put(k, b64) { try { const d = await db(); await new Promise(r => { const tx = d.transaction(name, 'readwrite'); tx.objectStore(name).put(b64, k); tx.oncomplete = tx.onerror = r; }); } catch (e) { mem[k] = b64; } },
+    async del(k) { delete mem[k]; try { const d = await db(); d.transaction(name, 'readwrite').objectStore(name).delete(k); } catch (e) {} }
+  };
+}
+function media(course, kind, ext, onNew) {
+  const IK = `puente.${course}.${kind}idx`, MK = `puente.${course}.${kind}meta`, S = store(course + '-' + kind), dir = `courses/${course}/${kind}/`;
+  let idx = jget(IK, {}), loc = jget(MK, {}), pref = false;
+  async function fetchOne(c, k) {
+    const r = await gh(c, 'GET', dir + k + '.' + ext);
+    if (r.status !== 200) throw httpErr(r);
+    const b64 = JSON.parse(r.text).content.replace(/\s/g, '');
+    await S.put(k, b64); loc[k] = (idx[k] && idx[k].at) || Date.now(); sset(MK, JSON.stringify(loc));
+    if (onNew) onNew(k, b64);
+    return b64;
+  }
+  return {
+    setIndex(items, c, all) { idx = items || {}; sset(IK, JSON.stringify(idx)); return this.prefetch(c, all); },
+    /** baja lo nuevo o reemplazado (las fotos siempre; las voces, solo las que ya estaban o si all) y borra lo que se quitó */
+    async prefetch(c, all) {
+      if (pref || !c) return; pref = true;
+      try {
+        for (const k in loc) if (!idx[k]) { await S.del(k); delete loc[k]; if (onNew) onNew(k, null); }
+        sset(MK, JSON.stringify(loc));
+        for (const k in idx) {
+          if (!okKey(k) || (loc[k] || 0) >= (idx[k].at || 0)) continue;
+          if (!all && !(k in loc)) continue;
+          try { await fetchOne(c, k); } catch (e) { if (e.message === 'offline') break; }
+        }
+      } finally { pref = false; }
+    },
+    has: k => !!(k && idx[k]), meta: k => idx[k] || null, keys: () => Object.keys(idx), count: () => Object.keys(idx).length,
+    local: k => !!idx[k] && (loc[k] || 0) >= (idx[k].at || 1),
+    localCount: () => Object.keys(idx).filter(k => (loc[k] || 0) >= (idx[k].at || 1)).length,
+    async get(k) { if (!idx[k]) return null; let b = (loc[k] || 0) >= (idx[k].at || 0) ? await S.get(k) : null; if (!b && conf()) { try { b = await fetchOne(conf(), k); } catch (e) { b = await S.get(k); } } return b; },
+    raw: S
+  };
+}
+const IMGURL = {};
+function setImgURL(c, k, b64) {
+  const id = c + ':' + k;
+  if (IMGURL[id]) { try { URL.revokeObjectURL(IMGURL[id]); } catch (e) {} delete IMGURL[id]; }
+  if (b64) { try { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); IMGURL[id] = URL.createObjectURL(new Blob([u8], { type: 'image/jpeg' })); } catch (e) {} }
+  clearTimeout(setImgURL.t); setImgURL.t = setTimeout(() => api && api.media && api.media(), 120);
+}
+const VOICE = {}, IMG = {};
+COURSES.forEach(c => { VOICE[c] = media(c, 'voice', 'mp3'); IMG[c] = media(c, 'img', 'jpg', (k, b) => setImgURL(c, k, b)); });
+async function loadImgs() { for (const c of COURSES) for (const k of IMG[c].keys()) { if (IMGURL[c + ':' + k] || !IMG[c].local(k)) continue; const b = await IMG[c].raw.get(k); if (b) setImgURL(c, k, b); } }
+const allVoice = c => sget(`puente.${c}.allvoice`) === '1';
+/* ediciones del tutor, preguntas y medios de los cursos del perfil */
+const CF = {};   // CF[curso] = { edits, asks }
+COURSES.forEach(c => { CF[c] = jget(`puente.${c}.files`, { edits: null, asks: [] }); });
+async function courseFiles(c, prof) {
+  const mine = ((prof.profiles[c.p] || {}).roles || []).map(r => r.c);
+  for (const k of COURSES) {
+    if (mine.indexOf(k) < 0) continue;
+    const opt = async (p, fn) => { try { const f = await getCached(c, `courses/${k}/${p}`); fn(f.data); } catch (e) { if (e.message !== 'repo') throw e; } };
+    await opt('edits.json', d => { CF[k].edits = d || null; });
+    await opt('asks.json', d => { CF[k].asks = (d && d.items) || []; });
+    sset(`puente.${k}.files`, JSON.stringify(CF[k]));
+    await opt('voice.json', d => { VOICE[k].setIndex(d && d.items, c, allVoice(k)); });
+    await opt('img.json', d => { IMG[k].setIndex(d && d.items, c, true); });
+  }
+  api.course && api.course();
+}
 
 /* ---------------- el motor, conectado a la app con PBSync.attach(api) */
 let api = null, busy = null, again = false, timer = null;
@@ -192,6 +292,7 @@ async function run(reason) {
         api.set(merge(api.get(), rf.data));
         const up = toRemote(api.get(), c.p);
         if (!rf.data || !same(up, rf.data)) await putFile(c, path, up, rf.sha, `progreso de ${c.p} (${api.device()})`);
+        await courseFiles(c, pf.data);
         await writeSummary(c);
         const peers = {};
         for (const p of Object.keys(pf.data.profiles)) {
@@ -210,7 +311,7 @@ async function run(reason) {
   if (again) { again = false; return run('again'); }
 }
 async function writeSummary(c) {
-  const path = `users/${c.p}/summary.json`, s = summary(api.get(), c.p, api.day());
+  const path = `users/${c.p}/summary.json`, s = Object.assign(summary(api.get(), c.p, api.day()), api.extra ? api.extra() : {});
   let last = jget(SUM, null);
   if (last && same(last.data, s)) return;
   for (let n = 0; n < 3; n++) {
@@ -226,6 +327,7 @@ window.PBSync = {
   DEFAULT_REPO, COURSES, DEBOUNCE, TICK,
   attach(a) {
     api = a;
+    loadImgs();
     if (conf()) setTimeout(() => run('boot'), 400);
     setInterval(() => { if (document.visibilityState !== 'hidden') run('tick'); }, TICK);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); run('hide'); } else soon(500); });
@@ -255,8 +357,30 @@ window.PBSync = {
     r.size = info.size;
     return r;
   },
+  /** archivos del curso: ediciones del tutor { hid, ed } y preguntas */
+  files: c => CF[c],
+  /** grabaciones del tutor: has(k), meta(k) → { at, tx }, get(k) → MP3 en base64 */
+  voice: c => ({ has: VOICE[c].has, meta: VOICE[c].meta, count: VOICE[c].count, localCount: VOICE[c].localCount, local: VOICE[c].local, get: k => VOICE[c].get(k) }),
+  img: c => ({ url: k => IMGURL[c + ':' + k] || null, count: IMG[c].count }),
+  allVoice,
+  /** descargar todas las grabaciones del curso para usarlas sin conexión (y seguir bajando las nuevas) */
+  async downloadAll(c, on) { sset(`puente.${c}.allvoice`, on ? '1' : null); if (on && conf()) await VOICE[c].prefetch(conf(), true); },
+  /** «Pregunta al tutor»: agrega la pregunta a courses/<c>/asks.json (leer, agregar, escribir; reintenta si otro escribió a la vez) */
+  async ask(course, k, q, dev) {
+    const c = conf(); if (!c) throw new Error('nosync');
+    const item = { id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k, q, at: Date.now(), dev, by: c.p };
+    const path = `courses/${course}/asks.json`;
+    for (let n = 0; n < 4; n++) {
+      const f = await getFile(c, path); const d = f.data || { v: 1, items: [] }; d.items = d.items || []; d.items.push(item);
+      try { await putFile(c, path, d, f.sha, `pregunta de ${c.p}`); CF[course].asks = d.items; sset(`puente.${course}.files`, JSON.stringify(CF[course])); api && api.course && api.course(); return item; }
+      catch (e) { if (e.message !== 'conflict' || n === 3) throw e; }
+    }
+  },
   /** tamaño aproximado del repo de datos, en KB */
   async size() { const c = conf(); if (!c) return null; return (await check(c)).size; },
-  disconnect() { clearTimeout(timer); setConf(null); }
+  disconnect() {
+    clearTimeout(timer); setConf(null);
+    COURSES.forEach(c => { ['voiceidx', 'voicemeta', 'imgidx', 'imgmeta', 'files', 'allvoice'].forEach(x => sset(`puente.${c}.${x}`, null)); });
+  }
 };
 })();
