@@ -305,12 +305,21 @@ function boot() {
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { back(); ev.preventDefault(); } });
   S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
+  const c0 = PBSync.conf(); if (c0 && !S.p) { S.p = c0.p; S.repo = c0.repo; saveS(); }
+  /* otra pestaña de este navegador cambió de perfil o se desconectó: esta se recarga para no mezclar datos */
+  window.addEventListener('storage', e => { if (e.key === 'puente.sync') location.reload(); });
   render();
   PBSync.attach({
     get: () => S,
     set: n => { const before = JSON.stringify(S); S = norm(n); if (JSON.stringify(S) === before) return; saveS(); },
     profiles: p => { if (JSON.stringify(p) === JSON.stringify(PROF)) return; PROF = p; store.set('puente.profiles', p); if (L.mode && !curOpt()) { L.mode = null; saveL(); } render(); },
     peers: p => { PEERS = p || {}; },
+    /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
+    bind: (p, repo) => {
+      if (S.p === p && S.repo === repo) return;
+      if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
+      S.p = p; S.repo = repo; S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
+    },
     device: deviceName,
     day: today,
     status: bgStatus

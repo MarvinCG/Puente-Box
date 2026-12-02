@@ -209,6 +209,30 @@ await APC.p.click('[data-a="tab"][data-k="profile"]'); await APC.p.click('[data-
 ok((await txt(APC)).includes('Bienvenido a Puente Box') && await APC.p.evaluate(() => PBSync.conf() === null), 'desconectar vuelve a la bienvenida');
 await APC.ctx.close();
 
+/* ---- 10b. el mismo navegador con los dos enlaces, y dos pestañas del mismo perfil */
+{
+  const ctx = await br.newContext({ viewport: PC, serviceWorkers: 'block' }); await fakeGitHub(ctx);
+  const t1 = await ctx.newPage(); t1.on('pageerror', e => errs.push('pestaña1: ' + e.message));
+  await t1.goto(B + '#' + codeA); await t1.waitForTimeout(700);
+  await t1.evaluate(() => { const S = JSON.parse(JSON.stringify(__pb.S())); S.courses.pl = { cards: { 'pl:99': { b: 3, t: 999 } }, fav: {}, hid: {}, ed: {} }; __pb.setS(S); });
+  await t1.evaluate(() => PBSync.run('test'));
+  const devA = await t1.evaluate(() => __pb.S().dev);
+  const t2 = await ctx.newPage(); t2.on('pageerror', e => errs.push('pestaña2: ' + e.message));
+  await t2.goto(B + '#' + codeK); await t2.waitForTimeout(900);
+  const rk = J('users/karolina/progress.json');
+  ok(!(rk.courses.pl && rk.courses.pl.cards['pl:99']) && !rk.devs[devA] && !rk.logs[devA], 'abrir el enlace de Karolina en el navegador de Aarón no pasa su progreso ni su dispositivo al de ella');
+  ok(await t2.evaluate(() => __pb.me().id === 'karolina' && __pb.S().p === 'karolina'), 'ese navegador queda como Karolina, con progreso propio');
+  await t1.waitForTimeout(600);
+  ok(await t1.evaluate(() => __pb.me() && __pb.me().id === 'karolina'), 'la otra pestaña se recarga y ya no escribe como Aarón');
+  // dos pestañas del mismo perfil: la sincronización se estabiliza (no hay commits sin fin)
+  await t1.reload(); await t1.waitForTimeout(500); await t2.reload(); await t2.waitForTimeout(500);
+  for (let i = 0; i < 2; i++) { await t1.evaluate(() => PBSync.run('test')); await t2.evaluate(() => PBSync.run('test')); }
+  const p0 = puts;
+  for (let i = 0; i < 3; i++) { await t1.evaluate(() => PBSync.run('test')); await t2.evaluate(() => PBSync.run('test')); }
+  ok(puts === p0, 'dos pestañas abiertas del mismo perfil no generan escrituras sin fin');
+  await ctx.close();
+}
+
 /* ---- 11. monkey: clics al azar en teléfono, PC y horizontal */
 for (const [nm, vp] of [['teléfono', PHONE], ['PC', PC], ['horizontal', LAND]]) {
   const d = await device('monkey-' + nm, B + '#' + codeK, vp); await d.p.waitForTimeout(600);

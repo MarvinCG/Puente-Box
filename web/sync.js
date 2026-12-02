@@ -129,7 +129,7 @@ async function init(c, profiles) {
 /* ---------------- reglas de fusión (funciones puras; las prueba tools/test_f0.mjs)
    - Tarjetas: por ítem, gana la más nueva por timestamp (t).
    - Registros (logs): uno por dispositivo; el de cada dispositivo solo lo escribe ese dispositivo.
-   - fav, hid y ed: por clave, gana el último cambio.
+   - fav, hid, ed y devs: por clave, gana el último cambio.
    - Ajustes sincronizados (SYNC_CFG): gana el último que escribió (cfgT). Lo demás es de cada dispositivo.
    - Borrar el progreso (resetAt) descarta las tarjetas anteriores en todos los dispositivos. */
 const SYNC_CFG = ['goal'];
@@ -154,7 +154,7 @@ function merge(local, remote) {
   if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
-  S.devs = Object.assign({}, remote.devs || {}, S.devs || {});
+  S.devs = lastWins(S.devs, remote.devs);   // por dispositivo, gana el más reciente (si no, dos pestañas se pisan sin fin)
   return S;
 }
 function toRemote(S, p) {
@@ -236,7 +236,7 @@ window.PBSync = {
     if (!pf.data || !pf.data.profiles) throw new Error('noinit');
     if (!pf.data.profiles[c.p]) throw new Error('profile');
     const prev = conf(); if (!prev || prev.repo !== c.repo || prev.p !== c.p) { etags = {}; sset(ETAGS, null); sset(SUM, null); }
-    setConf(c); api && api.profiles(pf.data);
+    setConf(c); api && api.bind && api.bind(c.p, c.repo); api && api.profiles(pf.data);
     await run('connect');
     return pf.data;
   },
