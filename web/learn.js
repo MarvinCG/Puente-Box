@@ -18,7 +18,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const LT = {
 es: {
  path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil', social: 'Juntos',
- unit: 'Unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
+ unit: 'Unidad', game: 'Juego de la unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
  goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
@@ -44,7 +44,7 @@ es: {
 },
 pl: {
  path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil', social: 'Razem',
- unit: 'Dział', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
+ unit: 'Dział', game: 'Gra działu', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
  goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
@@ -104,7 +104,9 @@ function C(c) {
   const w = (window.PBSync && PBSync.files(c) && PBSync.files(c).words) || [];
   const key = w.length + ':' + w.reduce((a, x) => a + (x.del ? 1 : 0) + (x.at || 0) % 997, 0);
   if (CMEMO[c] && CMEMO[c].key === key) return CMEMO[c].v;
-  if (!w.length) { CMEMO[c] = { key, v: base }; return base; }
+  /* cada unidad termina con su juego (Fase 6), en el nivel «Repaso de unidad», antes del repaso */
+  const withGame = u => Object.assign({}, u, { levels: u.levels.map((lv, i) => i < u.levels.length - 1 || !lv.review ? lv : Object.assign({}, lv, { lessons: lv.lessons.filter(l => l.kind !== 'review').concat([{ id: `${c}:${u.k}:game`, kind: 'game', items: [] }], lv.lessons.filter(l => l.kind === 'review')) })) });
+  if (!w.length) { const v = Object.assign({}, base, { units: base.units.map(withGame) }); CMEMO[c] = { key, v }; return v; }
   const items = Object.assign({}, base.items), keys = [];
   w.forEach((x, i) => { if (x.del || !x.tx) return; const k = 't' + i; keys.push(k);
     items[k] = { k, u: 'tutor', t: 'w', tx: x.tx, es: x.es || '', neu: x.neu || '', pl: x.pl || '', r: x.r || (c === 'pl' ? '' : 'N'), n: x.n || '', ej: x.ej || '', p: x.p || '', tch: 1 }; });
@@ -112,7 +114,7 @@ function C(c) {
   const levels = []; for (let i = 0; i < ls.length; i += 2) levels.push({ n: levels.length + 1, lessons: ls.slice(i, i + 2) });
   if (keys.length) levels.push({ n: levels.length + 1, review: 1, lessons: [{ id: `${c}:tutor:rev`, kind: 'review', items: keys }] });
   const unit = { k: 'tutor', es: c === 'pl' ? 'De tu profesora' : 'De tu tutor', pl: c === 'pl' ? 'Od nauczycielki' : 'Od nauczyciela', ic: '1f9d1-200d-1f3eb', sit: 1, ds: '', dl: [], n: keys.length, levels };
-  const v = Object.assign({}, base, { items, units: keys.length ? base.units.concat([unit]) : base.units, sections: keys.length ? base.sections.concat([{ k: 'tutor', es: unit.es, pl: unit.pl, units: ['tutor'] }]) : base.sections });
+  const v = Object.assign({}, base, { items, units: (keys.length ? base.units.concat([unit]) : base.units).map(withGame), sections: keys.length ? base.sections.concat([{ k: 'tutor', es: unit.es, pl: unit.pl, units: ['tutor'] }]) : base.sections });
   CMEMO[c] = { key, v }; return v;
 }
 const CSOK = new WeakSet();   // cursos ya revisados (se llama muchas veces por pintado)
@@ -299,6 +301,11 @@ function exercise(c, k, round) {
 function startLesson(c, id) {
   const l = lessons(c).find(x => x.id === id); if (!l) return;
   stopAudio();
+  if (l.kind === 'game') {
+    const g = window.Games && Games.unitGame(c, l.u); LV.sheet = null;
+    if (g) { Games.start(c, g, l.u, l.id); return; }
+    cs(c).les[l.id] = { d: X.today(), t: Date.now(), n: 1, kind: 'game' }; X.save(); X.render(); return;   // unidad sin juego posible: se da por hecha
+  }
   if (l.kind === 'dialog') {
     const lines = l.items.map(k => C(c).items[k]).filter(Boolean);
     LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0 };
@@ -423,12 +430,12 @@ function pathHTML(c) {
   const sec = K.sections.map(se => `<h3 class="sech">${esc(se[X.lang()] || se.es)}</h3>` + se.units.map(uk => unitCard(c, K.units.find(u => u.k === uk), w)).join('')).join('');
   return hero + (xm && c === 'tico' ? xmCard(c) : '') + (xm && c === 'pl' ? xmCard(c) : '') + fdh + `<div class="card"><h2>${esc(t('curUnit'))}</h2><b>${esc(unitName(c, w.u))}</b> · ${esc(t('level', { n: w.level }))} · ${esc(t('unitPct', { p: w.pct }))}<div class="bar"><i style="width:${w.pct}%"></i></div></div>` + sec;
 }
-function lessonLabel(l) { return l.kind === 'dialog' ? t('dialog') : l.kind === 'review' ? t('unitRev') : t('lesson', { n: l.n }); }
+function lessonLabel(l) { return l.kind === 'dialog' ? t('dialog') : l.kind === 'review' ? t('unitRev') : l.kind === 'game' ? t('game') : t('lesson', { n: l.n }); }
 function unitCard(c, u, w) {
   const pct = unitPct(c, u), open = w.u.k === u.k || LV.open === u.k;
   const nodes = u.levels.map(lv => `<div class="lvl"><div class="lvh">${esc(lv.review ? t('unitRev') : t('level', { n: lv.n }))}</div><div class="nodes">${lv.lessons.map((l, i) => {
     const L = Object.assign({ u: u.k, lv: lv.n }, l), d = lessonDone(c, L), o = lessonOpen(c, L), here = w.l.id === l.id;
-    const ic = l.kind === 'dialog' ? '💬' : l.kind === 'review' ? '🏆' : d ? '✓' : String(l.n);
+    const ic = l.kind === 'dialog' ? '💬' : l.kind === 'review' ? '🏆' : l.kind === 'game' ? '🎮' : d ? '✓' : String(l.n);
     return `<button class="node${d ? ' done' : ''}${here ? ' here' : ''}${o ? '' : ' lock'} k-${l.kind}" data-a="lles" data-id="${esc(l.id)}" style="--o:${(i % 2) * 34}px" aria-label="${esc(lessonLabel(L))}${d ? ' · ' + esc(t('done')) : o ? '' : ' · ' + esc(t('locked'))}">${o || d ? ic : '🔒'}</button>`;
   }).join('')}</div></div>`).join('');
   return `<div class="card unit${open ? ' open' : ''}" id="u-${esc(u.k)}"><button class="uhd" data-a="lunit" data-k="${esc(u.k)}">${u.ic ? `<img class="uic" src="e/${u.ic}.svg" alt="" loading="lazy">` : ''}<span class="ut"><b>${esc(unitName(c, u))}</b><small>${esc(t('items', { n: u.n }))}${u.dl.length ? ' · ' + esc(t('dlLines', { n: u.dl.length })) : ''}</small></span><span class="up">${pct}%</span></button>
@@ -455,7 +462,7 @@ function reviewHTML(c) {
     ${due.length ? `<button class="btn mt" data-a="lrev" id="rvgo">${esc(t('rvStart'))}</button>` : ''}</div>
    <div class="card"><h2>${esc(t('boxes'))}</h2><div class="boxes7">${[1, 2, 3, 4, 5].map(n => `<div class="bx"><b>${b[n]}</b><span>${esc(t('box', { n }))}</span></div>`).join('')}<div class="bx m"><b>${b[6]}</b><span>${esc(t('mastered'))}</span></div></div>
    <div class="small mt">${fresh} · ${esc(t('boxNew').toLowerCase())}</div></div>
-   <div class="card"><h2>⭐ ${esc(t('fav'))}</h2><button class="btn s" data-a="ltab" data-k="fav">${esc(t('favRev'))}</button></div>`;
+   <div class="card"><h2>⭐ ${esc(t('fav'))}</h2><button class="btn s" data-a="ltab" data-k="fav">${esc(t('favRev'))}</button></div>${window.Games ? Games.listHTML(c) : ''}`;
 }
 function wrow(c, k) {
   const it = item(c, k), o = cs(c).cards[k], f = cs(c).fav[k] && cs(c).fav[k].f;
@@ -588,6 +595,7 @@ const ICON = {
 const segWords = () => `<div class="seg mb"><button class="${LV.tab === 'words' && LV.wf === 'all' ? 'on' : ''}" data-a="lwf" data-v="all">${esc(t('all'))}</button><button class="${LV.tab === 'fav' ? 'on' : ''}" data-a="ltab" data-k="fav">⭐ ${esc(t('fav'))}</button><button class="${LV.tab === 'words' && LV.wf === 'hid' ? 'on' : ''}" data-a="lwf" data-v="hid">${esc(t('hidden'))}</button></div>`;
 function html(c, profileHTML) {
   LV.c = c;
+  if (window.Games && Games.on(c)) return { main: `<main id="main" class="sess">${safe(Games.html)}</main>`, nav: '', sheet: '' };
   if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: '' };
   if (LV.sess) LV.sess = null;
   if (TABS.indexOf(LV.tab) < 0 && LV.tab !== 'fav') LV.tab = 'path';
@@ -672,6 +680,7 @@ const A = {
 };
 /* teclado: 1–4 elegir, Enter continuar, Espacio escuchar */
 function key(ev) {
+  if (window.Games && Games.GV.g) return Games.key(ev);
   const s = LV.sess; if (!s || s.end && ev.key !== 'Enter') return false;
   const tg = ev.target, typing = tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA');
   if (ev.key === 'Enter') {
@@ -708,6 +717,8 @@ function extra() {
 /* pruebas: respuesta correcta del paso actual y recorrido completo de una lección con las mismas funciones de la interfaz */
 function correct() { const e = cur(); return e ? e.ans : null; }
 function autoplay(c, id, mistakes) {
+  const l = lessons(c).find(x => x.id === id);
+  if (l && l.kind === 'game') { startLesson(c, id); const r = window.Games && Games.GV.g ? Games.autoplay() : { end: true }; if (window.Games) Games.exit(); return { end: r.end, xp: 0, ok: r.ok || 0, tot: 0, steps: 1, types: ['game:' + (r.kind || 'ninguno')] }; }
   startLesson(c, id); let guard = 0; const s = LV.sess;
   while (LV.sess === s && !s.end && guard++ < 500) {
     if (s.kind === 'dialog') { dialogStep(); continue; }

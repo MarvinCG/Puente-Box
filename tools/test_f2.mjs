@@ -120,7 +120,7 @@ ok(J('users/aaron/progress.json').imp && J('users/aaron/progress.json').courses.
 
 /* ---- 4. todas las lecciones de los dos cursos, de punta a punta (mismas funciones que la interfaz) */
 const allPl = await A.pg.evaluate(() => { const r = []; const t0 = performance.now(); for (const l of Learn.lessons('pl')) { const x = Learn.autoplay('pl', l.id, 0.15); r.push([l.id, x.end, x.steps, x.types.filter(y => y !== 'intro').length]); } Learn.LV.sess = null; __pb.render(); return { r, ms: performance.now() - t0 }; });
-ok(allPl.r.length === 167 && allPl.r.every(x => x[1] && x[2] > 0), `polaco: las 167 lecciones se completan (${Math.round(allPl.ms)} ms)`);
+ok(allPl.r.length === 196 && allPl.r.every(x => x[1] && x[2] > 0), `polaco: las 196 lecciones (con los 29 juegos de unidad) se completan (${Math.round(allPl.ms)} ms)`);
 const types = await A.pg.evaluate(() => { const s = new Set(); for (let i = 0; i < 40; i++) { ['w010', 'w300', 'w450', 'w020'].forEach(k => { s.add(Learn.exercise('pl', k, 1).type); s.add(Learn.exercise('pl', k, 2).type); }); } return [...s].sort(); });
 ok(['build', 'dict', 'listen', 'mean', 'say', 'write'].every(x => types.includes(x)), 'los 6 tipos de ejercicio aparecen: significado, escuchar, cómo se dice, escribir, dictado y ordenar la frase');
 ok(await A.pg.evaluate(() => Learn.checkText('dzien dobry', 'Dzień dobry') === 1 && Learn.checkText('Dzień dobry!', 'Dzień dobry') === 2 && Learn.checkText('ona', 'on / ona / ono') === 2 && Learn.checkText('nie', 'tak') === 0), 'escribir: acepta sin acentos (con aviso), variantes «a / b» y rechaza lo incorrecto');
@@ -206,7 +206,7 @@ const ex = await K.pg.evaluate(() => { const e = Learn.exercise('tico', 'e0', 1)
 ok(ex.ans === ex.neu, 'en tico, «¿Qué significa?» se responde con el español neutro');
 await K.pg.click('#lgo'); const kk = await uiRun(K.pg); ok(kk.has('end'), 'Karolina completa una lección por la interfaz');
 const allT = await K.pg.evaluate(() => { const r = []; for (const l of Learn.lessons('tico')) { const x = Learn.autoplay('tico', l.id, 0.1); r.push(x.end && x.steps > 0); } Learn.LV.sess = null; __pb.render(); return r; });
-ok(allT.length === 64 && allT.every(Boolean), 'tico: las 64 lecciones se completan');
+ok(allT.length === 75 && allT.every(Boolean), 'tico: las 75 lecciones (con los 11 juegos) se completan');
 const played = await K.pg.evaluate(() => (window.__played || []).every(s => !s.includes('a/pl/')));
 ok(played, 'en el curso tico nunca suena audio generado');
 // diálogo y juego de roles por la interfaz

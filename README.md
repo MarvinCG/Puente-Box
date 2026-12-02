@@ -43,6 +43,8 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 2. En GitHub › Puente-Box › Settings › Secrets and variables › Actions, crea dos secretos: `VAPID_PRIVATE` (la clave privada que muestra la app) y `DATA_TOKEN` (el token del repo de datos). [Guía oficial](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions).
 3. En cada dispositivo: Perfil › Recordatorios › «Activar en este dispositivo», y elegir días y hora por curso. En iPhone/iPad, primero instalar la app en la pantalla de inicio ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)).
 
+**Fase 6** — juegos (`web/games.js`), en la ruta (🎮 al final de cada unidad) y en Repaso › Juegos: emparejar, escucha y elige, contrarreloj, ordena la frase, registro (formal/informal; en tico «¿Se lo dirías a la suegra?»), deletrear, dictado, polaco ↔ español / tico ↔ neutro, ¿usted, vos o tú?, completa el diálogo y direcciones a la tica. Los de escucha solo usan frases con voz (en tico, desde 8 grabaciones).
+
 ### Actualizar el contenido desde Polski Box y Tico Box
 
 Mientras las apps viejas sigan en uso, su contenido se puede volver a traer (solo lectura sobre ellas):
