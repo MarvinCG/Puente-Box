@@ -178,6 +178,7 @@ function profileHTML(o) {
   return `<div class="card"><h2>${esc(t('profile'))}</h2><div class="big2">${esc(m.name)}</div><ul class="roles">${roles}</ul>
     <div class="srow"><div class="l">${esc(t('ui'))}</div>${seg}</div></div>
    ${syncCard()}
+   ${window.Push ? Push.card() : ''}
    ${isAdmin() ? `<div class="card"><h2>🔑 ${esc(t('admin'))}</h2><p class="small">${esc(t('adminSub'))}</p>
      <div class="small" id="size">${V.size != null ? esc(t('size', { s: kb(V.size) })) : ''}</div>
      <div class="btns two mt"><button class="btn sm" data-a="setup">${esc(t('adminBtn'))}</button><button class="btn s sm" data-a="size">${esc(t('sizeBtn'))}</button></div></div>` : ''}
@@ -342,11 +343,11 @@ function boot() {
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
-    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]);
+    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
     if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); f(a.dataset, a); }
   });
   app.addEventListener('input', ev => { if (window.Learn && Learn.input(ev)) return; if (window.Teach) Teach.input(ev); });
-  app.addEventListener('change', ev => { if (window.Teach) Teach.change(ev); });
+  app.addEventListener('change', ev => { if (window.Push && ev.target.closest('#pushcard')) { Push.change(ev); return; } if (window.Teach) Teach.change(ev); });
   document.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (ev.key === 'Escape') { back(); ev.preventDefault(); return; }
@@ -355,7 +356,8 @@ function boot() {
   S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
   const ctx = {
     S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
-    lang, render, toast, me, today, dev: deviceName, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
+    lang, render, toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
+    langFor: o => { const m = me(), nat = m && m.native === 'pl' ? 'pl' : 'es'; if (o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; } return nat; }, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
   };
   if (window.Learn) Learn.init(ctx);
   if (window.Teach) Teach.init(ctx);

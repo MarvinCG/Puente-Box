@@ -33,6 +33,16 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 - **Voces**: en el curso polaco, la de Karolina donde grabó y la voz generada donde no; en el curso tico, solo la de Aarón. Descarga de todo el audio para usar sin conexión.
 - Tema navideño Costa Rica · Polonia (Perfil › Tema navideño).
 
+**Fase 3** — enseñar (`web/teach.js`): Agregar (LanguageTool + lista local, emoji automático, foto), Grabar en serie con cola de subida, Frases con filtros (sin voz, desactualizadas, sin foto, ocultas, por revisar, corregidas por el estudiante, con preguntas, favoritas del estudiante), Preguntas y panel del Estudiante.
+
+**Fase 4** — juntos (`web/social.js`): el avance del otro, duelo semanal (gana quien cumpla más días su meta; desempate por XP), retos con bonus y reacciones rápidas.
+
+**Fase 5** — recordatorios (`web/push.js`, `tools/push.mjs`, `.github/workflows/recordatorios.yml`). Para activarlos, una sola vez:
+
+1. En la app, como Aarón: Perfil › «Claves de recordatorios» › «Generar claves». La pública queda en el repo de datos.
+2. En GitHub › Puente-Box › Settings › Secrets and variables › Actions, crea dos secretos: `VAPID_PRIVATE` (la clave privada que muestra la app) y `DATA_TOKEN` (el token del repo de datos). [Guía oficial](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions).
+3. En cada dispositivo: Perfil › Recordatorios › «Activar en este dispositivo», y elegir días y hora por curso. En iPhone/iPad, primero instalar la app en la pantalla de inicio ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)).
+
 ### Actualizar el contenido desde Polski Box y Tico Box
 
 Mientras las apps viejas sigan en uso, su contenido se puede volver a traer (solo lectura sobre ellas):

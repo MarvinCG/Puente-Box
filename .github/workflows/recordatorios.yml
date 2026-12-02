@@ -1,0 +1,36 @@
+name: Recordatorios
+
+# Cada hora (minuto 7) revisa a quién le toca un aviso en su hora local y lo envía con Web Push.
+# Necesita los secretos DATA_TOKEN (token fine-grained del repo de datos) y VAPID_PRIVATE (se genera en la app,
+# Perfil › «Claves de recordatorios»). Sin ellos, termina sin enviar nada.
+# Ojo: GitHub desactiva las tareas programadas de un repo público tras 60 días sin actividad; la app avisa.
+# https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recordatorios
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar web-push
+        run: cd tools && npm install --no-save --no-audit --no-fund web-push@3.6.7
+      - name: Enviar los avisos que tocan
+        env:
+          DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          DATA_REPO: MarvinCG/puente-box-data
+        run: node tools/push.mjs

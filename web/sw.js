@@ -1,6 +1,6 @@
 /* Caché sin conexión de Puente Box. El build reemplaza VERSION con el SHA del commit. */
 const VERSION = 'pb-dev';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'teach.js', 'social.js', 'recorder.js', 'vendor/lame.min.js', 'sync.js', 'data-pl.js', 'data-tico.js', 'audio-hd-pl.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'teach.js', 'social.js', 'push.js', 'recorder.js', 'vendor/lame.min.js', 'sync.js', 'data-pl.js', 'data-tico.js', 'audio-hd-pl.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -12,4 +12,15 @@ self.addEventListener('fetch', e => {
   }
   // archivos de la app: primero la red para que lleguen las actualizaciones; la caché cuando no hay conexión
   e.respondWith(fetch(e.request).then(n => { if (n.ok) { const copy = n.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return n; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+});
+
+/* recordatorios (Web Push): el aviso lo manda la tarea programada de GitHub Actions (tools/push.mjs) */
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Puente Box', { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'pb', data: { url: d.url || './' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => { for (const w of ws) if (w.url.startsWith(self.registration.scope)) { w.focus(); return w.navigate ? w.navigate(url) : null; } return self.clients.openWindow(url); }));
 });

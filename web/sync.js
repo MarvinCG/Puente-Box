@@ -397,6 +397,8 @@ window.PBSync = {
   social: () => SOC,
   peerProgress: id => PEERP[id] || null,
   update, putBin,
+  /** leer un JSON del repo de datos (null si no existe) */
+  async readJSON(path) { const c = conf(); if (!c) throw new Error('nosync'); return (await getFile(c, path)).data; },
   /** después de escribir un archivo del curso, actualiza la copia local sin esperar a la próxima sincronización */
   setFile(c, k, v) { CF[c][k] = v; sset(`puente.${c}.files`, JSON.stringify(CF[c])); api && api.course && api.course(); },
   setSocial(k, v) { SOC[k] = v; sset('puente.social', JSON.stringify(SOC)); api && api.course && api.course(); },
