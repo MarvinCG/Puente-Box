@@ -39,6 +39,7 @@ jobs:
       # Si algo falla aquí, el sitio se publica igual con los audios de eSpeak.
       - name: Voz generada del curso polaco con Piper
         continue-on-error: true
+        timeout-minutes: 10   # si tarda más, se publica igual con la voz de eSpeak
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q piper-tts==1.8.0
