@@ -91,7 +91,7 @@ async function check(c) {
 
 /* ---------------- estructura inicial del repo de datos: crea lo que falte, nunca sobrescribe */
 const EMPTY = {
-  words: () => ({ v: 1, words: [] }), edits: () => ({ v: 1, items: {} }), voice: () => ({ v: 1, items: {} }),
+  words: () => ({ v: 1, words: [] }), edits: () => ({ v: 1, hid: {}, ed: {} }), voice: () => ({ v: 1, items: {} }),
   img: () => ({ v: 1, items: {} }), asks: () => ({ v: 1, items: [] }), list: () => ({ v: 1, items: [] })
 };
 function blankProgress(p) { return { v: 1, p, courses: {}, logs: {}, devs: {}, cfg: {}, cfgT: 0, resetAt: 0 }; }
@@ -138,6 +138,8 @@ function mergeDay(x, y) { if (!x) return y; if (!y) return x; const o = Object.a
 function mergeLog(a, b) { const o = Object.assign({}, a || {}); for (const d in (b || {})) o[d] = mergeDay(o[d], b[d]); return o; }
 function lastWins(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) if (!o[k] || tOf(b[k]) > tOf(o[k])) o[k] = b[k]; return o; }
 const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {} });
+/* campos que esta versión no maneja (por ejemplo «imp», lo importado de Polski Box y Tico Box): se conservan tal cual */
+const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt'], CKNOWN = ['cards', 'fav', 'hid', 'ed'];
 /** local: estado S de la app (con S.dev y S.log de este dispositivo). remote: users/<p>/progress.json. */
 function merge(local, remote) {
   const S = JSON.parse(JSON.stringify(local));
@@ -150,7 +152,9 @@ function merge(local, remote) {
     const a = S.courses[k] = Object.assign(blankCourse(), S.courses[k]), b = rcs[k] || {};
     for (const id in (b.cards || {})) { const x = a.cards[id], y = b.cards[id]; if (tOf(y) < ra) continue; if (!x || tOf(y) > tOf(x)) a.cards[id] = y; }
     a.fav = lastWins(a.fav, b.fav); a.hid = lastWins(a.hid, b.hid); a.ed = lastWins(a.ed, b.ed);
+    for (const f in b) if (CKNOWN.indexOf(f) < 0) a[f] = b[f];
   }
+  S.xtra = {}; for (const f in remote) if (KNOWN.indexOf(f) < 0) S.xtra[f] = remote[f];
   if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
@@ -160,7 +164,7 @@ function merge(local, remote) {
 function toRemote(S, p) {
   const cfg = {}; SYNC_CFG.forEach(k => { if (S.cfg && k in S.cfg) cfg[k] = S.cfg[k]; });
   const logs = Object.assign({}, S.ol || {}); logs[S.dev] = S.log || {};
-  return { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 };
+  return Object.assign({}, S.xtra || {}, { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 });
 }
 /** Resumen que ve el otro: solo esto se comparte. day = día local de quien escribe (las zonas horarias se tratan en F4). */
 function summary(S, p, day) {

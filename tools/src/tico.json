@@ -1,0 +1,3998 @@
+{
+ "c": "tico",
+ "units": [
+  {
+   "k": "fam",
+   "es": "Conocer a la familia tica",
+   "pl": "Poznajemy kostarykańską rodzinę",
+   "ic": "1f468-200d-1f469-200d-1f467-200d-1f466",
+   "sit": 1,
+   "ds": "Llegar a la casa, saludar a la suegra y a los tíos, comer y despedirse. En Costa Rica se ustedea a casi todo el mundo, también dentro de la familia.",
+   "dp": "Przyjazd do domu, powitanie teściowej i wujków, jedzenie i pożegnanie. W Kostaryce prawie do wszystkich mówi się „usted”, także w rodzinie.",
+   "dl": [
+    "dfam_0",
+    "dfam_1",
+    "dfam_2",
+    "dfam_3",
+    "dfam_4",
+    "dfam_5",
+    "dfam_6",
+    "dfam_7"
+   ]
+  },
+  {
+   "k": "trat",
+   "es": "Usted, vos y tú",
+   "pl": "Usted, vos i tú",
+   "ic": "1f5e3",
+   "sit": 1,
+   "ds": "Cómo tratar a la gente en Costa Rica: el ustedeo general, el voseo del Valle Central y por qué el «tú» suena extranjero.",
+   "dp": "Jak zwracać się do ludzi w Kostaryce: powszechne „usted”, voseo z Doliny Centralnej i dlaczego „tú” brzmi obco.",
+   "dl": [
+    "dtrat_0",
+    "dtrat_1",
+    "dtrat_2",
+    "dtrat_3",
+    "dtrat_4",
+    "dtrat_5",
+    "dtrat_6",
+    "dtrat_7"
+   ]
+  },
+  {
+   "k": "soda",
+   "es": "En la soda",
+   "pl": "W sodzie (tanim barze)",
+   "ic": "1f35b",
+   "sit": 1,
+   "ds": "La soda es el restaurante sencillo de comida tica. Pedir el casado, el gallo pinto y el fresco, y pagar.",
+   "dp": "Soda to prosta restauracja z kostarykańskim jedzeniem. Zamawiamy casado, gallo pinto i świeży napój, potem płacimy.",
+   "dl": [
+    "dsoda_0",
+    "dsoda_1",
+    "dsoda_2",
+    "dsoda_3",
+    "dsoda_5",
+    "dsoda_7"
+   ]
+  },
+  {
+   "k": "pulpe",
+   "es": "Pulpería y súper",
+   "pl": "Sklepik i supermarket",
+   "ic": "1f3ea",
+   "sit": 1,
+   "ds": "La pulpería es la tienda del barrio. Pedir, preguntar precios, pagar con efectivo, tarjeta o Sinpe.",
+   "dp": "Pulpería to osiedlowy sklepik. Prosimy o produkty, pytamy o ceny, płacimy gotówką, kartą lub przez Sinpe.",
+   "dl": [
+    "dpulpe_0",
+    "dpulpe_1",
+    "dpulpe_2",
+    "dpulpe_3",
+    "dpulpe_4",
+    "dpulpe_5",
+    "dpulpe_7"
+   ]
+  },
+  {
+   "k": "bus",
+   "es": "Bus y direcciones",
+   "pl": "Autobus i wskazówki dojazdu",
+   "ic": "1f68c",
+   "sit": 1,
+   "ds": "En Costa Rica las direcciones no usan números: se dan desde puntos de referencia, en metros y por los puntos cardinales.",
+   "dp": "W Kostaryce adresy nie mają numerów: podaje się je od punktów orientacyjnych, w metrach i według stron świata.",
+   "dl": [
+    "dbus_0",
+    "dbus_2",
+    "dbus_3",
+    "dbus_4",
+    "dbus_5",
+    "dbus_6",
+    "dbus_7"
+   ]
+  },
+  {
+   "k": "feria",
+   "es": "Feria del agricultor",
+   "pl": "Targ rolniczy",
+   "ic": "1f96c",
+   "sit": 1,
+   "ds": "La feria del agricultor es el mercado semanal al aire libre. Frutas, verduras, regateo suave y mucha conversación.",
+   "dp": "Feria del agricultor to cotygodniowy targ pod gołym niebem. Owoce, warzywa, delikatne targowanie i dużo rozmów.",
+   "dl": [
+    "dferia_0",
+    "dferia_1",
+    "dferia_2",
+    "dferia_3",
+    "dferia_5",
+    "dferia_6"
+   ]
+  },
+  {
+   "k": "playa",
+   "es": "Playa y naturaleza",
+   "pl": "Plaża i przyroda",
+   "ic": "1f3d6",
+   "sit": 1,
+   "ds": "Ir a la playa, entender el clima («verano» e «invierno»), los animales y las expresiones de paseo.",
+   "dp": "Wyjazd na plażę, zrozumienie klimatu („lato” i „zima”), zwierzęta i wyrażenia wycieczkowe.",
+   "dl": [
+    "dplaya_0",
+    "dplaya_1",
+    "dplaya_2",
+    "dplaya_3",
+    "dplaya_4",
+    "dplaya_6"
+   ]
+  },
+  {
+   "k": "navidad",
+   "es": "Navidad y fiestas",
+   "pl": "Boże Narodzenie i święta",
+   "ic": "1f384",
+   "sit": 1,
+   "ds": "Tamales, el portal, el Niño Dios, el tope, la Romería y el 15 de setiembre: el calendario tico de fiestas.",
+   "dp": "Tamales, szopka, Dzieciątko, parada koni, pielgrzymka i 15 września: kostarykański kalendarz świąt.",
+   "dl": [
+    "dnavidad_0",
+    "dnavidad_1",
+    "dnavidad_2",
+    "dnavidad_4",
+    "dnavidad_6"
+   ]
+  },
+  {
+   "k": "wa",
+   "es": "WhatsApp y redes",
+   "pl": "WhatsApp i media społecznościowe",
+   "ic": "1f4f1",
+   "sit": 1,
+   "ds": "Cómo escriben los ticos en WhatsApp: audios, abreviaturas, el grupo de la familia y las fórmulas para quedar o cancelar.",
+   "dp": "Jak Kostarykańczycy piszą na WhatsAppie: wiadomości głosowe, skróty, rodzinna grupa i formułki do umawiania się i odwoływania.",
+   "dl": [
+    "dwa_0",
+    "dwa_1",
+    "dwa_2",
+    "dwa_3",
+    "dwa_4",
+    "dwa_5",
+    "dwa_6"
+   ]
+  },
+  {
+   "k": "dichos",
+   "es": "Dichos",
+   "pl": "Powiedzenia",
+   "ic": "1f4dc",
+   "sit": 1,
+   "ds": "Dichos y expresiones que se oyen de verdad en Costa Rica, con su sentido y cuándo se usan.",
+   "dp": "Powiedzenia i wyrażenia, które naprawdę słychać w Kostaryce, z ich znaczeniem i kontekstem.",
+   "dl": [
+    "ddichos_0",
+    "ddichos_1",
+    "ddichos_2",
+    "ddichos_4",
+    "ddichos_5",
+    "ddichos_6"
+   ]
+  },
+  {
+   "k": "emo",
+   "es": "Emociones y quejas",
+   "pl": "Emocje i narzekanie",
+   "ic": "1f624",
+   "sit": 1,
+   "ds": "Cómo se queja, se alegra y se enoja un tico, y cómo decir que no sin decir no.",
+   "dp": "Jak Kostarykańczyk narzeka, cieszy się i złości, i jak odmówić, nie mówiąc „nie”.",
+   "dl": [
+    "demo_0",
+    "demo_1",
+    "demo_2",
+    "demo_3",
+    "demo_4",
+    "demo_6"
+   ]
+  }
+ ],
+ "items": {
+  "dfam_0": {
+   "k": "dfam_0",
+   "u": "fam",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "¡Upe! ¡Pase adelante, mi amor, está en su casa!",
+   "neu": "¡Hola! Pase, por favor, siéntase como en casa.",
+   "pl": "Halo! Proszę wejść, kochanie, czuj się jak u siebie!",
+   "ref": [
+    "e0",
+    "e2",
+    "e3",
+    "e15"
+   ]
+  },
+  "dfam_1": {
+   "k": "dfam_1",
+   "u": "fam",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Buenas, doña Rosa. Mucho gusto.",
+   "neu": "Buenas tardes, señora Rosa. Encantada.",
+   "pl": "Dzień dobry, pani Roso. Miło mi.",
+   "ref": [
+    "e1",
+    "e7",
+    "e10",
+    "e311"
+   ]
+  },
+  "dfam_2": {
+   "k": "dfam_2",
+   "u": "fam",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "El gusto es mío. ¿Ya comió? Hay arroz con pollo.",
+   "neu": "El gusto es mío. ¿Ya comiste? Hay arroz con pollo.",
+   "pl": "Mnie również. Jadłaś już? Jest ryż z kurczakiem.",
+   "ref": [
+    "e11",
+    "e93"
+   ]
+  },
+  "dfam_3": {
+   "k": "dfam_3",
+   "u": "fam",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Diay, un poquito, gracias. ¡Qué rico huele!",
+   "neu": "Bueno, un poco, gracias. ¡Qué bien huele!",
+   "pl": "No, troszkę, dziękuję. Jak pięknie pachnie!",
+   "ref": [
+    "e20",
+    "e108",
+    "e316"
+   ]
+  },
+  "dfam_4": {
+   "k": "dfam_4",
+   "u": "fam",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "Sírvase. Andrés, mi amor, ¿usted me trae el fresco?",
+   "neu": "Sírvete. Andrés, cariño, ¿me traes el refresco?",
+   "pl": "Częstuj się. Andrés, kochanie, przyniesiesz mi napój?",
+   "ref": [
+    "e12",
+    "e15",
+    "e71",
+    "e87"
+   ]
+  },
+  "dfam_5": {
+   "k": "dfam_5",
+   "u": "fam",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Ahorita, mami.",
+   "neu": "Ahora voy, mamá.",
+   "pl": "Zaraz, mamo.",
+   "ref": [
+    "e21"
+   ]
+  },
+  "dfam_6": {
+   "k": "dfam_6",
+   "u": "fam",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Muchas gracias por todo, doña Rosa.",
+   "neu": "Muchas gracias por todo, señora Rosa.",
+   "pl": "Bardzo dziękuję za wszystko, pani Roso.",
+   "ref": [
+    "e10"
+   ]
+  },
+  "dfam_7": {
+   "k": "dfam_7",
+   "u": "fam",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "Con mucho gusto. Vuelva cuando quiera, que Dios me la acompañe.",
+   "neu": "De nada. Vuelve cuando quieras, que te vaya bien.",
+   "pl": "Nie ma za co. Przychodź, kiedy chcesz, niech cię Bóg prowadzi.",
+   "ref": [
+    "e7",
+    "e8"
+   ]
+  },
+  "dtrat_0": {
+   "k": "dtrat_0",
+   "u": "trat",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Mi amor, ¿usted ya está lista?",
+   "neu": "Cariño, ¿ya estás lista?",
+   "pl": "Kochanie, jesteś już gotowa?",
+   "ref": [
+    "e15",
+    "e71"
+   ]
+  },
+  "dtrat_1": {
+   "k": "dtrat_1",
+   "u": "trat",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Casi. ¿Por qué usted me habla de usted si somos novios?",
+   "neu": "Casi. ¿Por qué me tratas de usted si somos novios?",
+   "pl": "Prawie. Czemu mówisz do mnie „usted”, skoro jesteśmy parą?",
+   "ref": [
+    "e71"
+   ]
+  },
+  "dtrat_2": {
+   "k": "dtrat_2",
+   "u": "trat",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Diay, aquí es así. Hasta al perro le digo usted.",
+   "neu": "Bueno, aquí es así. Hasta al perro lo trato de usted.",
+   "pl": "No, tutaj tak jest. Nawet do psa mówię „usted”.",
+   "ref": [
+    "e20",
+    "e71",
+    "e316"
+   ]
+  },
+  "dtrat_3": {
+   "k": "dtrat_3",
+   "u": "trat",
+   "t": "d",
+   "w": "María",
+   "tx": "¡Vení, mae! Mirá lo que compré.",
+   "neu": "¡Ven, tía! Mira lo que compré.",
+   "pl": "Chodź, stara! Patrz, co kupiłam.",
+   "ref": [
+    "e66",
+    "e67"
+   ]
+  },
+  "dtrat_4": {
+   "k": "dtrat_4",
+   "u": "trat",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¿Y ella por qué me habla de vos?",
+   "neu": "¿Y ella por qué me trata de vos?",
+   "pl": "A ona czemu mówi do mnie „vos”?",
+   "ref": [
+    "e71"
+   ]
+  },
+  "dtrat_5": {
+   "k": "dtrat_5",
+   "u": "trat",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Porque María es de Heredia y ya le tiene confianza.",
+   "neu": "Porque María es de Heredia y ya te tiene confianza.",
+   "pl": "Bo María jest z Heredii i już cię dobrze zna.",
+   "ref": [
+    "e113"
+   ]
+  },
+  "dtrat_6": {
+   "k": "dtrat_6",
+   "u": "trat",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¿Y el «tú»?",
+   "neu": "¿Y el «tú»?",
+   "pl": "A „tú”?",
+   "ref": [
+    "e71"
+   ]
+  },
+  "dtrat_7": {
+   "k": "dtrat_7",
+   "u": "trat",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Eso suena a telenovela. Quédese con el usted.",
+   "neu": "Eso suena a telenovela. Quédate con el usted.",
+   "pl": "To brzmi jak z telenoweli. Zostań przy „usted”.",
+   "ref": [
+    "e71"
+   ]
+  },
+  "dsoda_0": {
+   "k": "dsoda_0",
+   "u": "soda",
+   "t": "d",
+   "w": "Salonera",
+   "tx": "Buenas, mi amor, ¿qué se va a servir?",
+   "neu": "Buenas tardes, ¿qué va a tomar?",
+   "pl": "Dzień dobry, kochana, co podać?",
+   "ref": [
+    "e1",
+    "e15",
+    "e101",
+    "e311",
+    "e315"
+   ]
+  },
+  "dsoda_1": {
+   "k": "dsoda_1",
+   "u": "soda",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Buenas. ¿Me regala un casado con pescado?",
+   "neu": "Buenas tardes. ¿Me trae un plato del día con pescado?",
+   "pl": "Dzień dobry. Poproszę casado z rybą.",
+   "ref": [
+    "e1",
+    "e83",
+    "e111",
+    "e311"
+   ]
+  },
+  "dsoda_2": {
+   "k": "dsoda_2",
+   "u": "soda",
+   "t": "d",
+   "w": "Salonera",
+   "tx": "Con mucho gusto. ¿Y de tomar? Hay fresco de cas y de mora.",
+   "neu": "Claro. ¿Y para tomar? Hay jugo de cas y de mora.",
+   "pl": "Oczywiście. A do picia? Jest napój z cas i z jeżyn.",
+   "ref": [
+    "e7",
+    "e8",
+    "e87",
+    "e89"
+   ]
+  },
+  "dsoda_3": {
+   "k": "dsoda_3",
+   "u": "soda",
+   "t": "d",
+   "w": "Yo",
+   "tx": "De cas.",
+   "neu": "De cas.",
+   "pl": "Z cas.",
+   "ref": [
+    "e89"
+   ]
+  },
+  "dsoda_5": {
+   "k": "dsoda_5",
+   "u": "soda",
+   "t": "d",
+   "w": "Yo",
+   "tx": "En agua, por favor. ¿Y me regala la Lizano?",
+   "neu": "Con agua, por favor. ¿Y me pasa la salsa Lizano?",
+   "pl": "Na wodzie, proszę. I poproszę sos Lizano.",
+   "ref": [
+    "e111"
+   ]
+  },
+  "dsoda_7": {
+   "k": "dsoda_7",
+   "u": "soda",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Nada más. ¡Qué rico huele todo!",
+   "neu": "Nada más. ¡Qué bien huele todo!",
+   "pl": "Nic więcej. Wszystko pięknie pachnie!",
+   "ref": [
+    "e108"
+   ]
+  },
+  "dpulpe_0": {
+   "k": "dpulpe_0",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Pulpero",
+   "tx": "¡Buenas! ¿Qué ocupa?",
+   "neu": "¡Buenas! ¿Qué necesita?",
+   "pl": "Dzień dobry! Co podać?",
+   "ref": [
+    "e1",
+    "e311"
+   ]
+  },
+  "dpulpe_1": {
+   "k": "dpulpe_1",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Buenas. ¿Me regala un litro de leche y dos bolillos?",
+   "neu": "Buenas. ¿Me da un litro de leche y dos panes?",
+   "pl": "Dzień dobry. Poproszę litr mleka i dwie bułki.",
+   "ref": [
+    "e1",
+    "e111",
+    "e311"
+   ]
+  },
+  "dpulpe_2": {
+   "k": "dpulpe_2",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Pulpero",
+   "tx": "Con mucho gusto. ¿Algo más?",
+   "neu": "Claro. ¿Algo más?",
+   "pl": "Proszę bardzo. Coś jeszcze?",
+   "ref": [
+    "e7",
+    "e8"
+   ]
+  },
+  "dpulpe_3": {
+   "k": "dpulpe_3",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Unos confites para el güila. ¿Cuánto es?",
+   "neu": "Unos caramelos para el niño. ¿Cuánto es?",
+   "pl": "Jeszcze cukierki dla małego. Ile płacę?",
+   "ref": [
+    "e19",
+    "e114",
+    "e126"
+   ]
+  },
+  "dpulpe_4": {
+   "k": "dpulpe_4",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Pulpero",
+   "tx": "Son tres rojos y una teja.",
+   "neu": "Son tres mil cien colones.",
+   "pl": "Trzy tysiące sto colones.",
+   "ref": [
+    "e115",
+    "e116"
+   ]
+  },
+  "dpulpe_5": {
+   "k": "dpulpe_5",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Diay, no ando efectivo. ¿Le hago un Sinpe?",
+   "neu": "Vaya, no llevo efectivo. ¿Le transfiero?",
+   "pl": "Ojej, nie mam gotówki. Może przelew Sinpe?",
+   "ref": [
+    "e20",
+    "e121",
+    "e316"
+   ]
+  },
+  "dpulpe_7": {
+   "k": "dpulpe_7",
+   "u": "pulpe",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Listo, ya se lo mandé. ¡Pura vida!",
+   "neu": "Listo, ya se lo envié. ¡Gracias!",
+   "pl": "Gotowe, już wysłałam. Dzięki!",
+   "ref": [
+    "e334",
+    "e339"
+   ]
+  },
+  "dbus_0": {
+   "k": "dbus_0",
+   "u": "bus",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Disculpe, ¿este bus pasa por la iglesia de San Pedro?",
+   "neu": "Perdone, ¿este autobús pasa por la iglesia de San Pedro?",
+   "pl": "Przepraszam, czy ten autobus jedzie koło kościoła w San Pedro?",
+   "ref": [
+    "e145",
+    "e147"
+   ]
+  },
+  "dbus_2": {
+   "k": "dbus_2",
+   "u": "bus",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Tengo un rojo, ¿tiene cambio?",
+   "neu": "Tengo un billete de mil, ¿tiene cambio?",
+   "pl": "Mam tysiąc, ma Pan wydać?",
+   "ref": [
+    "e113",
+    "e115",
+    "e125"
+   ]
+  },
+  "dbus_3": {
+   "k": "dbus_3",
+   "u": "bus",
+   "t": "d",
+   "w": "Busero",
+   "tx": "Sí, aquí está el vuelto.",
+   "neu": "Sí, aquí tiene su cambio.",
+   "pl": "Tak, proszę resztę.",
+   "ref": [
+    "e150"
+   ]
+  },
+  "dbus_4": {
+   "k": "dbus_4",
+   "u": "bus",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¿Me avisa dónde bajarme? Voy del antiguo higuerón, cien al este.",
+   "neu": "¿Me avisa dónde bajarme? Voy a una cuadra al este de donde estaba el higuerón.",
+   "pl": "Powie mi Pan, gdzie wysiąść? Jadę sto metrów na wschód od starego drzewa figowego.",
+   "ref": [
+    "e138"
+   ]
+  },
+  "dbus_5": {
+   "k": "dbus_5",
+   "u": "bus",
+   "t": "d",
+   "w": "Busero",
+   "tx": "Tranquila, es la parada después de la rotonda.",
+   "neu": "Tranquila, es la parada que está después de la glorieta.",
+   "pl": "Spokojnie, to przystanek za rondem.",
+   "ref": [
+    "e144",
+    "e149",
+    "e159"
+   ]
+  },
+  "dbus_6": {
+   "k": "dbus_6",
+   "u": "bus",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¡Parada, por favor! ¡Muchas gracias!",
+   "neu": "¡Me bajo aquí, por favor! ¡Muchas gracias!",
+   "pl": "Wysiadam, proszę! Bardzo dziękuję!",
+   "ref": [
+    "e144",
+    "e149"
+   ]
+  },
+  "dbus_7": {
+   "k": "dbus_7",
+   "u": "bus",
+   "t": "d",
+   "w": "Busero",
+   "tx": "Con mucho gusto, vaya con Dios.",
+   "neu": "De nada, que le vaya bien.",
+   "pl": "Nie ma za co, z Bogiem.",
+   "ref": [
+    "e7",
+    "e8",
+    "e25"
+   ]
+  },
+  "dferia_0": {
+   "k": "dferia_0",
+   "u": "feria",
+   "t": "d",
+   "w": "Vendedor",
+   "tx": "¡Pruebe sin compromiso, mi reina! La piña está bien dulce.",
+   "neu": "¡Pruebe, no tiene que comprar! La piña está muy dulce.",
+   "pl": "Proszę spróbować, królowo! Ananas jest bardzo słodki.",
+   "ref": [
+    "e162"
+   ]
+  },
+  "dferia_1": {
+   "k": "dferia_1",
+   "u": "feria",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Mmm, vieras qué rica. ¿A cómo la piña?",
+   "neu": "Mmm, está riquísima. ¿Cuánto cuesta la piña?",
+   "pl": "Mmm, przepyszny. Po ile ananas?",
+   "ref": [
+    "e108",
+    "e185"
+   ]
+  },
+  "dferia_2": {
+   "k": "dferia_2",
+   "u": "feria",
+   "t": "d",
+   "w": "Vendedor",
+   "tx": "Mil quinientos, pero si lleva dos se las dejo en dos rojos y medio.",
+   "neu": "Mil quinientos, pero si lleva dos se las vendo por dos mil quinientos.",
+   "pl": "Tysiąc pięćset, ale jak weźmie Pani dwa, oddam za dwa i pół tysiąca.",
+   "ref": [
+    "e115"
+   ]
+  },
+  "dferia_3": {
+   "k": "dferia_3",
+   "u": "feria",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Diay, listo. ¿Y me regala un rollo de culantro?",
+   "neu": "Bueno, de acuerdo. ¿Y me da un manojo de cilantro?",
+   "pl": "No dobrze. I poproszę pęczek kolendry.",
+   "ref": [
+    "e20",
+    "e111",
+    "e165",
+    "e316"
+   ]
+  },
+  "dferia_5": {
+   "k": "dferia_5",
+   "u": "feria",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¡Qué dicha! Muchas gracias.",
+   "neu": "¡Qué bien! Muchas gracias.",
+   "pl": "Super! Bardzo dziękuję.",
+   "ref": [
+    "e27"
+   ]
+  },
+  "dferia_6": {
+   "k": "dferia_6",
+   "u": "feria",
+   "t": "d",
+   "w": "Vendedor",
+   "tx": "A usted. ¡La espero el otro sábado!",
+   "neu": "Gracias a usted. ¡La espero el próximo sábado!",
+   "pl": "To ja dziękuję. Czekam w przyszłą sobotę!",
+   "ref": [
+    "e71"
+   ]
+  },
+  "dplaya_0": {
+   "k": "dplaya_0",
+   "u": "playa",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "¿Vamos a pasear el finde? Ya entró el verano.",
+   "neu": "¿Nos vamos de viaje el fin de semana? Ya empezó la época seca.",
+   "pl": "Jedziemy gdzieś na weekend? Już zaczęła się pora sucha.",
+   "ref": [
+    "e262",
+    "e267"
+   ]
+  },
+  "dplaya_1": {
+   "k": "dplaya_1",
+   "u": "playa",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¿Verano en diciembre? Para mí es invierno.",
+   "neu": "¿Verano en diciembre? Para mí es invierno.",
+   "pl": "Lato w grudniu? Dla mnie to zima.",
+   "ref": [
+    "e262",
+    "e263"
+   ]
+  },
+  "dplaya_2": {
+   "k": "dplaya_2",
+   "u": "playa",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Aquí verano es cuando no llueve. ¿Playa o volcán?",
+   "neu": "Aquí el verano es cuando no llueve. ¿Playa o volcán?",
+   "pl": "Tutaj lato jest wtedy, kiedy nie pada. Plaża czy wulkan?",
+   "ref": [
+    "e262",
+    "e285"
+   ]
+  },
+  "dplaya_3": {
+   "k": "dplaya_3",
+   "u": "playa",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Playa. Quiero ver monos congos y perezosos.",
+   "neu": "Playa. Quiero ver monos aulladores y perezosos.",
+   "pl": "Plaża. Chcę zobaczyć wyjce i leniwce.",
+   "ref": [
+    "e274"
+   ]
+  },
+  "dplaya_4": {
+   "k": "dplaya_4",
+   "u": "playa",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Entonces Manuel Antonio. Lleve bloqueador y repelente, que hay zancudos.",
+   "neu": "Entonces Manuel Antonio. Lleva protector solar y repelente, que hay mosquitos.",
+   "pl": "To Manuel Antonio. Weź krem z filtrem i coś na komary.",
+   "ref": [
+    "e276",
+    "e277"
+   ]
+  },
+  "dplaya_6": {
+   "k": "dplaya_6",
+   "u": "playa",
+   "t": "d",
+   "w": "Andrés",
+   "tx": "Casi siempre, pero ojo con la corriente de resaca. ¡Pura vida!",
+   "neu": "Casi siempre, pero cuidado con la corriente de retorno. ¡Genial!",
+   "pl": "Zwykle tak, ale uważaj na prąd wsteczny. Super!",
+   "ref": [
+    "e281",
+    "e334",
+    "e339"
+   ]
+  },
+  "dnavidad_0": {
+   "k": "dnavidad_0",
+   "u": "navidad",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "El sábado es la tamaleada. ¿Usted viene?",
+   "neu": "El sábado hacemos tamales. ¿Vienes?",
+   "pl": "W sobotę robimy tamales. Przyjdziesz?",
+   "ref": [
+    "e71",
+    "e289"
+   ]
+  },
+  "dnavidad_1": {
+   "k": "dnavidad_1",
+   "u": "navidad",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¡Claro! Nunca he hecho tamales.",
+   "neu": "¡Claro! Nunca he hecho tamales.",
+   "pl": "Jasne! Nigdy nie robiłam tamales.",
+   "ref": [
+    "e287"
+   ]
+  },
+  "dnavidad_2": {
+   "k": "dnavidad_2",
+   "u": "navidad",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "Fácil: usted amarra las piñas y Andrés arma el portal.",
+   "neu": "Fácil: tú atas los pares de tamales y Andrés arma el belén.",
+   "pl": "Łatwe: ty wiążesz tamales w pary, a Andrés stawia szopkę.",
+   "ref": [
+    "e71",
+    "e290"
+   ]
+  },
+  "dnavidad_4": {
+   "k": "dnavidad_4",
+   "u": "navidad",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "¡El Niño Dios, mi amor! Y el 26 vamos al tope.",
+   "neu": "¡El Niño Jesús, cariño! Y el 26 vamos al desfile de caballos.",
+   "pl": "Dzieciątko, kochanie! A 26 idziemy na paradę koni.",
+   "ref": [
+    "e15",
+    "e291",
+    "e296"
+   ]
+  },
+  "dnavidad_6": {
+   "k": "dnavidad_6",
+   "u": "navidad",
+   "t": "d",
+   "w": "Doña Rosa",
+   "tx": "¡Qué chiva! Este año, tamales y rompope. ¡Que la pase bonito con nosotros!",
+   "neu": "¡Qué bien! Este año, tamales y rompope. ¡Que lo pases bien con nosotros!",
+   "pl": "Super! W tym roku tamales i rompope. Baw się dobrze z nami!",
+   "ref": [
+    "e287",
+    "e293",
+    "e306"
+   ]
+  },
+  "dwa_0": {
+   "k": "dwa_0",
+   "u": "wa",
+   "t": "d",
+   "w": "María",
+   "tx": "Buenas, mae, ¿qué hubo? ¿Siempre vamos al cine hoy?",
+   "neu": "Hola, tía, ¿qué tal? ¿Sigue en pie lo del cine hoy?",
+   "pl": "Cześć, stara, co tam? Idziemy dziś do kina?",
+   "ref": [
+    "e1",
+    "e311"
+   ]
+  },
+  "dwa_1": {
+   "k": "dwa_1",
+   "u": "wa",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Diay, se me complicó un toque. ¿Le mando un audio?",
+   "neu": "Bueno, me surgió algo. ¿Te mando una nota de voz?",
+   "pl": "No, coś mi wypadło. Wysłać ci głosówkę?",
+   "ref": [
+    "e20",
+    "e22",
+    "e313",
+    "e316",
+    "e326"
+   ]
+  },
+  "dwa_2": {
+   "k": "dwa_2",
+   "u": "wa",
+   "t": "d",
+   "w": "María",
+   "tx": "Va. Pero no me deje en visto otra vez, jaja.",
+   "neu": "Vale. Pero no me dejes sin responder otra vez, jaja.",
+   "pl": "Okej. Tylko znowu nie zostaw mnie bez odpowiedzi, haha.",
+   "ref": [
+    "e315",
+    "e319",
+    "e323"
+   ]
+  },
+  "dwa_3": {
+   "k": "dwa_3",
+   "u": "wa",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Jaja, no. ¿Y si lo dejamos para mañana?",
+   "neu": "Jaja, no. ¿Y si lo dejamos para mañana?",
+   "pl": "Haha, nie. Może przełożymy na jutro?",
+   "ref": [
+    "e319"
+   ]
+  },
+  "dwa_4": {
+   "k": "dwa_4",
+   "u": "wa",
+   "t": "d",
+   "w": "María",
+   "tx": "Ahí vemos… no, mentira. Mañana sí, primero Dios.",
+   "neu": "Ya veremos… no, es broma. Mañana sí, si Dios quiere.",
+   "pl": "Zobaczymy… żartuję. Jutro tak, jeśli Bóg da.",
+   "ref": [
+    "e327",
+    "e329"
+   ]
+  },
+  "dwa_5": {
+   "k": "dwa_5",
+   "u": "wa",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Mándeme la ubi del cine, porfa.",
+   "neu": "Mándame la ubicación del cine, por favor.",
+   "pl": "Wyślij mi pinezkę z kinem, proszę.",
+   "ref": [
+    "e317",
+    "e324"
+   ]
+  },
+  "dwa_6": {
+   "k": "dwa_6",
+   "u": "wa",
+   "t": "d",
+   "w": "María",
+   "tx": "Listo. ¡Pura vida! 👍",
+   "neu": "Hecho. ¡Genial! 👍",
+   "pl": "Gotowe. Super! 👍",
+   "ref": [
+    "e334",
+    "e339"
+   ]
+  },
+  "ddichos_0": {
+   "k": "ddichos_0",
+   "u": "dichos",
+   "t": "d",
+   "w": "Abuelo",
+   "tx": "Diay, mi hija, ¿qué le pasa? Anda con el moño torcido.",
+   "neu": "Bueno, hija, ¿qué te pasa? Estás de mal humor.",
+   "pl": "No, córeczko, co się stało? Masz zły humor.",
+   "ref": [
+    "e20",
+    "e316"
+   ]
+  },
+  "ddichos_1": {
+   "k": "ddichos_1",
+   "u": "dichos",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Me jalé una torta en el brete, don Rafa.",
+   "neu": "Cometí un error grave en el trabajo, señor Rafa.",
+   "pl": "Narobiłam bigosu w pracy, panie Rafo.",
+   "ref": [
+    "e347"
+   ]
+  },
+  "ddichos_2": {
+   "k": "ddichos_2",
+   "u": "dichos",
+   "t": "d",
+   "w": "Abuelo",
+   "tx": "Tranquila, hay más tiempo que vida.",
+   "neu": "Tranquila, no hay prisa.",
+   "pl": "Spokojnie, czasu jest więcej niż życia.",
+   "ref": [
+    "e343"
+   ]
+  },
+  "ddichos_4": {
+   "k": "ddichos_4",
+   "u": "dichos",
+   "t": "d",
+   "w": "Abuelo",
+   "tx": "Diay, ni modo. El que nace pa' tamal, del cielo le caen las hojas.",
+   "neu": "Bueno, qué se le va a hacer. Lo que tiene que pasar, pasa.",
+   "pl": "No, trudno. Kto ma być tamalem, temu liście spadną z nieba.",
+   "ref": [
+    "e20",
+    "e316"
+   ]
+  },
+  "ddichos_5": {
+   "k": "ddichos_5",
+   "u": "dichos",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Usted siempre tiene un dicho para todo.",
+   "neu": "Usted siempre tiene un refrán para todo.",
+   "pl": "Pan zawsze ma powiedzenie na wszystko.",
+   "ref": [
+    "e71",
+    "e113"
+   ]
+  },
+  "ddichos_6": {
+   "k": "ddichos_6",
+   "u": "dichos",
+   "t": "d",
+   "w": "Abuelo",
+   "tx": "¡Más tico que el gallo pinto, mi hija!",
+   "neu": "¡Soy muy costarricense, hija!",
+   "pl": "Bardziej kostarykański niż gallo pinto, córeczko!",
+   "ref": [
+    "e84",
+    "e95",
+    "e340"
+   ]
+  },
+  "demo_0": {
+   "k": "demo_0",
+   "u": "emo",
+   "t": "d",
+   "w": "Yo",
+   "tx": "¡Qué salado! Se me fue el bus y llueve.",
+   "neu": "¡Qué mala suerte! Perdí el autobús y llueve.",
+   "pl": "Ale pech! Uciekł mi autobus, a do tego pada.",
+   "ref": [
+    "e145",
+    "e364"
+   ]
+  },
+  "demo_1": {
+   "k": "demo_1",
+   "u": "emo",
+   "t": "d",
+   "w": "María",
+   "tx": "Diay, ¿qué le vamos a hacer? ¿Cómo está?",
+   "neu": "Bueno, qué se le va a hacer. ¿Cómo estás?",
+   "pl": "No, trudno. Jak się masz?",
+   "ref": [
+    "e20",
+    "e316"
+   ]
+  },
+  "demo_2": {
+   "k": "demo_2",
+   "u": "emo",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Ahí vamos. Estoy hecha leña y la jefa anda enchilada.",
+   "neu": "Tirando. Estoy agotada y la jefa está enojada.",
+   "pl": "Jakoś leci. Jestem wykończona, a szefowa jest wkurzona.",
+   "ref": [
+    "e373",
+    "e375"
+   ]
+  },
+  "demo_3": {
+   "k": "demo_3",
+   "u": "emo",
+   "t": "d",
+   "w": "María",
+   "tx": "Qué mala nota. ¿Vamos por un café y se le pasa?",
+   "neu": "Qué mal. ¿Vamos por un café y se te pasa?",
+   "pl": "Słabo. Pójdziemy na kawę, to ci przejdzie?",
+   "ref": [
+    "e365"
+   ]
+  },
+  "demo_4": {
+   "k": "demo_4",
+   "u": "emo",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Diay, déjeme ver… es que fíjese que tengo que hacer el diario.",
+   "neu": "Bueno, déjame pensarlo… es que tengo que hacer la compra.",
+   "pl": "No, zobaczę… bo wiesz, muszę zrobić zakupy.",
+   "ref": [
+    "e20",
+    "e127",
+    "e316",
+    "e384"
+   ]
+  },
+  "demo_6": {
+   "k": "demo_6",
+   "u": "emo",
+   "t": "d",
+   "w": "Yo",
+   "tx": "Jaja, ¡qué vergüenza! Bueno, sí, vamos.",
+   "neu": "Jaja, ¡qué vergüenza! Bueno, sí, vamos.",
+   "pl": "Haha, ale wstyd! No dobrze, chodźmy.",
+   "ref": [
+    "e319",
+    "e380"
+   ]
+  },
+  "e0": {
+   "k": "e0",
+   "u": "fam",
+   "t": "w",
+   "tx": "¡Upe!",
+   "neu": "¡Hola! ¿Hay alguien en la casa?",
+   "pl": "Halo! Jest ktoś w domu?",
+   "r": "I",
+   "ej": "¡Upe! ¿Está doña Rosa?",
+   "n": "Se dice desde el portón para llamar a los de la casa, sobre todo fuera de la ciudad.",
+   "z": "Rural y Valle Central",
+   "p": "1f3e1"
+  },
+  "e1": {
+   "k": "e1",
+   "u": "fam",
+   "t": "w",
+   "tx": "Buenas.",
+   "neu": "Buenos días / buenas tardes / buenas noches.",
+   "pl": "Dzień dobry / dobry wieczór.",
+   "r": "N",
+   "ej": "Buenas, ¿cómo está?",
+   "n": "El saludo más común: sirve a cualquier hora del día.",
+   "p": "1f44b"
+  },
+  "e2": {
+   "k": "e2",
+   "u": "fam",
+   "t": "w",
+   "tx": "¡Pase adelante!",
+   "neu": "Pase, por favor.",
+   "pl": "Proszę wejść!",
+   "r": "N",
+   "ej": "¡Pase adelante, está en su casa!",
+   "n": "Fórmula fija para invitar a entrar; «adelante» se usa aunque la puerta esté al lado.",
+   "p": "1f6aa"
+  },
+  "e3": {
+   "k": "e3",
+   "u": "fam",
+   "t": "w",
+   "tx": "Está en su casa.",
+   "neu": "Siéntase como en casa.",
+   "pl": "Proszę się czuć jak u siebie.",
+   "r": "N",
+   "ej": "Siéntese, está en su casa.",
+   "p": "1f6cb"
+  },
+  "e4": {
+   "k": "e4",
+   "u": "fam",
+   "t": "w",
+   "tx": "¿Cómo me le va?",
+   "neu": "¿Cómo le va?",
+   "pl": "Jak się Panu/Pani wiedzie?",
+   "r": "I",
+   "ej": "¡Don Carlos! ¿Cómo me le va?",
+   "n": "El «me» es afectivo (dativo ético): muestra cariño, no cambia el sentido.",
+   "p": "1f642"
+  },
+  "e5": {
+   "k": "e5",
+   "u": "fam",
+   "t": "w",
+   "tx": "Aquí, en la lucha.",
+   "neu": "Bien, trabajando como siempre.",
+   "pl": "Jakoś leci, walczymy.",
+   "r": "I",
+   "ej": "—¿Cómo está? —Aquí, en la lucha.",
+   "n": "Respuesta típica y modesta a «¿cómo está?».",
+   "p": "1f4aa"
+  },
+  "e6": {
+   "k": "e6",
+   "u": "fam",
+   "t": "w",
+   "tx": "Bien, gracias a Dios.",
+   "neu": "Bien, gracias.",
+   "pl": "Dobrze, dzięki Bogu.",
+   "r": "N",
+   "ej": "—¿Cómo sigue su mamá? —Bien, gracias a Dios.",
+   "n": "Muy frecuente aunque la persona no sea religiosa.",
+   "p": "1f64f"
+  },
+  "e7": {
+   "k": "e7",
+   "u": "fam",
+   "t": "w",
+   "tx": "Mucho gusto.",
+   "neu": "Encantado / encantada.",
+   "pl": "Miło mi.",
+   "r": "N",
+   "ej": "Mucho gusto, soy la novia de Andrés.",
+   "p": "1f91d"
+  },
+  "e8": {
+   "k": "e8",
+   "u": "fam",
+   "t": "w",
+   "tx": "Con mucho gusto.",
+   "neu": "De nada.",
+   "pl": "Nie ma za co. / Z przyjemnością.",
+   "r": "N",
+   "ej": "—Gracias por el café. —Con mucho gusto.",
+   "n": "Es LA respuesta tica a «gracias». «De nada» se entiende, pero suena menos cálido.",
+   "p": "1f60a"
+  },
+  "e9": {
+   "k": "e9",
+   "u": "fam",
+   "t": "w",
+   "tx": "Mi suegra / mi suegro",
+   "neu": "La madre / el padre de mi pareja",
+   "pl": "Moja teściowa / mój teść",
+   "r": "N",
+   "ej": "Mi suegra hace el mejor arroz con pollo.",
+   "n": "En Costa Rica se dice «suegra» también entre novios, sin estar casados.",
+   "p": "1f475"
+  },
+  "e10": {
+   "k": "e10",
+   "u": "fam",
+   "t": "w",
+   "tx": "Doña Rosa / don Carlos",
+   "neu": "La señora Rosa / el señor Carlos",
+   "pl": "Pani Rosa / pan Carlos",
+   "r": "N",
+   "ej": "Doña Rosa, ¿le ayudo a lavar los platos?",
+   "n": "«Don» y «doña» con el nombre de pila: respeto y cercanía a la vez. Muy común con los suegros.",
+   "p": "1f474"
+  },
+  "e11": {
+   "k": "e11",
+   "u": "fam",
+   "t": "w",
+   "tx": "¿Ya comió?",
+   "neu": "¿Ya comiste? / ¿Ya has comido?",
+   "pl": "Już jadłaś?",
+   "r": "N",
+   "ej": "Mi amor, ¿ya comió? Hay pinto en la cocina.",
+   "n": "Pregunta de cariño constante en las familias. Fíjese en el ustedeo, aunque sea entre novios.",
+   "p": "1f37d"
+  },
+  "e12": {
+   "k": "e12",
+   "u": "fam",
+   "t": "w",
+   "tx": "Sírvase.",
+   "neu": "Sírvase, por favor. / Coma.",
+   "pl": "Proszę się częstować.",
+   "r": "N",
+   "ej": "Sírvase, que hay bastante.",
+   "p": "1f372"
+  },
+  "e13": {
+   "k": "e13",
+   "u": "fam",
+   "t": "w",
+   "tx": "¿Me regala un poquito más?",
+   "neu": "¿Me da un poco más, por favor?",
+   "pl": "Czy mogę prosić o jeszcze trochę?",
+   "r": "N",
+   "ej": "Qué rico está esto, ¿me regala un poquito más?",
+   "n": "«Regalar» = pedir con cortesía; no significa que sea gratis.",
+   "p": "1f944"
+  },
+  "e14": {
+   "k": "e14",
+   "u": "fam",
+   "t": "w",
+   "tx": "Qué rico, ¡muchas gracias!",
+   "neu": "Está delicioso, muchas gracias.",
+   "pl": "Pyszne, bardzo dziękuję!",
+   "r": "N",
+   "ej": "Doña Rosa, qué rico le quedó.",
+   "n": "Elogiar la comida es casi obligatorio en una visita.",
+   "p": "1f60b"
+  },
+  "e15": {
+   "k": "e15",
+   "u": "fam",
+   "t": "w",
+   "tx": "Mi amor / mi vida",
+   "neu": "Cariño",
+   "pl": "Kochanie",
+   "r": "I",
+   "ej": "Mi amor, ¿usted me pasa la sal?",
+   "n": "Se usa con la pareja y también con hijos, nietos y hasta con desconocidos (vendedoras, señoras mayores).",
+   "p": "2764"
+  },
+  "e16": {
+   "k": "e16",
+   "u": "fam",
+   "t": "w",
+   "tx": "Mi chiquito / mi chiquita",
+   "neu": "Cariño (a un niño o a la pareja)",
+   "pl": "Mój maluszek / moja maleńka",
+   "r": "I",
+   "ej": "Venga, mi chiquita, a comer.",
+   "n": "Diminutivo cariñoso, no tiene que ver con la estatura.",
+   "p": "1f9d2"
+  },
+  "e17": {
+   "k": "e17",
+   "u": "fam",
+   "t": "w",
+   "tx": "Chinear",
+   "neu": "Mimar, consentir",
+   "pl": "Rozpieszczać",
+   "r": "C",
+   "ej": "Mi abuela me chinea demasiado.",
+   "n": "Muy tico. También «estar chineado» = estar mimado.",
+   "p": "1f917"
+  },
+  "e18": {
+   "k": "e18",
+   "u": "fam",
+   "t": "w",
+   "tx": "Carajillo / carajilla",
+   "neu": "Niño / niña",
+   "pl": "Dzieciak",
+   "r": "C",
+   "ej": "Ese carajillo no se está quieto.",
+   "n": "Puede sonar algo brusco; en familia es normal.",
+   "p": "1f466"
+  },
+  "e19": {
+   "k": "e19",
+   "u": "fam",
+   "t": "w",
+   "tx": "Güila",
+   "neu": "Niño, niña",
+   "pl": "Dzieciak, brzdąc",
+   "r": "C",
+   "ej": "Cuando yo era güila, jugábamos en la calle.",
+   "n": "También «los güilas» = los hijos.",
+   "p": "1f9d2"
+  },
+  "e20": {
+   "k": "e20",
+   "u": "fam",
+   "t": "w",
+   "tx": "Diay",
+   "neu": "Pues / bueno / ¿y entonces?",
+   "pl": "No / no to / i co?",
+   "r": "I",
+   "ej": "Diay, ¿qué hacemos?",
+   "n": "Muletilla tica por excelencia; viene de «de ahí». Cambia de sentido según la entonación.",
+   "p": "1f937"
+  },
+  "e21": {
+   "k": "e21",
+   "u": "fam",
+   "t": "w",
+   "tx": "Ahorita",
+   "neu": "Dentro de un rato (o hace un rato)",
+   "pl": "Zaraz / za chwilę (albo przed chwilą)",
+   "r": "N",
+   "ej": "Ahorita le ayudo.",
+   "n": "Ojo: «ahorita» no quiere decir «ya mismo». Puede ser en cinco minutos o en una hora. También «ahorita vino» = vino hace un rato.",
+   "p": "23f3"
+  },
+  "e22": {
+   "k": "e22",
+   "u": "fam",
+   "t": "w",
+   "tx": "Un toque",
+   "neu": "Un momento / un poco",
+   "pl": "Chwilkę / trochę",
+   "r": "C",
+   "ej": "Espéreme un toque.",
+   "n": "También «en un toque» = muy rápido.",
+   "p": "23f1"
+  },
+  "e23": {
+   "k": "e23",
+   "u": "fam",
+   "t": "w",
+   "tx": "Ya me voy yendo.",
+   "neu": "Ya me tengo que ir.",
+   "pl": "Będę się już zbierać.",
+   "r": "N",
+   "ej": "Bueno, ya me voy yendo, gracias por todo.",
+   "n": "La despedida tica es larga: se anuncia varias veces antes de salir de verdad.",
+   "p": "1f6b6"
+  },
+  "e24": {
+   "k": "e24",
+   "u": "fam",
+   "t": "w",
+   "tx": "Que Dios me lo acompañe.",
+   "neu": "Que le vaya bien.",
+   "pl": "Niech Bóg prowadzi. / Szczęśliwej drogi.",
+   "r": "F",
+   "ej": "—Adiós, doña Rosa. —Que Dios me la acompañe, mi amor.",
+   "n": "Despedida típica de personas mayores; el «me lo/la» es afectivo y concuerda con quien se va.",
+   "p": "1f64f"
+  },
+  "e25": {
+   "k": "e25",
+   "u": "fam",
+   "t": "w",
+   "tx": "Vaya con Dios.",
+   "neu": "Que le vaya bien.",
+   "pl": "Z Bogiem.",
+   "r": "F",
+   "ej": "Gracias por venir, vaya con Dios.",
+   "p": "1f64c"
+  },
+  "e26": {
+   "k": "e26",
+   "u": "fam",
+   "t": "w",
+   "tx": "Por dicha",
+   "neu": "Por suerte, afortunadamente",
+   "pl": "Na szczęście",
+   "r": "N",
+   "ej": "Por dicha llegaron antes del aguacero.",
+   "n": "Muy frecuente. «¡Qué dicha!» = ¡qué bien!, ¡qué suerte!",
+   "p": "1f340"
+  },
+  "e27": {
+   "k": "e27",
+   "u": "fam",
+   "t": "w",
+   "tx": "¡Qué dicha!",
+   "neu": "¡Qué bien! / ¡Qué suerte!",
+   "pl": "Jak dobrze! / Co za szczęście!",
+   "r": "N",
+   "ej": "—Me dieron el trabajo. —¡Qué dicha!",
+   "p": "1f389"
+  },
+  "e58": {
+   "k": "e58",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Cómo está usted?",
+   "neu": "¿Cómo estás?",
+   "pl": "Jak się masz?",
+   "r": "N",
+   "ej": "Hola, mi amor, ¿cómo está usted?",
+   "n": "El «usted» tico no siempre es distancia: se usa con la pareja, los hijos, los amigos y las mascotas. Para una hablante de polaco: no equivale al «Pan/Pani».",
+   "p": "1f642"
+  },
+  "e59": {
+   "k": "e59",
+   "u": "trat",
+   "t": "w",
+   "tx": "Mi amor, ¿usted quiere café?",
+   "neu": "Cariño, ¿quieres café?",
+   "pl": "Kochanie, chcesz kawy?",
+   "r": "N",
+   "ej": "Mi amor, ¿usted quiere café o fresco?",
+   "n": "Ustedeo entre pareja: normalísimo en Costa Rica.",
+   "p": "2615"
+  },
+  "e60": {
+   "k": "e60",
+   "u": "trat",
+   "t": "w",
+   "tx": "¡Venga acá!",
+   "neu": "¡Ven aquí!",
+   "pl": "Chodź tu!",
+   "r": "N",
+   "ej": "¡Venga acá, Firulais!",
+   "n": "Hasta al perro se le habla de usted.",
+   "p": "1f415"
+  },
+  "e63": {
+   "k": "e63",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Qué querés?",
+   "neu": "¿Qué quieres?",
+   "pl": "Czego chcesz?",
+   "r": "I",
+   "ej": "Mae, ¿qué querés comer?",
+   "n": "Presente del voseo: acento en la última sílaba (querés, tenés, podés).",
+   "z": "Valle Central",
+   "p": "1f914"
+  },
+  "e64": {
+   "k": "e64",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Tenés tiempo?",
+   "neu": "¿Tienes tiempo?",
+   "pl": "Masz czas?",
+   "r": "I",
+   "ej": "¿Tenés tiempo mañana?",
+   "n": "Sin diptongo: tenés, no «tienés».",
+   "z": "Valle Central",
+   "p": "23f0"
+  },
+  "e65": {
+   "k": "e65",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Podés venir?",
+   "neu": "¿Puedes venir?",
+   "pl": "Możesz przyjść?",
+   "r": "I",
+   "ej": "¿Podés venir a las ocho?",
+   "z": "Valle Central",
+   "p": "1f4c5"
+  },
+  "e66": {
+   "k": "e66",
+   "u": "trat",
+   "t": "w",
+   "tx": "¡Vení!",
+   "neu": "¡Ven!",
+   "pl": "Chodź!",
+   "r": "I",
+   "ej": "Vení, te enseño algo.",
+   "n": "Imperativo del voseo: quita la -r del infinitivo y acentúa (vení, decí, mirá, contá).",
+   "z": "Valle Central",
+   "p": "1f449"
+  },
+  "e67": {
+   "k": "e67",
+   "u": "trat",
+   "t": "w",
+   "tx": "¡Mirá!",
+   "neu": "¡Mira!",
+   "pl": "Patrz!",
+   "r": "I",
+   "ej": "Mirá qué bonito el atardecer.",
+   "z": "Valle Central",
+   "p": "1f440"
+  },
+  "e68": {
+   "k": "e68",
+   "u": "trat",
+   "t": "w",
+   "tx": "Decime",
+   "neu": "Dime",
+   "pl": "Powiedz mi",
+   "r": "I",
+   "ej": "Decime la verdad.",
+   "z": "Valle Central",
+   "p": "1f5e8"
+  },
+  "e69": {
+   "k": "e69",
+   "u": "trat",
+   "t": "w",
+   "tx": "Contame",
+   "neu": "Cuéntame",
+   "pl": "Opowiedz mi",
+   "r": "I",
+   "ej": "Contame, ¿cómo te fue?",
+   "n": "Con voseo el pronombre átono es «te»: «te llamo», no «vos llamo».",
+   "z": "Valle Central",
+   "p": "1f4d6"
+  },
+  "e70": {
+   "k": "e70",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Vos sabés?",
+   "neu": "¿Tú sabes?",
+   "pl": "Wiesz?",
+   "r": "I",
+   "ej": "¿Vos sabés dónde queda?",
+   "z": "Valle Central",
+   "p": "1f9e0"
+  },
+  "e71": {
+   "k": "e71",
+   "u": "trat",
+   "t": "w",
+   "tx": "Usted / vos / tú",
+   "neu": "(tres tratamientos)",
+   "pl": "Usted / vos / tú",
+   "r": "N",
+   "ej": "Usted con todos; vos con amigos de confianza; tú casi nunca.",
+   "n": "Muchos ticos sienten el «tú» como extranjero o afectado. Algunos lo usan para coquetear o imitando la tele. Mejor quedarse con «usted».",
+   "p": "1f5e3"
+  },
+  "e72": {
+   "k": "e72",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Me hace un favor?",
+   "neu": "¿Me haces un favor?",
+   "pl": "Zrobisz mi przysługę?",
+   "r": "N",
+   "ej": "Mae, ¿me hace un favor?",
+   "n": "Con amigos también va «usted».",
+   "p": "1f64f"
+  },
+  "e73": {
+   "k": "e73",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Usted es de por aquí?",
+   "neu": "¿Eres de aquí?",
+   "pl": "Jesteś stąd?",
+   "r": "N",
+   "ej": "Disculpe, ¿usted es de por aquí?",
+   "p": "1f4cd"
+  },
+  "e75": {
+   "k": "e75",
+   "u": "trat",
+   "t": "w",
+   "tx": "Ustedes",
+   "neu": "Vosotros / ustedes",
+   "pl": "Wy / Państwo",
+   "r": "N",
+   "ej": "¿Ustedes vienen a la fiesta?",
+   "n": "En Costa Rica no se usa «vosotros» ni en confianza.",
+   "p": "1f465"
+  },
+  "e78": {
+   "k": "e78",
+   "u": "trat",
+   "t": "w",
+   "tx": "¿Usted me entiende?",
+   "neu": "¿Me entiendes?",
+   "pl": "Rozumiesz mnie?",
+   "r": "N",
+   "ej": "¿Usted me entiende cuando hablo rápido?",
+   "p": "1f442"
+  },
+  "e79": {
+   "k": "e79",
+   "u": "trat",
+   "t": "w",
+   "tx": "Siéntese, por favor.",
+   "neu": "Siéntate, por favor.",
+   "pl": "Usiądź, proszę.",
+   "r": "N",
+   "ej": "Siéntese, mi amor, ya le sirvo.",
+   "p": "1fa91"
+  },
+  "e80": {
+   "k": "e80",
+   "u": "trat",
+   "t": "w",
+   "tx": "No sea malo, ayúdeme.",
+   "neu": "Por favor, ayúdame.",
+   "pl": "Bądź tak dobry, pomóż mi.",
+   "r": "N",
+   "ej": "No sea malo, ¿me presta el cargador?",
+   "n": "«No sea malo / mala» = fórmula de ruego amable, sin reproche.",
+   "p": "1f97a"
+  },
+  "e82": {
+   "k": "e82",
+   "u": "soda",
+   "t": "w",
+   "tx": "La soda",
+   "neu": "Restaurante pequeño y barato de comida casera",
+   "pl": "Tani bar z domowym jedzeniem",
+   "r": "N",
+   "ej": "Almorzamos en la soda de la esquina.",
+   "n": "No tiene nada que ver con un refresco: es un lugar.",
+   "p": "1f3e0"
+  },
+  "e83": {
+   "k": "e83",
+   "u": "soda",
+   "t": "w",
+   "tx": "Un casado",
+   "neu": "Plato del día: arroz, frijoles, ensalada, plátano y carne",
+   "pl": "Zestaw obiadowy: ryż, fasola, sałatka, banan i mięso",
+   "r": "N",
+   "ej": "Un casado con pollo, por favor.",
+   "n": "El almuerzo tico por excelencia. Se elige la carne: pollo, res, cerdo o pescado.",
+   "p": "1f35b"
+  },
+  "e84": {
+   "k": "e84",
+   "u": "soda",
+   "t": "w",
+   "tx": "Gallo pinto",
+   "neu": "Arroz con frijoles mezclados",
+   "pl": "Ryż z fasolą (smażony razem)",
+   "r": "N",
+   "ej": "De desayuno, gallo pinto con huevo y natilla.",
+   "n": "Desayuno típico. También solo «pinto».",
+   "p": "1f35a"
+  },
+  "e85": {
+   "k": "e85",
+   "u": "soda",
+   "t": "w",
+   "tx": "Natilla",
+   "neu": "Crema agria",
+   "pl": "Kwaśna śmietana",
+   "r": "N",
+   "ej": "¿El pinto viene con natilla?",
+   "n": "No es el postre español: es crema agria salada.",
+   "p": "1f95b"
+  },
+  "e86": {
+   "k": "e86",
+   "u": "soda",
+   "t": "w",
+   "tx": "Salsa Lizano",
+   "neu": "Salsa de verduras típica de Costa Rica",
+   "pl": "Kostarykański sos warzywny Lizano",
+   "r": "N",
+   "ej": "Póngale Lizano al pinto.",
+   "n": "Está en todas las mesas. Muchos ticos en el extranjero la extrañan.",
+   "p": "1f376"
+  },
+  "e87": {
+   "k": "e87",
+   "u": "soda",
+   "t": "w",
+   "tx": "Un fresco",
+   "neu": "Un refresco natural, jugo",
+   "pl": "Świeży napój owocowy",
+   "r": "N",
+   "ej": "¿De qué tiene el fresco hoy?",
+   "n": "Hecho con fruta y agua o leche. «Fresco de cas», «de mora», «de tamarindo».",
+   "p": "1f964"
+  },
+  "e88": {
+   "k": "e88",
+   "u": "soda",
+   "t": "w",
+   "tx": "Fresco en agua o en leche",
+   "neu": "Jugo con agua o con leche",
+   "pl": "Sok na wodzie czy na mleku",
+   "r": "N",
+   "ej": "Un fresco de mora en leche, por favor.",
+   "n": "La pregunta típica del salonero al pedir un fresco.",
+   "p": "1f353"
+  },
+  "e89": {
+   "k": "e89",
+   "u": "soda",
+   "t": "w",
+   "tx": "Cas",
+   "neu": "Fruta ácida tropical (guayaba ácida)",
+   "pl": "Cas — kwaśny owoc tropikalny",
+   "r": "N",
+   "ej": "El fresco de cas es mi favorito.",
+   "n": "Fruta muy tica; casi no se conoce fuera.",
+   "p": "1f348"
+  },
+  "e90": {
+   "k": "e90",
+   "u": "soda",
+   "t": "w",
+   "tx": "Chifrijo",
+   "neu": "Plato de chicharrón, frijoles, arroz y pico de gallo",
+   "pl": "Danie z chrupiącej wieprzowiny, fasoli, ryżu i salsy",
+   "r": "N",
+   "ej": "Una birra y un chifrijo.",
+   "n": "«Chicharrón» + «frijoles». Boca clásica de bar.",
+   "p": "1f372"
+  },
+  "e91": {
+   "k": "e91",
+   "u": "soda",
+   "t": "w",
+   "tx": "Chicharrón",
+   "neu": "Trozos de cerdo frito",
+   "pl": "Smażone kawałki wieprzowiny",
+   "r": "N",
+   "ej": "Los domingos hay chicharrón en la soda.",
+   "p": "1f953"
+  },
+  "e92": {
+   "k": "e92",
+   "u": "soda",
+   "t": "w",
+   "tx": "Olla de carne",
+   "neu": "Sopa de res con verduras",
+   "pl": "Zupa wołowa z warzywami",
+   "r": "N",
+   "ej": "Los sábados hay olla de carne.",
+   "n": "Plato casero de fin de semana.",
+   "p": "1f963"
+  },
+  "e93": {
+   "k": "e93",
+   "u": "soda",
+   "t": "w",
+   "tx": "Arroz con pollo",
+   "neu": "Arroz con pollo",
+   "pl": "Ryż z kurczakiem",
+   "r": "N",
+   "ej": "El arroz con pollo de las fiestas.",
+   "n": "Plato de cumpleaños y celebraciones.",
+   "p": "1f357"
+  },
+  "e94": {
+   "k": "e94",
+   "u": "soda",
+   "t": "w",
+   "tx": "Picadillo",
+   "neu": "Guiso de verdura picada",
+   "pl": "Siekane duszone warzywa",
+   "r": "N",
+   "ej": "Un gallo de picadillo de papa.",
+   "n": "Se hace de papa, chayote, arracache, vainica…",
+   "p": "1f954"
+  },
+  "e95": {
+   "k": "e95",
+   "u": "soda",
+   "t": "w",
+   "tx": "Un gallo",
+   "neu": "Una tortilla con relleno",
+   "pl": "Tortilla z nadzieniem",
+   "r": "N",
+   "ej": "Me regala dos gallos de picadillo.",
+   "n": "No confundir con el animal ni con el «gallo pinto».",
+   "p": "1f32e"
+  },
+  "e96": {
+   "k": "e96",
+   "u": "soda",
+   "t": "w",
+   "tx": "Café chorreado",
+   "neu": "Café colado en chorreador",
+   "pl": "Kawa parzona przez materiałowy filtr",
+   "r": "N",
+   "ej": "Aquí el café es chorreado, como en la casa.",
+   "n": "El chorreador es un soporte de madera con una bolsita de tela.",
+   "p": "2615"
+  },
+  "e97": {
+   "k": "e97",
+   "u": "soda",
+   "t": "w",
+   "tx": "Agua dulce",
+   "neu": "Bebida de tapa de dulce (panela) con agua o leche",
+   "pl": "Napój z nierafinowanego cukru trzcinowego",
+   "r": "N",
+   "ej": "En las mañanas frías, un agua dulce.",
+   "n": "Casi siempre se toma caliente.",
+   "p": "1f375"
+  },
+  "e98": {
+   "k": "e98",
+   "u": "soda",
+   "t": "w",
+   "tx": "Tapa de dulce",
+   "neu": "Panela, azúcar de caña sin refinar",
+   "pl": "Nierafinowany cukier trzcinowy w bloku",
+   "r": "N",
+   "ej": "El agua dulce se hace con tapa de dulce.",
+   "p": "1f7eb"
+  },
+  "e99": {
+   "k": "e99",
+   "u": "soda",
+   "t": "w",
+   "tx": "¿Me regala la cuenta?",
+   "neu": "¿Me trae la cuenta, por favor?",
+   "pl": "Poproszę rachunek.",
+   "r": "N",
+   "ej": "Disculpe, ¿me regala la cuenta?",
+   "p": "1f9fe"
+  },
+  "e101": {
+   "k": "e101",
+   "u": "soda",
+   "t": "w",
+   "tx": "¿Qué se va a servir?",
+   "neu": "¿Qué va a tomar? / ¿Qué desea?",
+   "pl": "Co podać?",
+   "r": "N",
+   "ej": "Buenas, ¿qué se va a servir?",
+   "n": "Pregunta típica del salonero.",
+   "p": "1f4dd"
+  },
+  "e102": {
+   "k": "e102",
+   "u": "soda",
+   "t": "w",
+   "tx": "Para llevar",
+   "neu": "Para llevar",
+   "pl": "Na wynos",
+   "r": "N",
+   "ej": "Un casado para llevar, por favor.",
+   "p": "1f961"
+  },
+  "e103": {
+   "k": "e103",
+   "u": "soda",
+   "t": "w",
+   "tx": "Para comer aquí",
+   "neu": "Para comer en el local",
+   "pl": "Na miejscu",
+   "r": "N",
+   "ej": "¿Para comer aquí o para llevar?",
+   "p": "1f37d"
+  },
+  "e107": {
+   "k": "e107",
+   "u": "soda",
+   "t": "w",
+   "tx": "Estar lleno / quedar lleno",
+   "neu": "Estar satisfecho",
+   "pl": "Być najedzonym",
+   "r": "N",
+   "ej": "No, gracias, ya quedé lleno.",
+   "p": "1fac3"
+  },
+  "e108": {
+   "k": "e108",
+   "u": "soda",
+   "t": "w",
+   "tx": "¡Qué rico!",
+   "neu": "¡Qué delicioso!",
+   "pl": "Ale pyszne!",
+   "r": "N",
+   "ej": "¡Qué rico este pinto!",
+   "n": "«Rico» se usa para comida, clima y situaciones agradables.",
+   "p": "1f60b"
+  },
+  "e109": {
+   "k": "e109",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "La pulpería / la pulpe",
+   "neu": "Tienda de barrio, colmado",
+   "pl": "Osiedlowy sklepik",
+   "r": "N",
+   "ej": "Voy a la pulpe por pan.",
+   "n": "Una institución: venden de todo y el pulpero conoce a todo el barrio.",
+   "p": "1f3ea"
+  },
+  "e111": {
+   "k": "e111",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Me regala…?",
+   "neu": "¿Me da…?, por favor",
+   "pl": "Poproszę…",
+   "r": "N",
+   "ej": "¿Me regala un litro de leche?",
+   "n": "La forma más tica de pedir. No es pedir gratis: se paga igual.",
+   "p": "1f6d2"
+  },
+  "e112": {
+   "k": "e112",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Me da…?",
+   "neu": "¿Me da…?",
+   "pl": "Poproszę… / Czy mogę prosić…?",
+   "r": "N",
+   "ej": "¿Me da dos bolillos?",
+   "n": "También muy común.",
+   "p": "1f956"
+  },
+  "e113": {
+   "k": "e113",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Tiene…?",
+   "neu": "¿Tiene…? / ¿Hay…?",
+   "pl": "Czy jest…? / Czy ma Pan…?",
+   "r": "N",
+   "ej": "¿Tiene tortillas?",
+   "p": "2753"
+  },
+  "e114": {
+   "k": "e114",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Cuánto es?",
+   "neu": "¿Cuánto le debo?",
+   "pl": "Ile płacę?",
+   "r": "N",
+   "ej": "¿Cuánto es todo?",
+   "p": "1f4b0"
+  },
+  "e115": {
+   "k": "e115",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Un rojo",
+   "neu": "Un billete de mil colones",
+   "pl": "Banknot tysiąc colones",
+   "r": "C",
+   "ej": "Eso vale un rojo.",
+   "n": "Por el color del billete de mil.",
+   "p": "1f4b4"
+  },
+  "e116": {
+   "k": "e116",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Una teja",
+   "neu": "Cien colones",
+   "pl": "Sto colones",
+   "r": "C",
+   "ej": "Me faltó una teja para completar el pasaje.",
+   "p": "1fa99"
+  },
+  "e118": {
+   "k": "e118",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Harina",
+   "neu": "Dinero",
+   "pl": "Kasa / forsa",
+   "r": "C",
+   "ej": "No tengo harina para salir este finde.",
+   "p": "1f4b8"
+  },
+  "e119": {
+   "k": "e119",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Plata",
+   "neu": "Dinero",
+   "pl": "Pieniądze",
+   "r": "N",
+   "ej": "¿Me alcanza la plata?",
+   "p": "1f4b5"
+  },
+  "e120": {
+   "k": "e120",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Fiar",
+   "neu": "Vender a crédito",
+   "pl": "Sprzedawać na kreskę",
+   "r": "N",
+   "ej": "¿Me fía hasta el viernes?",
+   "n": "En la pulpería del barrio todavía se fía a los vecinos conocidos.",
+   "p": "1f4d2"
+  },
+  "e121": {
+   "k": "e121",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Me hace un Sinpe? / Le hago un Sinpe.",
+   "neu": "Le transfiero por el celular",
+   "pl": "Zrobię Panu przelew Sinpe.",
+   "r": "N",
+   "ej": "No ando efectivo, ¿le hago un Sinpe?",
+   "n": "Sinpe Móvil: transferencia inmediata con el número de celular. Casi todo el mundo lo usa.",
+   "p": "1f4f1"
+  },
+  "e123": {
+   "k": "e123",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "El datáfono",
+   "neu": "El terminal de pago con tarjeta",
+   "pl": "Terminal płatniczy",
+   "r": "N",
+   "ej": "El datáfono no está sirviendo.",
+   "p": "1f3e7"
+  },
+  "e124": {
+   "k": "e124",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "No sirve",
+   "neu": "No funciona",
+   "pl": "Nie działa",
+   "r": "N",
+   "ej": "El cajero no sirve.",
+   "n": "«Servir» = funcionar.",
+   "p": "1f6ab"
+  },
+  "e125": {
+   "k": "e125",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Tiene cambio?",
+   "neu": "¿Tiene sueltos?",
+   "pl": "Ma Pan drobne?",
+   "r": "N",
+   "ej": "Solo tengo un billete de diez, ¿tiene cambio?",
+   "p": "1f504"
+  },
+  "e126": {
+   "k": "e126",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Un confite",
+   "neu": "Un caramelo, una golosina",
+   "pl": "Cukierek",
+   "r": "N",
+   "ej": "Le compré un confite al güila.",
+   "p": "1f36c"
+  },
+  "e127": {
+   "k": "e127",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "El diario",
+   "neu": "La compra de la semana o del mes",
+   "pl": "Zakupy spożywcze na tydzień lub miesiąc",
+   "r": "N",
+   "ej": "Hoy hacemos el diario en el súper.",
+   "n": "«Hacer el diario» = comprar lo de la casa.",
+   "p": "1f9fa"
+  },
+  "e128": {
+   "k": "e128",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "El súper",
+   "neu": "El supermercado",
+   "pl": "Supermarket",
+   "r": "N",
+   "ej": "El súper cierra a las nueve.",
+   "p": "1f6cd"
+  },
+  "e129": {
+   "k": "e129",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Una bolsa",
+   "neu": "Una bolsa",
+   "pl": "Torba / reklamówka",
+   "r": "N",
+   "ej": "¿Ocupa bolsa?",
+   "p": "1f6cd"
+  },
+  "e130": {
+   "k": "e130",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Ocupar",
+   "neu": "Necesitar",
+   "pl": "Potrzebować",
+   "r": "N",
+   "ej": "Ocupo dos kilos de arroz.",
+   "n": "Uso muy tico: «ocupar» = necesitar. Sorprende a otros hispanohablantes.",
+   "p": "1f4dd"
+  },
+  "e131": {
+   "k": "e131",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Ahí le encargo.",
+   "neu": "Se lo dejo encomendado / me lo guarda.",
+   "pl": "Proszę mi to odłożyć.",
+   "r": "N",
+   "ej": "Ahí le encargo el pan para mañana.",
+   "p": "1f950"
+  },
+  "e132": {
+   "k": "e132",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Un queque",
+   "neu": "Un pastel, un bizcocho",
+   "pl": "Ciasto",
+   "r": "N",
+   "ej": "Compré un queque para el cumpleaños.",
+   "n": "Del inglés «cake».",
+   "p": "1f382"
+  },
+  "e133": {
+   "k": "e133",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "Repostería",
+   "neu": "Pan dulce, bollería",
+   "pl": "Słodkie wypieki",
+   "r": "N",
+   "ej": "¿Hay repostería fresca?",
+   "p": "1f950"
+  },
+  "e134": {
+   "k": "e134",
+   "u": "pulpe",
+   "t": "w",
+   "tx": "¿Algo más? —Nada más, gracias.",
+   "neu": "¿Algo más? —No, eso es todo.",
+   "pl": "Coś jeszcze? —Nic, dziękuję.",
+   "r": "N",
+   "ej": "—¿Algo más? —Nada más, gracias.",
+   "p": "2705"
+  },
+  "e135": {
+   "k": "e135",
+   "u": "bus",
+   "t": "w",
+   "tx": "200 metros al sur de la iglesia",
+   "neu": "Dos cuadras al sur de la iglesia",
+   "pl": "200 metrów na południe od kościoła",
+   "r": "N",
+   "ej": "Vivo 200 metros al sur de la iglesia, casa verde.",
+   "n": "En la ciudad, «100 metros» = una cuadra, aunque no mida exactamente cien.",
+   "p": "26ea"
+  },
+  "e138": {
+   "k": "e138",
+   "u": "bus",
+   "t": "w",
+   "tx": "Al norte / al sur / al este / al oeste",
+   "neu": "Hacia el norte / sur / este / oeste",
+   "pl": "Na północ / południe / wschód / zachód",
+   "r": "N",
+   "ej": "De la escuela, 300 al norte.",
+   "n": "Los ticos se orientan con los puntos cardinales aunque no vean el sol.",
+   "p": "1f9ed"
+  },
+  "e139": {
+   "k": "e139",
+   "u": "bus",
+   "t": "w",
+   "tx": "Contiguo a",
+   "neu": "Al lado de",
+   "pl": "Obok",
+   "r": "F",
+   "ej": "Contiguo a la farmacia.",
+   "p": "27a1"
+  },
+  "e140": {
+   "k": "e140",
+   "u": "bus",
+   "t": "w",
+   "tx": "Diagonal a",
+   "neu": "En la esquina opuesta a",
+   "pl": "Po przekątnej od / naprzeciwko na rogu",
+   "r": "N",
+   "ej": "Diagonal al Banco Nacional.",
+   "p": "2197"
+  },
+  "e141": {
+   "k": "e141",
+   "u": "bus",
+   "t": "w",
+   "tx": "Costado norte del parque",
+   "neu": "Lado norte del parque",
+   "pl": "Północna strona parku",
+   "r": "N",
+   "ej": "Nos vemos en el costado norte del parque.",
+   "p": "1f3de"
+  },
+  "e142": {
+   "k": "e142",
+   "u": "bus",
+   "t": "w",
+   "tx": "Casa esquinera, portón negro",
+   "neu": "Casa de la esquina con portón negro",
+   "pl": "Dom na rogu, czarna brama",
+   "r": "N",
+   "ej": "Es la casa esquinera de portón negro.",
+   "n": "Las direcciones suelen terminar describiendo la casa.",
+   "p": "1f3e0"
+  },
+  "e143": {
+   "k": "e143",
+   "u": "bus",
+   "t": "w",
+   "tx": "Está a la vuelta.",
+   "neu": "Está a la vuelta de la esquina.",
+   "pl": "To zaraz za rogiem.",
+   "r": "N",
+   "ej": "La pulpe está a la vuelta.",
+   "p": "21aa"
+  },
+  "e144": {
+   "k": "e144",
+   "u": "bus",
+   "t": "w",
+   "tx": "La parada",
+   "neu": "La parada del autobús",
+   "pl": "Przystanek",
+   "r": "N",
+   "ej": "¿Dónde está la parada del bus a Heredia?",
+   "p": "1f68f"
+  },
+  "e145": {
+   "k": "e145",
+   "u": "bus",
+   "t": "w",
+   "tx": "El bus",
+   "neu": "El autobús",
+   "pl": "Autobus",
+   "r": "N",
+   "ej": "El bus pasa cada quince minutos.",
+   "p": "1f68c"
+  },
+  "e146": {
+   "k": "e146",
+   "u": "bus",
+   "t": "w",
+   "tx": "El busero",
+   "neu": "El conductor del autobús",
+   "pl": "Kierowca autobusu",
+   "r": "C",
+   "ej": "El busero no me quiso dar vuelto.",
+   "p": "1f9d1-200d-2708-fe0f"
+  },
+  "e147": {
+   "k": "e147",
+   "u": "bus",
+   "t": "w",
+   "tx": "¿Este bus pasa por…?",
+   "neu": "¿Este autobús pasa por…?",
+   "pl": "Czy ten autobus jedzie przez…?",
+   "r": "N",
+   "ej": "Disculpe, ¿este bus pasa por el Mall San Pedro?",
+   "p": "2753"
+  },
+  "e148": {
+   "k": "e148",
+   "u": "bus",
+   "t": "w",
+   "tx": "¿Me deja en la esquina?",
+   "neu": "¿Me puede dejar en la esquina?",
+   "pl": "Wysadzi mnie Pan na rogu?",
+   "r": "N",
+   "ej": "Señor, ¿me deja en la esquina, por favor?",
+   "p": "1f6d1"
+  },
+  "e149": {
+   "k": "e149",
+   "u": "bus",
+   "t": "w",
+   "tx": "¡Parada!",
+   "neu": "¡Me bajo aquí!",
+   "pl": "Przystanek, wysiadam!",
+   "r": "C",
+   "ej": "¡Parada, por favor!",
+   "n": "Se grita (o se toca el timbre) para que el bus pare.",
+   "p": "1f514"
+  },
+  "e150": {
+   "k": "e150",
+   "u": "bus",
+   "t": "w",
+   "tx": "El vuelto",
+   "neu": "El cambio (dinero)",
+   "pl": "Reszta",
+   "r": "N",
+   "ej": "Me dio mal el vuelto.",
+   "p": "1fa99"
+  },
+  "e151": {
+   "k": "e151",
+   "u": "bus",
+   "t": "w",
+   "tx": "Chepe",
+   "neu": "San José, la capital",
+   "pl": "San José (stolica)",
+   "r": "C",
+   "ej": "Mañana bajo a Chepe.",
+   "n": "«Bajar a Chepe» si uno vive en los alrededores.",
+   "p": "1f3d9"
+  },
+  "e152": {
+   "k": "e152",
+   "u": "bus",
+   "t": "w",
+   "tx": "La presa",
+   "neu": "El atasco, el tráfico",
+   "pl": "Korek",
+   "r": "N",
+   "ej": "Había una presa horrible en la Circunvalación.",
+   "p": "1f697"
+  },
+  "e153": {
+   "k": "e153",
+   "u": "bus",
+   "t": "w",
+   "tx": "Un taxi rojo",
+   "neu": "Un taxi oficial",
+   "pl": "Oficjalna taksówka",
+   "r": "N",
+   "ej": "Mejor tome un taxi rojo.",
+   "n": "Los taxis oficiales son rojos con un triángulo amarillo.",
+   "p": "1f695"
+  },
+  "e154": {
+   "k": "e154",
+   "u": "bus",
+   "t": "w",
+   "tx": "Un pirata",
+   "neu": "Un taxi informal, sin licencia",
+   "pl": "Nielegalna taksówka",
+   "r": "C",
+   "ej": "Hay piratas afuera del hospital.",
+   "p": "1f698"
+  },
+  "e155": {
+   "k": "e155",
+   "u": "bus",
+   "t": "w",
+   "tx": "A pata",
+   "neu": "A pie",
+   "pl": "Pieszo",
+   "r": "C",
+   "ej": "Me fui a pata hasta la casa.",
+   "p": "1f6b6"
+  },
+  "e156": {
+   "k": "e156",
+   "u": "bus",
+   "t": "w",
+   "tx": "La cleta",
+   "neu": "La bicicleta",
+   "pl": "Rower",
+   "r": "C",
+   "ej": "Voy en cleta al brete.",
+   "p": "1f6b2"
+  },
+  "e157": {
+   "k": "e157",
+   "u": "bus",
+   "t": "w",
+   "tx": "¿Queda lejos?",
+   "neu": "¿Está lejos?",
+   "pl": "Czy to daleko?",
+   "r": "N",
+   "ej": "¿Queda lejos de aquí?",
+   "n": "«Quedar» = estar situado.",
+   "p": "1f4cf"
+  },
+  "e158": {
+   "k": "e158",
+   "u": "bus",
+   "t": "w",
+   "tx": "Aquí nada más",
+   "neu": "Muy cerca",
+   "pl": "Tuż obok",
+   "r": "N",
+   "ej": "Es aquí nada más, a dos cuadras.",
+   "n": "Ojo: puede ser optimista.",
+   "p": "1f4cd"
+  },
+  "e159": {
+   "k": "e159",
+   "u": "bus",
+   "t": "w",
+   "tx": "Rotonda",
+   "neu": "Glorieta",
+   "pl": "Rondo",
+   "r": "N",
+   "ej": "En la rotonda de la Hispanidad, a la derecha.",
+   "p": "1f504"
+  },
+  "e160": {
+   "k": "e160",
+   "u": "bus",
+   "t": "w",
+   "tx": "Mándeme la ubicación",
+   "neu": "Envíame la ubicación",
+   "pl": "Wyślij mi lokalizację",
+   "r": "N",
+   "ej": "Mándeme la ubicación por WhatsApp.",
+   "n": "Hoy se combina con Waze, pero la dirección a la tica sigue viva.",
+   "p": "1f4f2"
+  },
+  "e161": {
+   "k": "e161",
+   "u": "feria",
+   "t": "w",
+   "tx": "La feria",
+   "neu": "El mercado de productores",
+   "pl": "Targ",
+   "r": "N",
+   "ej": "Los sábados vamos a la feria temprano.",
+   "n": "Cada pueblo tiene su día de feria, casi siempre viernes, sábado o domingo.",
+   "p": "1f9fa"
+  },
+  "e162": {
+   "k": "e162",
+   "u": "feria",
+   "t": "w",
+   "tx": "¡Pruebe sin compromiso!",
+   "neu": "¡Pruebe, no tiene que comprar!",
+   "pl": "Proszę spróbować, bez zobowiązań!",
+   "r": "N",
+   "ej": "¡Pruebe la piña, sin compromiso!",
+   "p": "1f34d"
+  },
+  "e163": {
+   "k": "e163",
+   "u": "feria",
+   "t": "w",
+   "tx": "¿A cómo el kilo? / ¿A cómo está?",
+   "neu": "¿Cuánto cuesta el kilo?",
+   "pl": "Po ile kilogram?",
+   "r": "N",
+   "ej": "¿A cómo está el kilo de tomate?",
+   "p": "2696"
+  },
+  "e164": {
+   "k": "e164",
+   "u": "feria",
+   "t": "w",
+   "tx": "Un tanto",
+   "neu": "Un montoncito (medida informal)",
+   "pl": "Kupka / porcja",
+   "r": "N",
+   "ej": "Deme un tanto de limones.",
+   "n": "En la feria algunos productos se venden por «tanto», no por peso.",
+   "p": "1f34b"
+  },
+  "e165": {
+   "k": "e165",
+   "u": "feria",
+   "t": "w",
+   "tx": "Un rollo de culantro",
+   "neu": "Un manojo de cilantro",
+   "pl": "Pęczek kolendry",
+   "r": "N",
+   "ej": "¿Me regala un rollo de culantro?",
+   "n": "En Costa Rica «culantro» = cilantro.",
+   "p": "1f33f"
+  },
+  "e166": {
+   "k": "e166",
+   "u": "feria",
+   "t": "w",
+   "tx": "Chile dulce",
+   "neu": "Pimiento",
+   "pl": "Papryka",
+   "r": "N",
+   "ej": "Dos chiles dulces para el arroz.",
+   "n": "«Chile» solo, sin «dulce», es el picante.",
+   "p": "1fad1"
+  },
+  "e167": {
+   "k": "e167",
+   "u": "feria",
+   "t": "w",
+   "tx": "Vainica",
+   "neu": "Judía verde",
+   "pl": "Fasolka szparagowa",
+   "r": "N",
+   "ej": "Medio kilo de vainica, por favor.",
+   "p": "1fadb"
+  },
+  "e168": {
+   "k": "e168",
+   "u": "feria",
+   "t": "w",
+   "tx": "Chayote",
+   "neu": "Chayote (hortaliza verde de la familia de la calabaza)",
+   "pl": "Chayote (kolczoch jadalny)",
+   "r": "N",
+   "ej": "El picadillo de chayote es buenísimo.",
+   "p": "1f952"
+  },
+  "e169": {
+   "k": "e169",
+   "u": "feria",
+   "t": "w",
+   "tx": "Elote",
+   "neu": "Mazorca de maíz tierno",
+   "pl": "Kolba kukurydzy",
+   "r": "N",
+   "ej": "Elotes asados en la feria.",
+   "p": "1f33d"
+  },
+  "e170": {
+   "k": "e170",
+   "u": "feria",
+   "t": "w",
+   "tx": "Banano / plátano",
+   "neu": "Plátano de postre / plátano macho",
+   "pl": "Banan / banan warzywny (platan)",
+   "r": "N",
+   "ej": "Plátano maduro para el casado.",
+   "n": "Ojo: «banano» se come crudo; «plátano» es el que se cocina.",
+   "p": "1f34c"
+  },
+  "e171": {
+   "k": "e171",
+   "u": "feria",
+   "t": "w",
+   "tx": "Pipa",
+   "neu": "Coco verde para beber",
+   "pl": "Zielony kokos do picia",
+   "r": "N",
+   "ej": "Una pipa bien fría, por favor.",
+   "p": "1f965"
+  },
+  "e172": {
+   "k": "e172",
+   "u": "feria",
+   "t": "w",
+   "tx": "Guanábana",
+   "neu": "Guanábana",
+   "pl": "Graviola (flaszowiec miękkociernisty)",
+   "r": "N",
+   "ej": "Fresco de guanábana en leche.",
+   "p": "1f348"
+  },
+  "e173": {
+   "k": "e173",
+   "u": "feria",
+   "t": "w",
+   "tx": "Mamones",
+   "neu": "Mamones chinos: rambutanes (cáscara roja con pelitos)",
+   "pl": "Rambutan",
+   "r": "N",
+   "ej": "Una bolsa de mamones chinos.",
+   "n": "«Mamón chino» = rambután. «Mamón» solo es otra fruta: verde, de cáscara dura.",
+   "p": "1f352"
+  },
+  "e174": {
+   "k": "e174",
+   "u": "feria",
+   "t": "w",
+   "tx": "Está barato / está caro",
+   "neu": "Está barato / caro",
+   "pl": "Tanie / drogie",
+   "r": "N",
+   "ej": "Diay, está caro el aguacate esta semana.",
+   "p": "1f4b2"
+  },
+  "e175": {
+   "k": "e175",
+   "u": "feria",
+   "t": "w",
+   "tx": "¿Me hace un descuentico?",
+   "neu": "¿Me hace una rebaja?",
+   "pl": "Da Pan małą zniżkę?",
+   "r": "N",
+   "ej": "Si le llevo dos, ¿me hace un descuentico?",
+   "n": "El regateo en la feria es suave y con diminutivo.",
+   "p": "1f90f"
+  },
+  "e176": {
+   "k": "e176",
+   "u": "feria",
+   "t": "w",
+   "tx": "Se lo dejo en…",
+   "neu": "Se lo vendo por…",
+   "pl": "Oddam za…",
+   "r": "N",
+   "ej": "Se lo dejo en dos rojos.",
+   "p": "1f91d"
+  },
+  "e177": {
+   "k": "e177",
+   "u": "feria",
+   "t": "w",
+   "tx": "Bien maduro / tiernito",
+   "neu": "Muy maduro / poco maduro",
+   "pl": "Bardzo dojrzały / jeszcze niedojrzały",
+   "r": "N",
+   "ej": "¿Lo quiere para hoy o tiernito?",
+   "p": "1f96d"
+  },
+  "e178": {
+   "k": "e178",
+   "u": "feria",
+   "t": "w",
+   "tx": "De temporada",
+   "neu": "De estación",
+   "pl": "Sezonowy",
+   "r": "N",
+   "ej": "El mango ya está de temporada.",
+   "p": "1f4c5"
+  },
+  "e181": {
+   "k": "e181",
+   "u": "feria",
+   "t": "w",
+   "tx": "Orgánico",
+   "neu": "Ecológico",
+   "pl": "Ekologiczny",
+   "r": "N",
+   "ej": "Ese puesto vende todo orgánico.",
+   "p": "1f331"
+  },
+  "e182": {
+   "k": "e182",
+   "u": "feria",
+   "t": "w",
+   "tx": "Bien tempranito",
+   "neu": "Muy temprano",
+   "pl": "Bardzo wcześnie",
+   "r": "N",
+   "ej": "Hay que ir bien tempranito, si no, se acaba todo.",
+   "n": "Diminutivo «-ito» aplicado a un adverbio: muy tico.",
+   "p": "1f305"
+  },
+  "e185": {
+   "k": "e185",
+   "u": "feria",
+   "t": "w",
+   "tx": "Vieras qué rico",
+   "neu": "No te imaginas lo rico que está",
+   "pl": "Nie uwierzysz, jakie pyszne",
+   "r": "I",
+   "ej": "Vieras qué rico el mango de hoy.",
+   "n": "«Vieras» (de «ver») se usa para enfatizar: «vieras qué bonito», «vieras qué cansado estoy».",
+   "p": "1f924"
+  },
+  "e262": {
+   "k": "e262",
+   "u": "playa",
+   "t": "w",
+   "tx": "El verano",
+   "neu": "La estación seca (diciembre a abril)",
+   "pl": "Pora sucha (od grudnia do kwietnia)",
+   "r": "N",
+   "ej": "En verano vamos a Guanacaste.",
+   "n": "Nada que ver con los meses del verano europeo. Vale para el Valle Central y el Pacífico; en el Caribe la lluvia se reparte distinto.",
+   "p": "2600"
+  },
+  "e263": {
+   "k": "e263",
+   "u": "playa",
+   "t": "w",
+   "tx": "El invierno",
+   "neu": "La estación lluviosa (mayo a noviembre)",
+   "pl": "Pora deszczowa (od maja do listopada)",
+   "r": "N",
+   "ej": "En invierno llueve todas las tardes.",
+   "n": "Aunque haga calor, si llueve es «invierno».",
+   "p": "1f327"
+  },
+  "e265": {
+   "k": "e265",
+   "u": "playa",
+   "t": "w",
+   "tx": "Un aguacero",
+   "neu": "Lluvia fuerte",
+   "pl": "Ulewa",
+   "r": "N",
+   "ej": "Se vino un aguacero a las dos.",
+   "p": "1f327"
+  },
+  "e266": {
+   "k": "e266",
+   "u": "playa",
+   "t": "w",
+   "tx": "El veranillo de San Juan",
+   "neu": "Pausa seca dentro de la época lluviosa",
+   "pl": "Krótka przerwa w porze deszczowej",
+   "r": "N",
+   "ej": "A finales de junio suele llegar el veranillo de San Juan.",
+   "n": "Lleva el nombre del día de San Juan (24 de junio).",
+   "p": "1f324"
+  },
+  "e267": {
+   "k": "e267",
+   "u": "playa",
+   "t": "w",
+   "tx": "Pasear",
+   "neu": "Ir de excursión, de viaje",
+   "pl": "Jechać na wycieczkę",
+   "r": "N",
+   "ej": "El finde nos vamos a pasear a la playa.",
+   "n": "«Pasear» = salir de viaje, no solo caminar.",
+   "p": "1f697"
+  },
+  "e268": {
+   "k": "e268",
+   "u": "playa",
+   "t": "w",
+   "tx": "Un paseo / una gira",
+   "neu": "Una excursión",
+   "pl": "Wycieczka",
+   "r": "N",
+   "ej": "La gira del cole fue al volcán Poás.",
+   "p": "1f30b"
+  },
+  "e270": {
+   "k": "e270",
+   "u": "playa",
+   "t": "w",
+   "tx": "Un churchill",
+   "neu": "Granizado con helado, leche y sirope",
+   "pl": "Deser z kruszonego lodu, lodów i syropu",
+   "r": "N",
+   "ej": "En Puntarenas hay que comerse un churchill.",
+   "n": "Postre típico del Paseo de los Turistas.",
+   "z": "Puntarenas",
+   "p": "1f367"
+  },
+  "e271": {
+   "k": "e271",
+   "u": "playa",
+   "t": "w",
+   "tx": "Rice and beans",
+   "neu": "Arroz con frijoles en leche de coco",
+   "pl": "Ryż z fasolą na mleku kokosowym",
+   "r": "N",
+   "ej": "En Limón, rice and beans con pollo caribeño.",
+   "n": "Plato afrocaribeño de Limón; se dice en inglés criollo.",
+   "z": "Limón",
+   "p": "1f965"
+  },
+  "e273": {
+   "k": "e273",
+   "u": "playa",
+   "t": "w",
+   "tx": "Una catarata",
+   "neu": "Una cascada",
+   "pl": "Wodospad",
+   "r": "N",
+   "ej": "La catarata de La Fortuna es impresionante.",
+   "p": "1f4a6"
+  },
+  "e274": {
+   "k": "e274",
+   "u": "playa",
+   "t": "w",
+   "tx": "Un perezoso",
+   "neu": "Un perezoso (animal)",
+   "pl": "Leniwiec",
+   "r": "N",
+   "ej": "¡Mirá, un perezoso en el árbol!",
+   "p": "1f9a5"
+  },
+  "e276": {
+   "k": "e276",
+   "u": "playa",
+   "t": "w",
+   "tx": "Zancudos",
+   "neu": "Mosquitos",
+   "pl": "Komary",
+   "r": "N",
+   "ej": "Póngase repelente, que hay muchos zancudos.",
+   "p": "1f99f"
+  },
+  "e277": {
+   "k": "e277",
+   "u": "playa",
+   "t": "w",
+   "tx": "Bloqueador",
+   "neu": "Protector solar",
+   "pl": "Krem z filtrem",
+   "r": "N",
+   "ej": "¿Trajo bloqueador?",
+   "p": "1f9f4"
+  },
+  "e278": {
+   "k": "e278",
+   "u": "playa",
+   "t": "w",
+   "tx": "Chancletas",
+   "neu": "Chanclas",
+   "pl": "Klapki japonki",
+   "r": "N",
+   "ej": "Ando en chancletas todo el día.",
+   "p": "1fa74"
+  },
+  "e279": {
+   "k": "e279",
+   "u": "playa",
+   "t": "w",
+   "tx": "Ir a echarse un chapuzón",
+   "neu": "Ir a darse un baño",
+   "pl": "Iść się popluskać",
+   "r": "N",
+   "ej": "Vamos a echarnos un chapuzón antes del almuerzo.",
+   "p": "1f3ca"
+  },
+  "e280": {
+   "k": "e280",
+   "u": "playa",
+   "t": "w",
+   "tx": "La marea está alta / baja",
+   "neu": "La marea está alta / baja",
+   "pl": "Przypływ / odpływ",
+   "r": "N",
+   "ej": "Con la marea baja se puede llegar a la isla.",
+   "p": "1f30a"
+  },
+  "e281": {
+   "k": "e281",
+   "u": "playa",
+   "t": "w",
+   "tx": "Corriente de resaca",
+   "neu": "Corriente de retorno",
+   "pl": "Prąd wsteczny",
+   "r": "N",
+   "ej": "Ojo con la corriente de resaca en esa playa.",
+   "n": "Muy peligrosa en el Pacífico: nadar paralelo a la orilla.",
+   "p": "26a0"
+  },
+  "e283": {
+   "k": "e283",
+   "u": "playa",
+   "t": "w",
+   "tx": "¡Qué barrial!",
+   "neu": "¡Cuánto barro!",
+   "pl": "Ale błoto!",
+   "r": "N",
+   "ej": "Con este aguacero el camino es un barrial.",
+   "p": "1f7eb"
+  },
+  "e284": {
+   "k": "e284",
+   "u": "playa",
+   "t": "w",
+   "tx": "Estar empapado",
+   "neu": "Estar mojado por completo",
+   "pl": "Być przemoczonym",
+   "r": "N",
+   "ej": "Llegué empapada por el palo de agua.",
+   "p": "1f4a7"
+  },
+  "e285": {
+   "k": "e285",
+   "u": "playa",
+   "t": "w",
+   "tx": "El volcán",
+   "neu": "El volcán",
+   "pl": "Wulkan",
+   "r": "N",
+   "ej": "El Arenal es el volcán más bonito.",
+   "p": "1f30b"
+  },
+  "e287": {
+   "k": "e287",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Los tamales",
+   "neu": "Tamales (masa de maíz rellena envuelta en hoja de plátano)",
+   "pl": "Tamales (ciasto kukurydziane z nadzieniem w liściu bananowca)",
+   "r": "N",
+   "ej": "En diciembre se hacen tamales en todas las casas.",
+   "n": "Se venden y se regalan «por piña» (dos tamales amarrados).",
+   "p": "1fad4"
+  },
+  "e288": {
+   "k": "e288",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Una piña de tamales",
+   "neu": "Dos tamales atados juntos",
+   "pl": "Para tamales związanych razem",
+   "r": "N",
+   "ej": "Le llevé una piña de tamales a mi suegra.",
+   "p": "1f381"
+  },
+  "e289": {
+   "k": "e289",
+   "u": "navidad",
+   "t": "w",
+   "tx": "La tamaleada",
+   "neu": "Reunión familiar para hacer tamales",
+   "pl": "Rodzinne robienie tamales",
+   "r": "C",
+   "ej": "El sábado es la tamaleada en casa de la abuela.",
+   "p": "1f468-200d-1f469-200d-1f467"
+  },
+  "e290": {
+   "k": "e290",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El portal",
+   "neu": "El belén, el nacimiento",
+   "pl": "Szopka",
+   "r": "N",
+   "ej": "Ya armamos el portal.",
+   "n": "En Costa Rica se dice «portal», no «belén».",
+   "p": "2b50"
+  },
+  "e291": {
+   "k": "e291",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El Niño Dios",
+   "neu": "El Niño Jesús (quien trae los regalos)",
+   "pl": "Dzieciątko Jezus (przynosi prezenty)",
+   "r": "N",
+   "ej": "¿Qué le trajo el Niño?",
+   "n": "Tradicionalmente los regalos los trae el Niño Dios, no Santa ni los Reyes.",
+   "p": "1f476"
+  },
+  "e292": {
+   "k": "e292",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El rezo del Niño",
+   "neu": "Rezo para guardar el portal (enero o febrero)",
+   "pl": "Modlitwa na zakończenie okresu szopki",
+   "r": "N",
+   "ej": "Nos invitaron al rezo del Niño en febrero.",
+   "n": "Al final se comparten tamales, café y rompope.",
+   "p": "1f56f"
+  },
+  "e293": {
+   "k": "e293",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El rompope",
+   "neu": "Bebida de huevo, leche y licor",
+   "pl": "Napój z jajek, mleka i alkoholu (ajerkoniak)",
+   "r": "N",
+   "ej": "Un rompope bien frío, por favor.",
+   "p": "1f95b"
+  },
+  "e294": {
+   "k": "e294",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Queque navideño",
+   "neu": "Pastel de frutas de Navidad",
+   "pl": "Świąteczne ciasto z bakaliami",
+   "r": "N",
+   "ej": "Mi tía hace el queque navideño desde noviembre.",
+   "p": "1f382"
+  },
+  "e295": {
+   "k": "e295",
+   "u": "navidad",
+   "t": "w",
+   "tx": "La pierna",
+   "neu": "Pierna de cerdo al horno",
+   "pl": "Pieczony udziec wieprzowy",
+   "r": "N",
+   "ej": "El 24 cenamos pierna.",
+   "p": "1f356"
+  },
+  "e296": {
+   "k": "e296",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El tope",
+   "neu": "Desfile de caballos (26 de diciembre)",
+   "pl": "Parada konna 26 grudnia",
+   "r": "N",
+   "ej": "Vamos al tope de San José.",
+   "z": "San José",
+   "p": "1f40e"
+  },
+  "e297": {
+   "k": "e297",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El Festival de la Luz",
+   "neu": "Desfile nocturno navideño",
+   "pl": "Nocna świąteczna parada",
+   "r": "N",
+   "ej": "El Festival de la Luz es en diciembre en Chepe.",
+   "z": "San José",
+   "p": "2728"
+  },
+  "e298": {
+   "k": "e298",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Las fiestas de Zapote",
+   "neu": "Feria de fin de año con toros a la tica",
+   "pl": "Noworoczny jarmark z „corridą po kostarykańsku”",
+   "r": "N",
+   "ej": "En Zapote hay toros a la tica y chinamos.",
+   "n": "«Toros a la tica»: no se mata al toro; los «improvisados» bajan al redondel.",
+   "z": "San José",
+   "p": "1f3a1"
+  },
+  "e299": {
+   "k": "e299",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Un chinamo",
+   "neu": "Un puesto de comida o juegos de feria",
+   "pl": "Stragan jarmarczny",
+   "r": "N",
+   "ej": "Comimos en un chinamo en Zapote.",
+   "p": "1f3aa"
+  },
+  "e300": {
+   "k": "e300",
+   "u": "navidad",
+   "t": "w",
+   "tx": "La Romería",
+   "neu": "Peregrinación a Cartago (2 de agosto)",
+   "pl": "Pielgrzymka do Cartago (2 sierpnia)",
+   "r": "N",
+   "ej": "Mi mamá va en la Romería todos los años.",
+   "n": "Se camina hasta la basílica de la Virgen de los Ángeles.",
+   "z": "Cartago",
+   "p": "1f6b6"
+  },
+  "e301": {
+   "k": "e301",
+   "u": "navidad",
+   "t": "w",
+   "tx": "La Negrita",
+   "neu": "La Virgen de los Ángeles",
+   "pl": "Matka Boża Anielska (patronka Kostaryki)",
+   "r": "N",
+   "ej": "Le hizo una promesa a la Negrita.",
+   "n": "Patrona de Costa Rica.",
+   "p": "1f64f"
+  },
+  "e302": {
+   "k": "e302",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El 15 de setiembre",
+   "neu": "Día de la Independencia",
+   "pl": "Dzień Niepodległości",
+   "r": "N",
+   "ej": "El 15 de setiembre los niños desfilan.",
+   "n": "En Costa Rica se escribe y se dice «setiembre».",
+   "p": "1f1e8-1f1f7"
+  },
+  "e303": {
+   "k": "e303",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Los faroles",
+   "neu": "Linternas de la noche del 14 de setiembre",
+   "pl": "Lampiony",
+   "r": "N",
+   "ej": "El 14 en la noche es el desfile de faroles.",
+   "p": "1f3ee"
+  },
+  "e304": {
+   "k": "e304",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Semana Santa",
+   "neu": "Semana Santa",
+   "pl": "Wielki Tydzień",
+   "r": "N",
+   "ej": "En Semana Santa todo el mundo se va para la playa.",
+   "p": "271d"
+  },
+  "e305": {
+   "k": "e305",
+   "u": "navidad",
+   "t": "w",
+   "tx": "El 25 de julio",
+   "neu": "Anexión del Partido de Nicoya (fiesta de Guanacaste)",
+   "pl": "Święto przyłączenia Guanacaste",
+   "r": "N",
+   "ej": "El 25 de julio en Guanacaste hay bailes y comida típica.",
+   "z": "Guanacaste",
+   "p": "1f920"
+  },
+  "e306": {
+   "k": "e306",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Que la pase bonito",
+   "neu": "Que lo pases bien",
+   "pl": "Udanych świąt / dobrze się baw",
+   "r": "N",
+   "ej": "¡Feliz Navidad! Que la pase bonito con su familia.",
+   "p": "1f49d"
+  },
+  "e307": {
+   "k": "e307",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Feliz Navidad y próspero año",
+   "neu": "Feliz Navidad y feliz Año Nuevo",
+   "pl": "Wesołych Świąt i szczęśliwego Nowego Roku",
+   "r": "F",
+   "ej": "Le deseo feliz Navidad y próspero año.",
+   "p": "1f384"
+  },
+  "e309": {
+   "k": "e309",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Las vacaciones de medio año",
+   "neu": "Las vacaciones escolares de julio",
+   "pl": "Wakacje szkolne w lipcu",
+   "r": "N",
+   "ej": "En vacaciones de medio año vamos a la playa.",
+   "n": "El curso escolar va de febrero a diciembre.",
+   "p": "1f3eb"
+  },
+  "e310": {
+   "k": "e310",
+   "u": "navidad",
+   "t": "w",
+   "tx": "Pólvora",
+   "neu": "Fuegos artificiales, petardos",
+   "pl": "Fajerwerki",
+   "r": "N",
+   "ej": "A las doce todo el barrio tiró pólvora.",
+   "p": "1f386"
+  },
+  "e311": {
+   "k": "e311",
+   "u": "wa",
+   "t": "w",
+   "tx": "¡Buenas!",
+   "neu": "¡Hola!",
+   "pl": "Cześć! / Dzień dobry!",
+   "r": "N",
+   "ej": "Buenas, disculpe la hora.",
+   "n": "Muchos mensajes empiezan con «buenas», incluso entre amigos.",
+   "p": "1f44b"
+  },
+  "e312": {
+   "k": "e312",
+   "u": "wa",
+   "t": "w",
+   "tx": "Disculpe la molestia",
+   "neu": "Perdone que le moleste",
+   "pl": "Przepraszam, że przeszkadzam",
+   "r": "F",
+   "ej": "Buenas, disculpe la molestia, ¿todavía tiene el apartamento?",
+   "n": "Fórmula de cortesía muy usada al escribir a desconocidos.",
+   "p": "1f647"
+  },
+  "e313": {
+   "k": "e313",
+   "u": "wa",
+   "t": "w",
+   "tx": "Un audio",
+   "neu": "Una nota de voz",
+   "pl": "Wiadomość głosowa",
+   "r": "N",
+   "ej": "Le mandé un audio.",
+   "n": "Los ticos mandan muchísimos audios, a veces de varios minutos.",
+   "p": "1f399"
+  },
+  "e314": {
+   "k": "e314",
+   "u": "wa",
+   "t": "w",
+   "tx": "Mandame un audio",
+   "neu": "Mándame una nota de voz",
+   "pl": "Wyślij mi głosówkę",
+   "r": "I",
+   "ej": "Mae, mandame un audio, que voy manejando.",
+   "n": "Voseo: «mandame», no «mándame».",
+   "z": "Valle Central",
+   "p": "1f3a7"
+  },
+  "e315": {
+   "k": "e315",
+   "u": "wa",
+   "t": "w",
+   "tx": "Va",
+   "neu": "Vale, de acuerdo",
+   "pl": "Okej / jasne",
+   "r": "C",
+   "ej": "—¿Nos vemos a las 7? —Va.",
+   "p": "1f44d"
+  },
+  "e316": {
+   "k": "e316",
+   "u": "wa",
+   "t": "w",
+   "tx": "Diay",
+   "neu": "Pues / bueno / ¿y entonces?",
+   "pl": "No / i co?",
+   "r": "I",
+   "ej": "Diay, ¿viene o no viene?",
+   "n": "También aparece escrito «diay» en chats.",
+   "p": "1f937"
+  },
+  "e317": {
+   "k": "e317",
+   "u": "wa",
+   "t": "w",
+   "tx": "Porfa",
+   "neu": "Por favor",
+   "pl": "Proszę",
+   "r": "C",
+   "ej": "Me pasa la dirección, porfa.",
+   "p": "1f64f"
+  },
+  "e319": {
+   "k": "e319",
+   "u": "wa",
+   "t": "w",
+   "tx": "Jaja / jajaja",
+   "neu": "Risa escrita",
+   "pl": "Haha",
+   "r": "C",
+   "ej": "Jajaja, qué vacilón.",
+   "p": "1f602"
+  },
+  "e321": {
+   "k": "e321",
+   "u": "wa",
+   "t": "w",
+   "tx": "El grupo de la familia",
+   "neu": "El chat familiar",
+   "pl": "Rodzinna grupa na czacie",
+   "r": "N",
+   "ej": "En el grupo de la familia mandan cadenas todo el día.",
+   "p": "1f468-200d-1f469-200d-1f467-200d-1f466"
+  },
+  "e322": {
+   "k": "e322",
+   "u": "wa",
+   "t": "w",
+   "tx": "Una cadena",
+   "neu": "Un mensaje reenviado en cadena",
+   "pl": "Łańcuszek",
+   "r": "N",
+   "ej": "Mi tía mandó otra cadena de buenos días.",
+   "p": "1f517"
+  },
+  "e323": {
+   "k": "e323",
+   "u": "wa",
+   "t": "w",
+   "tx": "Dejar en visto",
+   "neu": "Leer y no responder",
+   "pl": "Zostawić na „wyświetlono”",
+   "r": "C",
+   "ej": "Me dejó en visto otra vez.",
+   "p": "1f440"
+  },
+  "e324": {
+   "k": "e324",
+   "u": "wa",
+   "t": "w",
+   "tx": "Mándeme la ubi",
+   "neu": "Envíeme la ubicación",
+   "pl": "Wyślij mi pinezkę",
+   "r": "C",
+   "ej": "Mándeme la ubi y llego.",
+   "p": "1f4cd"
+  },
+  "e325": {
+   "k": "e325",
+   "u": "wa",
+   "t": "w",
+   "tx": "Ya voy llegando",
+   "neu": "Estoy a punto de llegar",
+   "pl": "Zaraz będę",
+   "r": "N",
+   "ej": "Ya voy llegando, cinco minutos.",
+   "n": "Como «ahorita», puede ser optimista.",
+   "p": "1f697"
+  },
+  "e326": {
+   "k": "e326",
+   "u": "wa",
+   "t": "w",
+   "tx": "Se me complicó",
+   "neu": "Me surgió un imprevisto",
+   "pl": "Coś mi wypadło",
+   "r": "N",
+   "ej": "Diay, se me complicó, ¿lo dejamos para mañana?",
+   "n": "Forma suave y muy tica de cancelar.",
+   "p": "1f62c"
+  },
+  "e327": {
+   "k": "e327",
+   "u": "wa",
+   "t": "w",
+   "tx": "Ahí vemos",
+   "neu": "Ya veremos (probablemente no)",
+   "pl": "Zobaczymy (raczej nie)",
+   "r": "N",
+   "ej": "—¿Viene a la fiesta? —Ahí vemos.",
+   "n": "Uno de los «no» disfrazados más comunes.",
+   "p": "1f914"
+  },
+  "e328": {
+   "k": "e328",
+   "u": "wa",
+   "t": "w",
+   "tx": "Tal vez",
+   "neu": "Quizás (muchas veces = no)",
+   "pl": "Może (często = nie)",
+   "r": "N",
+   "ej": "—¿El sábado? —Tal vez.",
+   "p": "1f937"
+  },
+  "e329": {
+   "k": "e329",
+   "u": "wa",
+   "t": "w",
+   "tx": "Primero Dios",
+   "neu": "Si Dios quiere",
+   "pl": "Jeśli Bóg da",
+   "r": "N",
+   "ej": "Mañana nos vemos, primero Dios.",
+   "n": "Se añade a cualquier plan futuro.",
+   "p": "1f64f"
+  },
+  "e330": {
+   "k": "e330",
+   "u": "wa",
+   "t": "w",
+   "tx": "Si Dios quiere",
+   "neu": "Si todo sale bien",
+   "pl": "Jeśli Bóg pozwoli",
+   "r": "N",
+   "ej": "Si Dios quiere, el lunes empiezo.",
+   "p": "2601"
+  },
+  "e331": {
+   "k": "e331",
+   "u": "wa",
+   "t": "w",
+   "tx": "Un sticker",
+   "neu": "Una pegatina de chat",
+   "pl": "Naklejka",
+   "r": "N",
+   "ej": "Me respondió con un sticker.",
+   "p": "1f5bc"
+  },
+  "e334": {
+   "k": "e334",
+   "u": "wa",
+   "t": "w",
+   "tx": "Pura vida 👍",
+   "neu": "Vale / gracias / todo bien",
+   "pl": "Okej / dzięki / wszystko gra",
+   "r": "I",
+   "ej": "—Le mandé el archivo. —Pura vida 👍",
+   "n": "Respuesta universal en el chat.",
+   "p": "1f334"
+  },
+  "e335": {
+   "k": "e335",
+   "u": "wa",
+   "t": "w",
+   "tx": "Llamada perdida",
+   "neu": "Llamada no contestada",
+   "pl": "Nieodebrane połączenie",
+   "r": "N",
+   "ej": "Le hice una perdida para que me llamara.",
+   "p": "1f4de"
+  },
+  "e336": {
+   "k": "e336",
+   "u": "wa",
+   "t": "w",
+   "tx": "Recargar el celular",
+   "neu": "Poner saldo al móvil",
+   "pl": "Doładować telefon",
+   "r": "N",
+   "ej": "Ocupo recargar el celular, no tengo saldo.",
+   "n": "«Celular» = móvil.",
+   "p": "1f50b"
+  },
+  "e337": {
+   "k": "e337",
+   "u": "wa",
+   "t": "w",
+   "tx": "El cel",
+   "neu": "El móvil",
+   "pl": "Komórka",
+   "r": "C",
+   "ej": "Se me murió el cel.",
+   "p": "1f4f1"
+  },
+  "e338": {
+   "k": "e338",
+   "u": "wa",
+   "t": "w",
+   "tx": "Stalkear",
+   "neu": "Espiar los perfiles de alguien",
+   "pl": "Stalkować",
+   "r": "C",
+   "ej": "Estuve stalkeando al nuevo novio de María.",
+   "n": "Anglicismo muy usado entre jóvenes.",
+   "p": "1f575"
+  },
+  "e339": {
+   "k": "e339",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Pura vida",
+   "neu": "Todo bien, la vida es buena",
+   "pl": "Wszystko gra, życie jest piękne",
+   "r": "I",
+   "ej": "—¿Qué tal el viaje? —Pura vida.",
+   "n": "Más que un dicho: es la filosofía y la marca del país.",
+   "p": "1f334"
+  },
+  "e340": {
+   "k": "e340",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Más tico que el gallo pinto",
+   "neu": "Muy costarricense",
+   "pl": "Bardziej kostarykański się nie da",
+   "r": "C",
+   "ej": "Ese mae es más tico que el gallo pinto.",
+   "p": "1f35a"
+  },
+  "e342": {
+   "k": "e342",
+   "u": "dichos",
+   "t": "w",
+   "tx": "A cada chancho le llega su sábado",
+   "neu": "A cada uno le llega su castigo",
+   "pl": "Każdy w końcu dostanie za swoje",
+   "r": "C",
+   "ej": "Tanto joder a los demás… a cada chancho le llega su sábado.",
+   "n": "Según la explicación popular, antes se mataba el cerdo el sábado para vender la carne el domingo.",
+   "p": "1f416"
+  },
+  "e343": {
+   "k": "e343",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Hay más tiempo que vida",
+   "neu": "No hay prisa",
+   "pl": "Nie ma pośpiechu",
+   "r": "N",
+   "ej": "Tranquila, hay más tiempo que vida.",
+   "p": "23f3"
+  },
+  "e344": {
+   "k": "e344",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Matar la culebra",
+   "neu": "Perder el tiempo, holgazanear",
+   "pl": "Obijać się",
+   "r": "C",
+   "ej": "Ese mae se pasa matando la culebra en el brete.",
+   "p": "1f40d"
+  },
+  "e345": {
+   "k": "e345",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Le patina el coco",
+   "neu": "Está loco",
+   "pl": "Ma nierówno pod sufitem",
+   "r": "C",
+   "ej": "A ese mae le patina el coco.",
+   "n": "«Coco» = cabeza.",
+   "p": "1f965"
+  },
+  "e346": {
+   "k": "e346",
+   "u": "dichos",
+   "t": "w",
+   "tx": "La jupa",
+   "neu": "La cabeza",
+   "pl": "Łepetyna",
+   "r": "C",
+   "ej": "Me duele la jupa.",
+   "p": "1f9e0"
+  },
+  "e347": {
+   "k": "e347",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Jalarse una torta",
+   "neu": "Cometer un error grave",
+   "pl": "Narobić bigosu",
+   "r": "C",
+   "ej": "Me jalé una torta: le mandé el mensaje a la persona equivocada.",
+   "n": "También puede significar dejar embarazada a alguien sin planearlo.",
+   "p": "1f926"
+  },
+  "e348": {
+   "k": "e348",
+   "u": "dichos",
+   "t": "w",
+   "tx": "¡Qué torta!",
+   "neu": "¡Qué desastre! / ¡qué metida de pata!",
+   "pl": "Ale wtopa!",
+   "r": "C",
+   "ej": "Se me olvidó el cumpleaños de mi suegra. ¡Qué torta!",
+   "p": "1f382"
+  },
+  "e351": {
+   "k": "e351",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Echarle el ojo a algo",
+   "neu": "Fijarse en algo con interés",
+   "pl": "Upatrzyć sobie coś",
+   "r": "N",
+   "ej": "Le eché el ojo a esa casa.",
+   "p": "1f441"
+  },
+  "e352": {
+   "k": "e352",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Detrás del palo",
+   "neu": "Sin enterarse de nada",
+   "pl": "Nie mieć pojęcia, co się dzieje",
+   "r": "C",
+   "ej": "Usted siempre está detrás del palo.",
+   "p": "1f333"
+  },
+  "e354": {
+   "k": "e354",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Ser un polo",
+   "neu": "Ser poco refinado, de gusto rústico",
+   "pl": "Być wieśniakiem / obciachowym",
+   "r": "C",
+   "ej": "Qué polo, llegó a la boda en chancletas.",
+   "n": "Algo despectivo; se usa también en broma («qué polada»).",
+   "p": "1f920"
+  },
+  "e355": {
+   "k": "e355",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Una polada",
+   "neu": "Algo de mal gusto, poco elegante",
+   "pl": "Obciach / wiocha",
+   "r": "C",
+   "ej": "Esa decoración es una polada.",
+   "p": "1f3ad"
+  },
+  "e356": {
+   "k": "e356",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Rajado",
+   "neu": "Muy bueno, excelente (o muy rápido)",
+   "pl": "Świetny / ekspres",
+   "r": "C",
+   "ej": "Ese mae es rajado para la guitarra.",
+   "n": "«Ir rajado» = ir muy rápido.",
+   "p": "26a1"
+  },
+  "e357": {
+   "k": "e357",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Darle vuelta a algo",
+   "neu": "Pensar mucho una cosa",
+   "pl": "Rozważać coś",
+   "r": "N",
+   "ej": "Le estoy dando vuelta a la idea de mudarme.",
+   "p": "1f504"
+  },
+  "e358": {
+   "k": "e358",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Ponerse bravo",
+   "neu": "Enojarse",
+   "pl": "Wkurzyć się",
+   "r": "N",
+   "ej": "Mi papá se puso bravo porque llegué tarde.",
+   "n": "«Bravo» = enojado, no valiente.",
+   "p": "1f620"
+  },
+  "e359": {
+   "k": "e359",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Diay, ni modo",
+   "neu": "Bueno, qué se le va a hacer",
+   "pl": "Trudno, nic nie poradzisz",
+   "r": "N",
+   "ej": "Se nos fue el bus. Diay, ni modo.",
+   "p": "1f937"
+  },
+  "e360": {
+   "k": "e360",
+   "u": "dichos",
+   "t": "w",
+   "tx": "Hablar hasta por los codos",
+   "neu": "Hablar muchísimo",
+   "pl": "Gadać jak najęty",
+   "r": "N",
+   "ej": "Mi suegra habla hasta por los codos.",
+   "n": "No es solo tico, pero se oye mucho.",
+   "p": "1f5e3"
+  },
+  "e361": {
+   "k": "e361",
+   "u": "dichos",
+   "t": "w",
+   "tx": "De a mentiritas",
+   "neu": "En broma, de mentira",
+   "pl": "Na niby",
+   "r": "C",
+   "ej": "No se enoje, era de a mentiritas.",
+   "p": "1f643"
+  },
+  "e364": {
+   "k": "e364",
+   "u": "emo",
+   "t": "w",
+   "tx": "¡Qué salado!",
+   "neu": "¡Qué mala suerte!",
+   "pl": "Ale pech!",
+   "r": "C",
+   "ej": "—Perdí el bus. —¡Qué salado!",
+   "n": "También «estar salado» = tener mala racha.",
+   "p": "1f9c2"
+  },
+  "e365": {
+   "k": "e365",
+   "u": "emo",
+   "t": "w",
+   "tx": "¡Qué mala nota!",
+   "neu": "¡Qué mal! / ¡qué feo!",
+   "pl": "Ale słabo! / Nie fajnie!",
+   "r": "C",
+   "ej": "Qué mala nota lo que le hicieron.",
+   "p": "1f44e"
+  },
+  "e367": {
+   "k": "e367",
+   "u": "emo",
+   "t": "w",
+   "tx": "Me da cólera",
+   "neu": "Me da rabia",
+   "pl": "Wkurza mnie",
+   "r": "N",
+   "ej": "Me da cólera que siempre llegue tarde.",
+   "n": "«¡Qué cólera!» = ¡qué rabia!",
+   "p": "1f624"
+  },
+  "e368": {
+   "k": "e368",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estar enchilado / enchilarse",
+   "neu": "Estar enojado / enojarse",
+   "pl": "Być wkurzonym / wkurzyć się",
+   "r": "C",
+   "ej": "No le hable, está enchilado.",
+   "p": "1f336"
+  },
+  "e369": {
+   "k": "e369",
+   "u": "emo",
+   "t": "w",
+   "tx": "Me cae mal / me cae bien",
+   "neu": "No me agrada / me agrada",
+   "pl": "Nie lubię go / lubię go",
+   "r": "N",
+   "ej": "Ese mae me cae muy bien.",
+   "p": "1f642"
+  },
+  "e370": {
+   "k": "e370",
+   "u": "emo",
+   "t": "w",
+   "tx": "Me da cosa",
+   "neu": "Me da pena, vergüenza o lástima",
+   "pl": "Głupio mi / szkoda mi",
+   "r": "N",
+   "ej": "Me da cosa decirle que no.",
+   "n": "Expresión ambigua y muy útil.",
+   "p": "1f633"
+  },
+  "e371": {
+   "k": "e371",
+   "u": "emo",
+   "t": "w",
+   "tx": "Qué pena con usted",
+   "neu": "Disculpe la molestia, me da vergüenza",
+   "pl": "Bardzo przepraszam, głupio mi",
+   "r": "N",
+   "ej": "Qué pena con usted, llegué tardísimo.",
+   "n": "«Pena» = vergüenza, no tristeza.",
+   "p": "1f648"
+  },
+  "e372": {
+   "k": "e372",
+   "u": "emo",
+   "t": "w",
+   "tx": "Diay, ¿qué le vamos a hacer?",
+   "neu": "Bueno, qué se le va a hacer",
+   "pl": "No, trudno",
+   "r": "N",
+   "ej": "Se fue la luz. Diay, ¿qué le vamos a hacer?",
+   "p": "1f937"
+  },
+  "e373": {
+   "k": "e373",
+   "u": "emo",
+   "t": "w",
+   "tx": "Ahí vamos",
+   "neu": "Más o menos, tirando",
+   "pl": "Jakoś leci",
+   "r": "N",
+   "ej": "—¿Cómo está? —Ahí vamos.",
+   "p": "1f422"
+  },
+  "e374": {
+   "k": "e374",
+   "u": "emo",
+   "t": "w",
+   "tx": "Aquí nada más",
+   "neu": "Aquí, sin novedades",
+   "pl": "Nic nowego",
+   "r": "N",
+   "ej": "—¿Qué hace? —Aquí nada más.",
+   "p": "1f6cb"
+  },
+  "e375": {
+   "k": "e375",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estoy hecho leña",
+   "neu": "Estoy agotado",
+   "pl": "Jestem wykończony",
+   "r": "C",
+   "ej": "Después del brete estoy hecho leña.",
+   "p": "1fab5"
+  },
+  "e376": {
+   "k": "e376",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estar quemado",
+   "neu": "Estar agotado (o con mala fama)",
+   "pl": "Być wypalonym / spalonym",
+   "r": "C",
+   "ej": "Estoy quemada con este proyecto.",
+   "p": "1f525"
+  },
+  "e377": {
+   "k": "e377",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estar en la luna",
+   "neu": "Estar distraído",
+   "pl": "Bujać w obłokach",
+   "r": "N",
+   "ej": "Perdón, estaba en la luna.",
+   "p": "1f319"
+  },
+  "e378": {
+   "k": "e378",
+   "u": "emo",
+   "t": "w",
+   "tx": "Qué ganas",
+   "neu": "Qué ilusión / tengo muchas ganas",
+   "pl": "Ale mi się chce! / Nie mogę się doczekać",
+   "r": "N",
+   "ej": "¿Vamos a la playa? ¡Qué ganas!",
+   "p": "1f929"
+  },
+  "e379": {
+   "k": "e379",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estar feliz de la vida",
+   "neu": "Estar contentísimo",
+   "pl": "Być w siódmym niebie",
+   "r": "N",
+   "ej": "Con el nuevo brete está feliz de la vida.",
+   "p": "1f601"
+  },
+  "e380": {
+   "k": "e380",
+   "u": "emo",
+   "t": "w",
+   "tx": "¡Qué vergüenza!",
+   "neu": "¡Qué vergüenza!",
+   "pl": "Ale wstyd!",
+   "r": "N",
+   "ej": "Me caí frente a todos, ¡qué vergüenza!",
+   "p": "1fae3"
+  },
+  "e381": {
+   "k": "e381",
+   "u": "emo",
+   "t": "w",
+   "tx": "Qué chicha",
+   "neu": "Qué rabia, qué fastidio",
+   "pl": "Ale wkurzające",
+   "r": "C",
+   "ej": "Qué chicha, me cerraron la ventanilla en la cara.",
+   "n": "«Chicha» = enojo («me dio chicha»).",
+   "p": "1f63e"
+  },
+  "e382": {
+   "k": "e382",
+   "u": "emo",
+   "t": "w",
+   "tx": "No se preocupe",
+   "neu": "No te preocupes",
+   "pl": "Nie martw się",
+   "r": "N",
+   "ej": "No se preocupe, son cosas que pasan.",
+   "p": "1f917"
+  },
+  "e383": {
+   "k": "e383",
+   "u": "emo",
+   "t": "w",
+   "tx": "Diay, déjeme ver",
+   "neu": "Déjeme pensarlo",
+   "pl": "No, pomyślę",
+   "r": "N",
+   "ej": "—¿Me presta el carro? —Diay, déjeme ver.",
+   "n": "Forma clásica de no decir «no» directamente.",
+   "p": "1f9d0"
+  },
+  "e384": {
+   "k": "e384",
+   "u": "emo",
+   "t": "w",
+   "tx": "Es que fíjese que…",
+   "neu": "Es que verá…",
+   "pl": "Bo wie Pan/Pani…",
+   "r": "N",
+   "ej": "Es que fíjese que el sábado tengo un compromiso.",
+   "n": "Introducción típica antes de rechazar algo con cortesía.",
+   "p": "1f4ac"
+  },
+  "e385": {
+   "k": "e385",
+   "u": "emo",
+   "t": "w",
+   "tx": "Qué pereza",
+   "neu": "Qué flojera",
+   "pl": "Nie chce mi się",
+   "r": "C",
+   "ej": "Qué pereza levantarme temprano.",
+   "p": "1f971"
+  },
+  "e386": {
+   "k": "e386",
+   "u": "emo",
+   "t": "w",
+   "tx": "Estar de malas",
+   "neu": "Tener mala suerte, estar de mal humor",
+   "pl": "Mieć pecha / zły dzień",
+   "r": "N",
+   "ej": "Hoy estoy de malas, todo me sale mal.",
+   "p": "1f327"
+  },
+  "e387": {
+   "k": "e387",
+   "u": "emo",
+   "t": "w",
+   "tx": "¡Qué asco!",
+   "neu": "¡Qué asco!",
+   "pl": "Fuj!",
+   "r": "N",
+   "ej": "¡Qué asco, una cucaracha!",
+   "p": "1f922"
+  },
+  "e388": {
+   "k": "e388",
+   "u": "emo",
+   "t": "w",
+   "tx": "¡Qué barbaridad!",
+   "neu": "¡Qué exageración! / ¡increíble!",
+   "pl": "Niesamowite! / Co za przesada!",
+   "r": "N",
+   "ej": "¡Qué barbaridad, cuánta gente hay en la feria!",
+   "p": "1f62e"
+  }
+ },
+ "n_words": 246,
+ "n_lines": 72,
+ "src": {
+  "repo": "MarvinCG/Tico-Box",
+  "sha": "b1153d45f54d77f4fcb676ae354c7b29deba3fd0"
+ }
+}

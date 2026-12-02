@@ -20,6 +20,7 @@ es: {
  o_learn_tico: 'Aprender español', o_learn_pl: 'Aprender polaco', o_teach_tico: 'Enseñar español', o_teach_pl: 'Enseñar polaco',
  d_learn_tico: 'El español de Costa Rica', d_learn_pl: 'Polaco desde cero', d_teach_tico: 'Panel del tutor · español tico', d_teach_pl: 'Panel del tutor · polaco',
  course: 'Curso', profile: 'Perfil', home: 'Inicio', change: 'Cambiar de curso', yourCourses: 'Tus cursos',
+ cnt: '{u} unidades · {n} palabras y frases · {d} líneas de diálogo', cntL: '{l} lecciones en {v} niveles',
  soonLearn: 'Muy pronto: tu ruta por niveles, con lecciones cortas, repaso y racha.', soonTeach: 'Muy pronto: tu panel de tutor para agregar frases, grabar tu voz y responder preguntas.',
  ui: 'Idioma de la app', uiFixed: 'Al enseñar, la app va en tu idioma.',
  roles: 'Tus roles', r_learn: 'aprende', r_teach: 'enseña', c_pl: 'polaco', c_tico: 'español tico',
@@ -53,6 +54,7 @@ pl: {
  o_learn_tico: 'Uczę się hiszpańskiego', o_learn_pl: 'Uczę się polskiego', o_teach_tico: 'Uczę hiszpańskiego', o_teach_pl: 'Uczę polskiego',
  d_learn_tico: 'Hiszpański z Kostaryki', d_learn_pl: 'Polski od zera', d_teach_tico: 'Panel nauczyciela · hiszpański z Kostaryki', d_teach_pl: 'Panel nauczyciela · polski',
  course: 'Kurs', profile: 'Profil', home: 'Start', change: 'Zmień kurs', yourCourses: 'Twoje kursy',
+ cnt: '{u} działów · {n} słówek i zwrotów · {d} kwestii w dialogach', cntL: '{l} lekcji na {v} poziomach',
  soonLearn: 'Już wkrótce: twoja ścieżka poziomów z krótkimi lekcjami, powtórkami i serią.', soonTeach: 'Już wkrótce: panel nauczyciela do dodawania zwrotów, nagrywania głosu i odpowiadania na pytania.',
  ui: 'Język aplikacji', uiFixed: 'Gdy uczysz, aplikacja jest w twoim języku.',
  roles: 'Twoje role', r_learn: 'uczy się', r_teach: 'uczy', c_pl: 'polski', c_tico: 'hiszpański z Kostaryki',
@@ -154,8 +156,18 @@ function homeHTML() {
    ${opts.length ? `<div class="mos">${tiles}</div>` : `<div class="card"><p>${esc(t('noRoles'))}</p></div>`}
    ${syncCard()}</main>`;
 }
+/* resumen del contenido del curso (window.COURSES, generado por tools/prep.py) */
+function courseStats(c) {
+  const C = window.COURSES && window.COURSES[c]; if (!C) return null;
+  let n = 0, d = 0, l = 0, v = 0;
+  for (const k in C.items) { if (C.items[k].t === 'd') d++; else n++; }
+  C.units.forEach(u => { v += u.levels.length; u.levels.forEach(lv => { l += lv.lessons.length; }); });
+  return { u: C.units.length, n, d, l, v };
+}
 function courseHTML(o) {
+  const s = courseStats(o.c);
   return `<div class="card hero ${o.r}"><div class="row">${FLAG[o.c]}<div><div class="big">${esc(optName(o))}</div><p>${esc(optDesc(o))}</p></div></div></div>
+   ${s ? `<div class="card" id="cstats"><p style="margin:0 0 4px"><b>${esc(t('cnt', s))}</b></p><p class="small" style="margin:0">${esc(t('cntL', s))}</p></div>` : ''}
    <div class="card"><p style="margin:0">${esc(t(o.r === 'learn' ? 'soonLearn' : 'soonTeach'))}</p></div>`;
 }
 function profileHTML(o) {

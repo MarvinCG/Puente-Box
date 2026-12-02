@@ -15,6 +15,25 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 - Idioma: al aprender, tu lengua materna o el idioma meta; al enseñar, la lengua del tutor. Solo español y polaco (`T.es` y `T.pl`).
 - Sincronización (`web/sync.js`, adaptado de Tico Box) con varios archivos por perfil, lecturas condicionales con ETag, reintento ante 409 y agrupación de cambios (sube 20 s después del último, al ocultar la app o con ⟳).
 
+**Fase 1** — contenido e importación:
+
+- Contenido de los dos cursos, generado a `web/data-pl.js` (29 unidades, 633 palabras y frases, 175 líneas de diálogo) y `web/data-tico.js` (11 situaciones, 246 frases, 72 líneas), con **ruta por niveles**: secciones → unidades → niveles → lecciones de hasta 6 ítems, y al final de cada unidad el nivel «Repaso de unidad» (diálogo + repaso).
+- Claves estables, las mismas de las apps de origen: polaco `w###` y `c####`; tico `e<ID>` y `d<situación>_<n>`. `tools/route-<curso>.json` fija en qué lección quedó cada ítem: al regenerar, nada se mueve.
+- Voz generada solo en el curso polaco (`web/a/pl/`, eSpeak de Polski Box; el deploy la reemplaza por Piper). El curso tico no tiene voz sintética.
+- Datos importados al repo de datos (progreso, grabaciones, ocultas, ediciones y preguntas): informe en `docs/informe-importacion-f1.md`.
+
+### Actualizar el contenido desde Polski Box y Tico Box
+
+Mientras las apps viejas sigan en uso, su contenido se puede volver a traer (solo lectura sobre ellas):
+
+```
+python3 tools/import_content.py <ruta a Polski-Box> <ruta a Tico-Box>
+python3 tools/prep.py
+python3 tools/import_data.py <polski-box-data> <tico-box-data> <puente-box-data> --informe docs/informe-importacion-f1.md
+```
+
+`import_data.py` se puede correr las veces que haga falta: fusiona por clave y por fecha, y no pisa lo que ya se estudió o grabó en Puente Box.
+
 ## Primer uso (Aarón)
 
 1. Repo de datos **privado** creado (`MarvinCG/puente-box-data`).
@@ -42,7 +61,7 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado; nada sale de la máquina
+npm test          # Playwright con GitHub simulado (F0 y F1) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 

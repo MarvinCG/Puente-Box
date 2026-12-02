@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "icons": "python3 icon.py",
-    "test": "node test_f0.mjs"
+    "test": "node test_f0.mjs && node test_f1.mjs && python3 test_f1.py",
+    "contenido": "python3 import_content.py ../../marvincg/polski-box ../../marvincg/tico-box && python3 prep.py"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

@@ -3,3 +3,5 @@ out/
 __pycache__/
 shots/
 test-results/
+.voices/
+.hd/
