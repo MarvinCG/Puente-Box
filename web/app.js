@@ -234,20 +234,21 @@ function setupHTML(s) {
 
 function render() {
   const app = $('#app'); if (!app) return;
-  const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode + '|' + (window.Learn ? Learn.LV.tab + (Learn.inSession() ? 's' : '') : '');
+  const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode + '|' + (window.Learn ? Learn.LV.tab + (Learn.inSession() ? 's' : '') : '') + (window.Teach ? Teach.TV.tab : '');
   let h, lsheet = '';
   try {
     const c = window.PBSync && PBSync.conf();
     if (!c || !me()) h = welcomeHTML();
     else if (!curOpt()) h = homeHTML();
     else if (curOpt().r === 'learn' && window.Learn) { const o = curOpt(), H = Learn.html(o.c, () => profileHTML(o)); h = H.main + H.nav; lsheet = H.sheet; }
+    else if (curOpt().r === 'teach' && window.Teach) { const o = curOpt(), H = Teach.html(o.c, () => profileHTML(o)); h = H.main + H.nav; lsheet = H.sheet; }
     else { const o = curOpt(); h = `<main id="main">${V.tab === 'profile' ? profileHTML(o) : courseHTML(o)}</main>${navHTML()}`; }
   } catch (e) { console.warn(e); h = `<main id="main"><div class="card"><p>${esc(t('err'))}</p></div></main>`; }
   document.documentElement.lang = lang();
   if (document.body) document.body.classList.toggle('xmas', !!(window.Learn && me() && Learn.xmasOn()));
   /* lo escrito en los campos se conserva aunque se repinte (por ejemplo, al llegar una sincronización) */
   const keep = {}, act = document.activeElement && document.activeElement.id;
-  app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
+  app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
   app.innerHTML = topHTML() + h + (V.sheet ? sheetHTML() : lsheet);
   for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
   if (act && keep[act] != null) { const i = document.getElementById(act); if (i) try { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} }
@@ -282,7 +283,7 @@ async function linkWith(code) {
 }
 const A = {
   tab: d => { V.tab = d.k === 'profile' ? 'profile' : 'course'; render(); },
-  pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; if (window.Learn) Learn.reset(); render(); },
+  pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; if (window.Learn) Learn.reset(); if (window.Teach) Teach.reset(); render(); },
   home: () => { L.mode = null; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); render(); },
   picker: () => { V.sheet = { k: 'picker' }; render(); },
   close: () => { V.sheet = null; render(); },
@@ -321,6 +322,11 @@ const A = {
 /* ------------------------------------------------------------ arranque */
 function back() {
   if (V.sheet) { V.sheet = null; render(); return true; }
+  if (window.Teach && curOpt() && curOpt().r === 'teach') {
+    if (Teach.TV.sheet) { Teach.A.tclose(); return true; }
+    if (Teach.TV.tab !== 'add') { Teach.A.ttab({ k: 'add' }); return true; }
+    return false;
+  }
   if (window.Learn && curOpt() && curOpt().r === 'learn') {
     const LV = Learn.LV;
     if (LV.sheet) { Learn.A.lclose(); return true; }
@@ -336,19 +342,26 @@ function boot() {
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
-    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]); if (f) { ev.preventDefault(); f(a.dataset, a); }
+    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]);
+    if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); f(a.dataset, a); }
   });
-  app.addEventListener('input', ev => { if (window.Learn) Learn.input(ev); });
+  app.addEventListener('input', ev => { if (window.Learn && Learn.input(ev)) return; if (window.Teach) Teach.input(ev); });
+  app.addEventListener('change', ev => { if (window.Teach) Teach.change(ev); });
   document.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (ev.key === 'Escape') { back(); ev.preventDefault(); return; }
     if (window.Learn && curOpt() && curOpt().r === 'learn' && !V.sheet && Learn.key(ev)) ev.preventDefault();
   });
   S.devs[S.dev] = { n: deviceName(), t: Date.now() }; saveS();
-  if (window.Learn) Learn.init({
+  const ctx = {
     S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
-    lang, render, toast, me, today, dev: deviceName, L: () => L, saveL, profiles: () => PROF, myLearn: () => myOpts().filter(o => o.r === 'learn')
-  });
+    lang, render, toast, me, today, dev: deviceName, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
+  };
+  if (window.Learn) Learn.init(ctx);
+  if (window.Teach) Teach.init(ctx);
+  if (window.Social) Social.init(ctx);
+  if (window.Games) Games.init(ctx);
+  if (window.Push) Push.init(ctx);
   const c0 = PBSync.conf(); if (c0 && !S.p) { S.p = c0.p; S.repo = c0.repo; saveS(); }
   /* otra pestaña de este navegador cambió de perfil o se desconectó: esta se recarga para no mezclar datos */
   window.addEventListener('storage', e => { if (e.key === 'puente.sync') location.reload(); });

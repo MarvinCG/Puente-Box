@@ -87,7 +87,7 @@ ok(rp.courses.pl.cards.w000.b === 4 && rp.courses.pl.cards.w002 && rp.logs.dOLD 
 ok((await A.pg.$$('.card.unit')).length === 29, 'Aprender polaco: la ruta muestra las 29 unidades importadas');
 await A.pg.screenshot({ path: join(ROOT, 'shots/f1_aprender_polaco.png') });
 await A.pg.click('[data-a="picker"]'); await A.pg.click('.pi[data-v="teach:tico"]'); await A.pg.waitForTimeout(100);
-ok((await A.pg.textContent('#cstats')).includes('11 unidades · 246 palabras y frases · 72 líneas de diálogo'), 'Enseñar español: la app muestra el curso tico');
+ok(!!(await A.pg.$('#ta_tx')) && await A.pg.evaluate(() => Object.keys(LearnCourse('tico').items).length === 318), 'Enseñar español: el panel del tutor con el curso tico (246 frases + 72 líneas)');
 const K = await device('karolina', 'karolina');
 await K.pg.click('[data-a="pick"][data-v="learn:tico"]'); await K.pg.waitForTimeout(100);
 ok((await K.pg.$$('.card.unit')).length === 11 && (await K.pg.textContent('nav')).includes('Ścieżka'), 'Karolina (en polaco): el curso tico con sus 11 unidades');

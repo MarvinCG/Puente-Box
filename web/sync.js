@@ -227,7 +227,7 @@ function media(course, kind, ext, onNew) {
     return b64;
   }
   return {
-    setIndex(items, c, all) { idx = items || {}; sset(IK, JSON.stringify(idx)); return this.prefetch(c, all); },
+    setIndex(items, c, all) { idx = items || {}; sset(IK, JSON.stringify(idx)); return c ? this.prefetch(c, all) : null; },
     /** baja lo nuevo o reemplazado (las fotos siempre; las voces, solo las que ya estaban o si all) y borra lo que se quitó */
     async prefetch(c, all) {
       if (pref || !c) return; pref = true;
@@ -260,8 +260,10 @@ COURSES.forEach(c => { VOICE[c] = media(c, 'voice', 'mp3'); IMG[c] = media(c, 'i
 async function loadImgs() { for (const c of COURSES) for (const k of IMG[c].keys()) { if (IMGURL[c + ':' + k] || !IMG[c].local(k)) continue; const b = await IMG[c].raw.get(k); if (b) setImgURL(c, k, b); } }
 const allVoice = c => sget(`puente.${c}.allvoice`) === '1';
 /* ediciones del tutor, preguntas y medios de los cursos del perfil */
-const CF = {};   // CF[curso] = { edits, asks }
-COURSES.forEach(c => { CF[c] = jget(`puente.${c}.files`, { edits: null, asks: [] }); });
+const CF = {};   // CF[curso] = { edits, asks, words }
+COURSES.forEach(c => { CF[c] = Object.assign({ edits: null, asks: [], words: [] }, jget(`puente.${c}.files`, {})); });
+let SOC = jget('puente.social', { duels: [], challenges: [], reactions: [] });   // social/*.json
+let PEERP = {};   // progreso del estudiante, para el panel del tutor: PEERP[perfil] (solo lectura)
 async function courseFiles(c, prof) {
   const mine = ((prof.profiles[c.p] || {}).roles || []).map(r => r.c);
   for (const k of COURSES) {
@@ -269,11 +271,42 @@ async function courseFiles(c, prof) {
     const opt = async (p, fn) => { try { const f = await getCached(c, `courses/${k}/${p}`); fn(f.data); } catch (e) { if (e.message !== 'repo') throw e; } };
     await opt('edits.json', d => { CF[k].edits = d || null; });
     await opt('asks.json', d => { CF[k].asks = (d && d.items) || []; });
+    await opt('words.json', d => { CF[k].words = (d && d.words) || []; });
     sset(`puente.${k}.files`, JSON.stringify(CF[k]));
     await opt('voice.json', d => { VOICE[k].setIndex(d && d.items, c, allVoice(k)); });
     await opt('img.json', d => { IMG[k].setIndex(d && d.items, c, true); });
   }
+  // social: duelos, retos y reacciones (los escriben los dos; se agregan entradas con ID único)
+  for (const n of ['duels', 'challenges', 'reactions']) {
+    try { const f = await getCached(c, `social/${n}.json`); SOC[n] = (f.data && f.data.items) || []; } catch (e) { if (e.message !== 'repo') throw e; }
+  }
+  sset('puente.social', JSON.stringify(SOC));
+  // panel del tutor: progreso del estudiante de cada curso que enseña (solo lectura)
+  const teach = ((prof.profiles[c.p] || {}).roles || []).filter(r => r.r === 'teach').map(r => r.c);
+  for (const id of Object.keys(prof.profiles)) {
+    if (id === c.p || !(prof.profiles[id].roles || []).some(r => r.r === 'learn' && teach.indexOf(r.c) >= 0)) continue;
+    try { const f = await getCached(c, `users/${id}/progress.json`); PEERP[id] = f.data || null; } catch (e) { if (e.message !== 'repo') throw e; }
+  }
   api.course && api.course();
+}
+/** leer, cambiar y escribir un JSON del repo (reintenta si otro escribió a la vez). fn(data) cambia data en su lugar. */
+async function update(path, fn, msg, def) {
+  const c = conf(); if (!c) throw new Error('nosync');
+  for (let n = 0; n < 4; n++) {
+    const f = await getFile(c, path); const d = f.data || JSON.parse(JSON.stringify(def || {}));
+    fn(d);
+    try { await putFile(c, path, d, f.sha, msg); return d; }
+    catch (e) { if (e.message !== 'conflict' || n === 3) throw e; }
+  }
+}
+/** subir un archivo binario (MP3 o JPEG en base64), reemplazando si ya existe */
+async function putBin(path, b64, msg) {
+  const c = conf(); if (!c) throw new Error('nosync');
+  for (let n = 0; n < 3; n++) {
+    const r = await gh(c, 'GET', path); let sha = null;
+    if (r.status === 200) sha = JSON.parse(r.text).sha; else if (r.status !== 404) throw httpErr(r);
+    try { return await putRaw(c, path, b64, sha, msg); } catch (e) { if (e.message !== 'conflict' || n === 2) throw e; }
+  }
 }
 
 /* ---------------- el motor, conectado a la app con PBSync.attach(api) */
@@ -357,8 +390,29 @@ window.PBSync = {
     r.size = info.size;
     return r;
   },
-  /** archivos del curso: ediciones del tutor { hid, ed } y preguntas */
+  /** archivos del curso: ediciones del tutor { hid, ed }, preguntas y frases del tutor */
   files: c => CF[c],
+  social: () => SOC,
+  peerProgress: id => PEERP[id] || null,
+  update, putBin,
+  /** después de escribir un archivo del curso, actualiza la copia local sin esperar a la próxima sincronización */
+  setFile(c, k, v) { CF[c][k] = v; sset(`puente.${c}.files`, JSON.stringify(CF[c])); api && api.course && api.course(); },
+  setSocial(k, v) { SOC[k] = v; sset('puente.social', JSON.stringify(SOC)); api && api.course && api.course(); },
+  /** el tutor grabó o subió una foto: actualiza el índice local y guarda el archivo en el dispositivo */
+  async putMedia(c, kind, k, b64, meta) {
+    const ext = kind === 'voice' ? 'mp3' : 'jpg', M = kind === 'voice' ? VOICE[c] : IMG[c];
+    await putBin(`courses/${c}/${kind}/${k}.${ext}`, b64, `${kind === 'voice' ? 'voz' : 'foto'} ${k}`);
+    const d = await update(`courses/${c}/${kind}.json`, x => { x.items = x.items || {}; x.items[k] = meta; }, `${kind === 'voice' ? 'voz' : 'foto'} ${k}`, { v: 1, items: {} });
+    await M.raw.put(k, b64); M.setIndex(d.items, null, false);
+    const loc = jget(`puente.${c}.${kind}meta`, {}); loc[k] = meta.at; sset(`puente.${c}.${kind}meta`, JSON.stringify(loc));
+    if (kind === 'img') setImgURL(c, k, b64);
+    api && api.media && api.media();
+    return d;
+  },
+  async delMedia(c, kind, k) {
+    const d = await update(`courses/${c}/${kind}.json`, x => { x.items = x.items || {}; delete x.items[k]; }, `${kind === 'voice' ? 'voz' : 'foto'} ${k}: quitar`, { v: 1, items: {} });
+    (kind === 'voice' ? VOICE[c] : IMG[c]).setIndex(d.items, null, false); if (kind === 'img') setImgURL(c, k, null); api && api.media && api.media();
+  },
   /** grabaciones del tutor: has(k), meta(k) → { at, tx }, get(k) → MP3 en base64 */
   voice: c => ({ has: VOICE[c].has, meta: VOICE[c].meta, count: VOICE[c].count, localCount: VOICE[c].localCount, local: VOICE[c].local, get: k => VOICE[c].get(k) }),
   img: c => ({ url: k => IMGURL[c + ':' + k] || null, count: IMG[c].count }),
@@ -381,6 +435,7 @@ window.PBSync = {
   disconnect() {
     clearTimeout(timer); setConf(null);
     COURSES.forEach(c => { ['voiceidx', 'voicemeta', 'imgidx', 'imgmeta', 'files', 'allvoice'].forEach(x => sset(`puente.${c}.${x}`, null)); });
+    sset('puente.social', null);
   }
 };
 })();

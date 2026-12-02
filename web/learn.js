@@ -97,7 +97,24 @@ function xmIdx() { const n = new Date(); if (n.getMonth() === 11 && n.getDate() 
 
 /* ------------------------------------------------------------ estado de la vista */
 const LV = { c: null, tab: 'path', sheet: null, sess: null, q: '', wn: 40, wf: 'all', fq: '', xp: 0, dl: false };
-const C = c => (window.COURSES || {})[c];
+/* curso = contenido base + frases que agregó el tutor (courses/<c>/words.json, claves t<n>, unidad «De tu tutor») */
+const CMEMO = {};
+function C(c) {
+  const base = (window.COURSES || {})[c]; if (!base) return base;
+  const w = (window.PBSync && PBSync.files(c) && PBSync.files(c).words) || [];
+  const key = w.length + ':' + w.reduce((a, x) => a + (x.del ? 1 : 0) + (x.at || 0) % 997, 0);
+  if (CMEMO[c] && CMEMO[c].key === key) return CMEMO[c].v;
+  if (!w.length) { CMEMO[c] = { key, v: base }; return base; }
+  const items = Object.assign({}, base.items), keys = [];
+  w.forEach((x, i) => { if (x.del || !x.tx) return; const k = 't' + i; keys.push(k);
+    items[k] = { k, u: 'tutor', t: 'w', tx: x.tx, es: x.es || '', neu: x.neu || '', pl: x.pl || '', r: x.r || (c === 'pl' ? '' : 'N'), n: x.n || '', ej: x.ej || '', p: x.p || '', tch: 1 }; });
+  const ls = []; for (let i = 0, n = 1; i < keys.length; i += 6, n++) ls.push({ id: `${c}:tutor:${n}`, kind: 'learn', n, items: keys.slice(i, i + 6) });
+  const levels = []; for (let i = 0; i < ls.length; i += 2) levels.push({ n: levels.length + 1, lessons: ls.slice(i, i + 2) });
+  if (keys.length) levels.push({ n: levels.length + 1, review: 1, lessons: [{ id: `${c}:tutor:rev`, kind: 'review', items: keys }] });
+  const unit = { k: 'tutor', es: c === 'pl' ? 'De tu profesora' : 'De tu tutor', pl: c === 'pl' ? 'Od nauczycielki' : 'Od nauczyciela', ic: '1f9d1-200d-1f3eb', sit: 1, ds: '', dl: [], n: keys.length, levels };
+  const v = Object.assign({}, base, { items, units: keys.length ? base.units.concat([unit]) : base.units, sections: keys.length ? base.sections.concat([{ k: 'tutor', es: unit.es, pl: unit.pl, units: ['tutor'] }]) : base.sections });
+  CMEMO[c] = { key, v }; return v;
+}
 const CSOK = new WeakSet();   // cursos ya revisados (se llama muchas veces por pintado)
 function cs(c) {
   const S = X.S(); S.courses = S.courses || {};
@@ -685,6 +702,7 @@ function autoplay(c, id, mistakes) {
   }
   return { end: s.end, xp: s.xp, ok: s.ok, tot: s.tot, steps: s.steps ? s.steps.length : s.lines.length, types: s.steps ? s.steps.map(x => x.type) : [] };
 }
+window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
   html, A, key, input, extra, inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,

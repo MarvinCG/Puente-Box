@@ -97,6 +97,7 @@ def main():
     used = set()
     P = polski(pb, used); P['src'] = {'repo': 'MarvinCG/Polski-Box', 'sha': head(pb)}
     T = tico(tb, used); T['src'] = {'repo': 'MarvinCG/Tico-Box', 'sha': head(tb)}
+    for code in ('1f9d1-200d-1f3eb', '1f4dd'): copy_emoji(tb, code, used)   # unidad «De tu tutor» y emoji por defecto de sus frases
     P.pop('order')
     for name, data in (('pl', P), ('tico', T)):
         json.dump(data, open(os.path.join(ROOT, 'tools', 'src', name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
