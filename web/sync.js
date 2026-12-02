@@ -4,7 +4,7 @@
    El token solo se guarda en este dispositivo y solo viaja a api.github.com.
 
    Estructura del repo de datos (cada perfil escribe solo en sus archivos, así no chocan):
-     profiles.json                    perfiles, idioma y roles por curso (lo edita Aaron)
+     profiles.json                    perfiles, idioma y roles por curso (lo edita Aarón)
      users/<perfil>/progress.json     progreso del perfil (se fusiona entre sus dispositivos)
      users/<perfil>/summary.json      resumen que ve el otro (se recalcula en cada sincronización)
      courses/<pl|tico>/words.json, edits.json, voice.json (+ voice/*.mp3), img.json (+ img/*.jpg), asks.json

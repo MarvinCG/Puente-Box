@@ -13,10 +13,10 @@ const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.g
 const T = {
 es: {
  app: 'Puente Box', tagline: 'Polonia 🤝 Costa Rica',
- wT: 'Bienvenido a Puente Box', wTxt: 'Abre el enlace personal que te envió Aaron. Si ya lo copiaste, pégalo aquí.',
+ wT: 'Bienvenido a Puente Box', wTxt: 'Abre el enlace personal que te envió Aarón. Si ya lo copiaste, pégalo aquí.',
  wPh: 'Pega aquí tu enlace o código', wGo: 'Conectar', wIOS: 'En iPad / iPhone: si instalaste la app en la pantalla de inicio, pega el enlace aquí dentro de la app, porque guarda sus datos aparte.',
- wAdmin: 'Preparar el repo de datos (Aaron)', wBad: 'Ese enlace no es válido.',
- hello: 'Hola, {n}', homeSub: '¿Qué quieres hacer hoy?', noRoles: 'Tu perfil todavía no tiene cursos asignados. Pídele a Aaron que los agregue en profiles.json.',
+ wAdmin: 'Preparar el repo de datos (Aarón)', wBad: 'Ese enlace no es válido.',
+ hello: 'Hola, {n}', homeSub: '¿Qué quieres hacer hoy?', noRoles: 'Tu perfil todavía no tiene cursos asignados. Pídele a Aarón que los agregue en profiles.json.',
  o_learn_tico: 'Aprender español', o_learn_pl: 'Aprender polaco', o_teach_tico: 'Enseñar español', o_teach_pl: 'Enseñar polaco',
  d_learn_tico: 'El español de Costa Rica', d_learn_pl: 'Polaco desde cero', d_teach_tico: 'Panel del tutor · español tico', d_teach_pl: 'Panel del tutor · polaco',
  course: 'Curso', profile: 'Perfil', home: 'Inicio', change: 'Cambiar de curso', yourCourses: 'Tus cursos',
@@ -28,7 +28,7 @@ es: {
  now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', days: 'hace {n} días',
  e_token: 'GitHub rechazó el token. Puede que haya vencido o se haya revocado.', e_forbidden: 'El token no tiene permiso para ese repo (Contents: lectura y escritura).',
  e_repo: 'No se encontró el repo, o el token no tiene acceso a él.', e_offline: 'Sin conexión. Se sincroniza al volver.', e_conflict: 'Otro dispositivo escribió al mismo tiempo. Se reintentará.',
- e_profile: 'Ese perfil no existe en profiles.json.', e_noinit: 'El repo de datos todavía no está preparado. Aaron debe prepararlo primero.', e_public: 'El repo de datos es público. Hazlo privado antes de seguir.', e_other: 'Algo salió mal: {e}',
+ e_profile: 'Ese perfil no existe en profiles.json.', e_noinit: 'El repo de datos todavía no está preparado. Aarón debe prepararlo primero.', e_public: 'El repo de datos es público. Hazlo privado antes de seguir.', e_other: 'Algo salió mal: {e}',
  out: 'Desconectar este dispositivo', outQ: '¿Desconectar este dispositivo?', outSub: 'Se borran de este dispositivo el enlace y el progreso que no se haya sincronizado. Para volver, abre otra vez tu enlace.', outYes: 'Desconectar', cancel: 'Cancelar',
  admin: 'Repo de datos y enlaces', adminSub: 'Prepara el repo, crea los enlaces de cada perfil o cámbialos si se filtró uno.', adminBtn: 'Abrir', size: 'Tamaño aproximado del repo de datos: {s} (límite recomendado: 1 GB)', sizeBtn: 'Ver tamaño',
  sT: 'Repo de datos y enlaces',
@@ -46,10 +46,10 @@ es: {
 },
 pl: {
  app: 'Puente Box', tagline: 'Polska 🤝 Kostaryka',
- wT: 'Witaj w Puente Box', wTxt: 'Otwórz osobisty link od Aarona. Jeśli już go skopiowałaś, wklej go tutaj.',
+ wT: 'Witaj w Puente Box', wTxt: 'Otwórz osobisty link od Aaróna. Jeśli już go skopiowałaś, wklej go tutaj.',
  wPh: 'Wklej tutaj swój link lub kod', wGo: 'Połącz', wIOS: 'Na iPadzie / iPhonie: jeśli aplikacja jest na ekranie początkowym, wklej link tutaj, w aplikacji, bo przechowuje dane osobno.',
- wAdmin: 'Przygotuj repozytorium danych (Aaron)', wBad: 'Ten link jest nieprawidłowy.',
- hello: 'Cześć, {n}', homeSub: 'Co chcesz dziś robić?', noRoles: 'Twój profil nie ma jeszcze przypisanych kursów. Poproś Aarona, żeby dodał je w profiles.json.',
+ wAdmin: 'Przygotuj repozytorium danych (Aarón)', wBad: 'Ten link jest nieprawidłowy.',
+ hello: 'Cześć, {n}', homeSub: 'Co chcesz dziś robić?', noRoles: 'Twój profil nie ma jeszcze przypisanych kursów. Poproś Aaróna, żeby dodał je w profiles.json.',
  o_learn_tico: 'Uczę się hiszpańskiego', o_learn_pl: 'Uczę się polskiego', o_teach_tico: 'Uczę hiszpańskiego', o_teach_pl: 'Uczę polskiego',
  d_learn_tico: 'Hiszpański z Kostaryki', d_learn_pl: 'Polski od zera', d_teach_tico: 'Panel nauczyciela · hiszpański z Kostaryki', d_teach_pl: 'Panel nauczyciela · polski',
  course: 'Kurs', profile: 'Profil', home: 'Start', change: 'Zmień kurs', yourCourses: 'Twoje kursy',
@@ -61,7 +61,7 @@ pl: {
  now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', days: '{n} dni temu',
  e_token: 'GitHub odrzucił token. Mógł wygasnąć albo zostać unieważniony.', e_forbidden: 'Token nie ma uprawnień do tego repozytorium (Contents: odczyt i zapis).',
  e_repo: 'Nie znaleziono repozytorium albo token nie ma do niego dostępu.', e_offline: 'Brak połączenia. Synchronizacja nastąpi po powrocie.', e_conflict: 'Inne urządzenie zapisało w tym samym czasie. Spróbuję ponownie.',
- e_profile: 'Tego profilu nie ma w profiles.json.', e_noinit: 'Repozytorium danych nie jest jeszcze przygotowane. Najpierw musi to zrobić Aaron.', e_public: 'Repozytorium danych jest publiczne. Zmień je na prywatne.', e_other: 'Coś poszło nie tak: {e}',
+ e_profile: 'Tego profilu nie ma w profiles.json.', e_noinit: 'Repozytorium danych nie jest jeszcze przygotowane. Najpierw musi to zrobić Aarón.', e_public: 'Repozytorium danych jest publiczne. Zmień je na prywatne.', e_other: 'Coś poszło nie tak: {e}',
  out: 'Odłącz to urządzenie', outQ: 'Odłączyć to urządzenie?', outSub: 'Z tego urządzenia zostaną usunięte link i niezsynchronizowane postępy. Aby wrócić, otwórz ponownie swój link.', outYes: 'Odłącz', cancel: 'Anuluj',
  admin: 'Repozytorium danych i linki', adminSub: 'Przygotuj repozytorium, utwórz linki dla każdego profilu albo zmień je, jeśli któryś wyciekł.', adminBtn: 'Otwórz', size: 'Przybliżony rozmiar repozytorium danych: {s} (zalecany limit: 1 GB)', sizeBtn: 'Pokaż rozmiar',
  sT: 'Repozytorium danych i linki',
@@ -214,7 +214,7 @@ function setupHTML(s) {
    <p class="small">${esc(t('s3'))}</p>
    <label class="small">${esc(t('sRepo'))}</label><input class="field" id="srepo" value="${esc(s.repo || (c && c.repo) || PBSync.DEFAULT_REPO)}" autocomplete="off" autocapitalize="off" spellcheck="false">
    <label class="small">${esc(t('sTok'))}</label><input class="field" id="stok" type="password" autocomplete="off" spellcheck="false">${connected ? `<div class="small">${esc(t('sTokKeep'))}</div>` : ''}
-   ${connected ? '' : `<label class="small">${esc(t('sNameA'))}</label><input class="field" id="sna" value="${esc(s.na || 'Aaron')}"><label class="small">${esc(t('sNameK'))}</label><input class="field" id="snk" value="${esc(s.nk || 'Karolina')}">`}
+   ${connected ? '' : `<label class="small">${esc(t('sNameA'))}</label><input class="field" id="sna" value="${esc(s.na || 'Aarón')}"><label class="small">${esc(t('sNameK'))}</label><input class="field" id="snk" value="${esc(s.nk || 'Karolina')}">`}
    ${s.err ? `<div class="fb bad mt small" id="serr">${s.err}</div>` : ''}
    <button class="btn mt" data-a="setupgo" id="sgo">${esc(t('sGo'))}</button>
    ${s.res ? `<div class="fb ok mt small" id="sdone">${esc(t('sDone', { c: s.res.created.length, k: s.res.kept.length }))}</div><h3 class="mt2">${esc(t('sLinks'))}</h3>${links}<p class="small">${esc(t('sWarn'))}</p>` : ''}`;
@@ -280,7 +280,7 @@ const A = {
     if (!s.repo || !tok || (!connected && (!s.na || !s.nk))) { s.err = esc(t('sNeed')); render(); return; }
     const b = $('#sgo'); if (b) { b.disabled = true; b.textContent = t('syncing'); }
     const profiles = { v: 1, admin: 'aaron', profiles: {
-      aaron: { name: s.na || 'Aaron', native: 'es', roles: [{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }] },
+      aaron: { name: s.na || 'Aarón', native: 'es', roles: [{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }] },
       karolina: { name: s.nk || 'Karolina', native: 'pl', roles: [{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }] } } };
     try {
       s.res = await PBSync.setup(s.repo, tok, profiles); s.err = '';

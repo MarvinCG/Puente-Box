@@ -73,7 +73,7 @@ await W.p.fill('#wcode', 'cualquier cosa'); await W.p.click('#wgo'); await W.p.w
 ok((await txt(W)).includes('Ese enlace no es válido.') && (await txt(W)).includes('Ten link jest nieprawidłowy.'), 'código inválido: aviso en los dos idiomas');
 await W.p.screenshot({ path: join(ROOT, 'shots/f0_bienvenida.png') });
 
-/* ---- 2. Aaron prepara el repo de datos desde la app */
+/* ---- 2. Aarón prepara el repo de datos desde la app */
 seed('courses/pl/words.json', { v: 1, words: [{ i: 5000, tx: 'ya existía' }] });   // un archivo previo no se toca
 const before = files['courses/pl/words.json'].sha;
 await W.p.click('[data-a="setup"]');
@@ -92,7 +92,7 @@ ok(files['courses/pl/words.json'].sha === before && J('courses/pl/words.json').w
 ok((await W.p.textContent('#sdone')).includes('20 archivos creados, 1 ya existían'), 'informe: creados y existentes');
 const prof = J('profiles.json');
 ok(prof.admin === 'aaron' && prof.profiles.aaron.native === 'es' && prof.profiles.karolina.name === 'Karolina' && prof.profiles.karolina.native === 'pl', 'profiles.json: aaron (admin, es) y karolina (pl)');
-ok(JSON.stringify(prof.profiles.aaron.roles) === JSON.stringify([{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }]) && JSON.stringify(prof.profiles.karolina.roles) === JSON.stringify([{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }]), 'roles: Aaron aprende polaco y enseña español; Karolina aprende español y enseña polaco');
+ok(JSON.stringify(prof.profiles.aaron.roles) === JSON.stringify([{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }]) && JSON.stringify(prof.profiles.karolina.roles) === JSON.stringify([{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }]), 'roles: Aarón aprende polaco y enseña español; Karolina aprende español y enseña polaco');
 const linkA = await W.p.inputValue('#lk_aaron'), linkK = await W.p.inputValue('#lk_karolina');
 ok(linkA.startsWith('https://marvincg.github.io/Puente-Box/#PBX1.') && linkK.startsWith('https://marvincg.github.io/Puente-Box/#PBX1.'), 'un enlace por persona, a la web publicada, con el código en el #');
 ok(await W.p.evaluate(([a, k]) => { const x = PBSync.readCode(a), y = PBSync.readCode(k); return x.p === 'aaron' && y.p === 'karolina' && x.r === 'me/data' && x.t === 'TESTTOKEN'; }, [linkA, linkK]), 'cada código lleva repo, token y perfil');
@@ -109,13 +109,13 @@ const bad = await device('perfil malo', B + '#' + codeX); await bad.p.waitForTim
 ok((await txt(bad)).includes('Ese perfil no existe') && (await txt(bad)).includes('Tego profilu nie ma') && await bad.p.evaluate(() => PBSync.conf() === null), 'enlace con un perfil que no existe: aviso y sin conectar');
 await bad.ctx.close();
 
-/* ---- 4. Aaron abre su enlace en el teléfono */
+/* ---- 4. Aarón abre su enlace en el teléfono */
 const AP = await device('aaron-teléfono', B + '#' + codeA);
 await AP.p.waitForTimeout(700);
-ok(await AP.p.evaluate(() => { const c = PBSync.conf(); return c && c.p === 'aaron' && location.hash === ''; }), 'teléfono de Aaron conectado; el código se borra de la barra');
-ok(JSON.stringify(await tiles(AP)) === JSON.stringify(['learn:pl', 'teach:tico']), 'Aaron ve solo sus 2 opciones: Aprender polaco y Enseñar español');
+ok(await AP.p.evaluate(() => { const c = PBSync.conf(); return c && c.p === 'aaron' && location.hash === ''; }), 'teléfono de Aarón conectado; el código se borra de la barra');
+ok(JSON.stringify(await tiles(AP)) === JSON.stringify(['learn:pl', 'teach:tico']), 'Aarón ve solo sus 2 opciones: Aprender polaco y Enseñar español');
 tx = await txt(AP);
-ok(tx.includes('Hola, Aaron') && tx.includes('Aprender polaco') && tx.includes('Enseñar español') && !tx.includes('Aprender español') && !tx.includes('Enseñar polaco'), 'inicio de Aaron en español con sus opciones');
+ok(tx.includes('Hola, Aarón') && tx.includes('Aprender polaco') && tx.includes('Enseñar español') && !tx.includes('Aprender español') && !tx.includes('Enseñar polaco'), 'inicio de Aarón en español con sus opciones');
 ok(!ENGLISH.test(tx), 'inicio sin textos en inglés');
 ok(!!files['users/aaron/progress.json'] && Object.keys(J('users/aaron/progress.json').devs).length === 1, 'primera sincronización escribe users/aaron/progress.json');
 await AP.p.screenshot({ path: join(ROOT, 'shots/f0_inicio_aaron.png') });
@@ -135,7 +135,7 @@ await AP.p.click('[data-a="pick"][data-v="learn:pl"]'); await AP.p.waitForTimeou
 ok((await AP.p.textContent('.csel')).includes('Aprender polaco'), 'selector arriba con el curso elegido');
 await AP.p.reload(); await AP.p.waitForTimeout(500);
 ok((await AP.p.textContent('.csel')).includes('Aprender polaco'), 'la app recuerda la opción al volver a abrir');
-ok(await AP.p.evaluate(() => __pb.lang()) === 'es', 'Aaron aprendiendo polaco: interfaz en su lengua (español) por defecto');
+ok(await AP.p.evaluate(() => __pb.lang()) === 'es', 'Aarón aprendiendo polaco: interfaz en su lengua (español) por defecto');
 await AP.p.click('[data-a="tab"][data-k="profile"]'); await AP.p.click('[data-a="ui"][data-v="pl"]'); await AP.p.waitForTimeout(100);
 ok(await AP.p.evaluate(() => __pb.lang() === 'pl' && document.documentElement.lang === 'pl') && (await txt(AP)).includes('Język aplikacji'), 'puede elegir la interfaz en el idioma meta (polaco)');
 await AP.p.click('[data-a="picker"]');
@@ -144,7 +144,7 @@ await AP.p.click('.pi[data-v="teach:tico"]'); await AP.p.waitForTimeout(100);
 ok(await AP.p.evaluate(() => __pb.lang()) === 'es' && (await txt(AP)).includes('Enseñar español'), 'enseñando español: interfaz en la lengua del tutor (español)');
 await AP.p.click('[data-a="tab"][data-k="profile"]');
 ok(!(await AP.p.$('[data-a="ui"]')) && (await txt(AP)).includes('Al enseñar, la app va en tu idioma.'), 'enseñando no se cambia el idioma');
-ok(!!(await AP.p.$('[data-a="setup"]')), 'Aaron (admin) ve «Repo de datos y enlaces»');
+ok(!!(await AP.p.$('[data-a="setup"]')), 'Aarón (admin) ve «Repo de datos y enlaces»');
 await AP.p.click('[data-a="size"]'); await AP.p.waitForTimeout(250);
 ok((await AP.p.textContent('#size')).includes('1,5 MB'), 'muestra el tamaño aproximado del repo de datos');
 await AP.p.screenshot({ path: join(ROOT, 'shots/f0_perfil_aaron.png'), fullPage: true });
@@ -157,13 +157,13 @@ await KP.p.click('[data-a="picker"]'); await KP.p.click('.pi[data-v="teach:pl"]'
 ok(await KP.p.evaluate(() => __pb.lang()) === 'pl', 'Karolina enseñando polaco: interfaz en polaco');
 await KP.p.screenshot({ path: join(ROOT, 'shots/f0_ensenar_karolina.png') });
 
-/* ---- 7. Aaron en la PC: progreso entre sus dispositivos, resumen para el otro */
+/* ---- 7. Aarón en la PC: progreso entre sus dispositivos, resumen para el otro */
 const APC = await device('aaron-pc', B + '#' + codeA, PC);
 await APC.p.waitForTimeout(700);
-ok(JSON.stringify(await tiles(APC)) === JSON.stringify(['learn:pl', 'teach:tico']), 'en la PC, Aaron ve sus mismas opciones');
+ok(JSON.stringify(await tiles(APC)) === JSON.stringify(['learn:pl', 'teach:tico']), 'en la PC, Aarón ve sus mismas opciones');
 await APC.p.screenshot({ path: join(ROOT, 'shots/f0_inicio_pc.png') });
 await sync(AP);
-ok(Object.keys(J('users/aaron/progress.json').devs).length === 2, 'progress.json registra los 2 dispositivos de Aaron');
+ok(Object.keys(J('users/aaron/progress.json').devs).length === 2, 'progress.json registra los 2 dispositivos de Aarón');
 await AP.p.evaluate(() => { const S = JSON.parse(JSON.stringify(__pb.S())); const d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); S.log[d] = { v: 3, xp: 15 }; S.courses.pl = { cards: { 'pl:1': { b: 1, t: 100 } }, fav: { 'pl:1': { f: 1, t: 100 } }, hid: {}, ed: {} }; __pb.setS(S); });
 await APC.p.evaluate(() => { const S = JSON.parse(JSON.stringify(__pb.S())); S.courses.pl = { cards: { 'pl:1': { b: 2, t: 200 }, 'pl:2': { b: 1, t: 150 } }, fav: {}, hid: {}, ed: {} }; __pb.setS(S); });
 const putsBefore = puts; await AP.p.waitForTimeout(1500);
@@ -171,13 +171,13 @@ ok(puts === putsBefore && await AP.p.evaluate(() => PBSync.DEBOUNCE === 20000), 
 await sync(AP); await sync(APC); await sync(AP);
 const rp = J('users/aaron/progress.json');
 ok(rp.courses.pl.cards['pl:1'].b === 2 && rp.courses.pl.cards['pl:2'] && rp.courses.pl.fav['pl:1'], 'fusión: gana la tarjeta más nueva y se conservan favoritas');
-ok(await AP.p.evaluate(() => __pb.S().courses.pl.cards['pl:1'].b === 2) && await APC.p.evaluate(() => !!__pb.S().courses.pl.fav['pl:1']), 'los dos dispositivos de Aaron quedan iguales');
+ok(await AP.p.evaluate(() => __pb.S().courses.pl.cards['pl:1'].b === 2) && await APC.p.evaluate(() => !!__pb.S().courses.pl.fav['pl:1']), 'los dos dispositivos de Aarón quedan iguales');
 ok(Object.keys(rp.logs).length === 2, 'registros: uno por dispositivo');
 const sum = J('users/aaron/summary.json');
-ok(sum.streak === 1 && sum.today === true && sum.xpWeek === 15 && sum.p === 'aaron', 'summary.json de Aaron: racha 1, practicó hoy, 15 XP en la semana');
+ok(sum.streak === 1 && sum.today === true && sum.xpWeek === 15 && sum.p === 'aaron', 'summary.json de Aarón: racha 1, practicó hoy, 15 XP en la semana');
 ok(!('courses' in sum) && !('logs' in sum), 'el resumen no comparte nada más que el resumen');
 await sync(KP);
-ok(await KP.p.evaluate(() => { const p = __pb.PEERS(); return p.aaron && p.aaron.streak === 1; }), 'Karolina recibe el resumen de Aaron');
+ok(await KP.p.evaluate(() => { const p = __pb.PEERS(); return p.aaron && p.aaron.streak === 1; }), 'Karolina recibe el resumen de Aarón');
 
 /* ---- 8. lecturas condicionales (ETag), 409 y sin conexión */
 const n0 = await KP.p.evaluate(() => PBSync.state.n304);
