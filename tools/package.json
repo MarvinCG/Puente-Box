@@ -1,0 +1,14 @@
+{
+  "name": "puente-box-tools",
+  "version": "1.0.0",
+  "description": "Herramientas y pruebas de Puente Box",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "python3 icon.py",
+    "test": "node test_f0.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
