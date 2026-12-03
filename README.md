@@ -81,12 +81,29 @@ push/<perfil>.json                 Web Push y horarios de recordatorio
 
 Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (aprende español, enseña polaco).
 
+**Revisión de diciembre**:
+- En tablet y PC, la app usa todo el ancho de la pantalla.
+- El texto ya no sale grande y en negrita por error.
+- El anillo de la meta se lee bien.
+- Singular y plural en español y polaco.
+- **Dispositivos conectados** (Perfil › Sincronización › Ver dispositivos): renombrar, quitar y quitar todos los que no se usan hace más de 30 días.
+
+**Calendario juntos** (`web/calendar.js`). Se abre desde el inicio o desde el selector de arriba (▾), en cualquier modo:
+- Cada uno agrega eventos, clases o tiempo «no disponible» (con hora o todo el día; una vez o cada semana) **en su propia hora**.
+- El otro lo ve convertido a la suya, junto con la hora original («Hora de Karolina: 6:00 p. m.»).
+- Arriba aparecen las dos horas actuales, la diferencia y las horas buenas para hablar (de 8:00 a 22:00 de cada uno).
+- Los eventos semanales siguen la hora de quien los creó, también cuando Polonia cambia al horario de verano y Costa Rica no.
+- Funciona sin conexión: lo guardado sube al volver. Solo quien creó un evento puede editarlo o eliminarlo. Lo nuevo del otro aparece con un número en el inicio.
+- Datos en `social/calendar.json`.
+
+Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
+
 ## Desarrollo
 
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F8) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F9) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 

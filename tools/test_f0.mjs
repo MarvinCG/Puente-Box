@@ -86,10 +86,10 @@ ok((await W.p.textContent('#serr')).includes('es público'), 'repo público: se 
 ok(Object.keys(files).length === 1, 'con el repo público no se escribe nada');
 isPrivate = true; await W.p.fill('#stok', 'TESTTOKEN'); await W.p.click('#sgo'); await W.p.waitForTimeout(800);
 const expected = ['README.md', 'profiles.json', 'users/aaron/progress.json', 'users/aaron/summary.json', 'push/aaron.json', 'users/karolina/progress.json', 'users/karolina/summary.json', 'push/karolina.json',
-  ...['pl', 'tico'].flatMap(c => ['words', 'edits', 'voice', 'img', 'asks'].map(n => `courses/${c}/${n}.json`)), 'social/duels.json', 'social/challenges.json', 'social/reactions.json'];
+  ...['pl', 'tico'].flatMap(c => ['words', 'edits', 'voice', 'img', 'asks'].map(n => `courses/${c}/${n}.json`)), 'social/duels.json', 'social/challenges.json', 'social/reactions.json', 'social/calendar.json'];
 ok(expected.every(p => files[p]), 'estructura completa del repo de datos (sección 4): ' + expected.length + ' archivos');
 ok(files['courses/pl/words.json'].sha === before && J('courses/pl/words.json').words[0].tx === 'ya existía', 'lo que ya existía no se sobrescribe');
-ok((await W.p.textContent('#sdone')).includes('20 archivos creados, 1 ya existían'), 'informe: creados y existentes');
+ok((await W.p.textContent('#sdone')).includes('21 archivos creados, 1 ya existían'), 'informe: creados y existentes');
 const prof = J('profiles.json');
 ok(prof.admin === 'aaron' && prof.profiles.aaron.native === 'es' && prof.profiles.karolina.name === 'Karolina' && prof.profiles.karolina.native === 'pl', 'profiles.json: aaron (admin, es) y karolina (pl)');
 ok(JSON.stringify(prof.profiles.aaron.roles) === JSON.stringify([{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }]) && JSON.stringify(prof.profiles.karolina.roles) === JSON.stringify([{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }]), 'roles: Aarón aprende polaco y enseña español; Karolina aprende español y enseña polaco');

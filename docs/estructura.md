@@ -20,6 +20,7 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `social.js` | **Social**: Juntos (avance del otro, duelo semanal, retos, reacciones). |
 | `push.js` | **Push**: configuración de recordatorios y suscripción Web Push. |
 | `games.js` | **Games**: los 11 juegos. |
+| `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
 | `recorder.js` | Grabación con el micrófono y conversión a MP3 (carga `vendor/lame.min.js` solo al grabar). |
 | `app.js` | El armazón: perfiles, enlace personal, inicio, selector de curso, Perfil, dispositivos conectados, tema. Une todos los módulos con un objeto `ctx` común. |
 | `sw.js` | Service worker. Los archivos de la app van primero por red; emojis, íconos y audio van primero por caché. También recibe los avisos. |
@@ -43,7 +44,7 @@ profiles.json                     perfiles, idioma y roles
 users/<perfil>/progress.json      progreso (tarjetas, XP por dispositivo, dispositivos, logros…)
 users/<perfil>/summary.json       resumen para la otra persona
 courses/<pl|tico>/                words, edits, asks, voice.json + voice/*.mp3, img.json + img/*.jpg
-social/                           duels, challenges, reactions
+social/                           duels, challenges, reactions, calendar
 push/<perfil>.json, vapid.json, state.json   recordatorios
 ```
 
@@ -54,8 +55,16 @@ push/<perfil>.json, vapid.json, state.json   recordatorios
 - Quitar uno lo marca como quitado (y así se entera el resto de dispositivos) y borra su suscripción a recordatorios. Su XP se conserva.
 - Si ese dispositivo se vuelve a abrir, aparece otra vez.
 
+## Calendario juntos
+- **Formato de cada evento** en `social/calendar.json › ev`: `{ id, by, tz, title, k, all, d0, t0, d1, t1, rep, until, note, t, del }`. La fecha y la hora son **de pared**, en la zona horaria de quien lo creó (`tz`).
+- **Mostrar:** cada aparición se convierte a milisegundos UTC (`wall()`) y de ahí a la hora de quien mira. Por eso una clase semanal a las 18:00 en Varsovia se ve a las 11:00 en Costa Rica en invierno y a las 10:00 desde el último domingo de marzo.
+- **Todo el día:** dura de medianoche a medianoche en la zona del autor. Para el otro puede cruzar dos días, por ejemplo de 5:00 p. m. a 5:00 p. m.
+- **Zonas horarias:** `tz` guarda la zona de cada perfil para mostrar su hora actual.
+- **Fusión y eliminación:** se fusiona por evento y gana el cambio más reciente. Eliminar deja `del: 1`.
+- **Sin conexión:** los cambios esperan en `puente.calq` y se suben en la siguiente sincronización.
+
 ## Herramientas (`tools/`)
 - **Importación de contenido:** `import_content.py`, `prep.py` e `import_data.py`.
 - **Voz polaca:** `piper_audio.py`.
 - **Envío de recordatorios:** `push.mjs`.
-- **Pruebas:** `test_f0.mjs` … `test_f8.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`.
+- **Pruebas:** `test_f0.mjs` … `test_f9.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`.

@@ -135,7 +135,7 @@ function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1).replace('.', ',') + ' 
 /* ------------------------------------------------------------ vistas */
 function topHTML() {
   const o = curOpt(), c = window.PBSync && PBSync.conf(), st = window.PBSync ? PBSync.state : {};
-  const sel = o ? `<button class="chip csel" data-a="picker" aria-label="${esc(optName(o))} · ${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
+  const sel = L.mode === 'cal' && window.Cal ? `<button class="chip csel" data-a="picker" aria-label="${esc(calName())} · ${esc(t('change'))}"><span aria-hidden="true">📅</span><span>${esc(calName())}</span><b>▾</b></button>` : o ? `<button class="chip csel" data-a="picker" aria-label="${esc(optName(o))} · ${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
   const sy = c ? `<button class="chip sy${st.running ? ' spin' : ''}${!st.running && st.err && st.err !== 'offline' ? ' err' : ''}${st.err === 'offline' ? ' off' : ''}" data-a="syncnow" aria-label="${esc(t('syncNow'))}">⟳</button>` : '';
   return `<header class="top"><h1>${FLAG.pl}${FLAG.tico}<span>Puente Box</span></h1>${sel}${sy}</header>`;
 }
@@ -149,11 +149,14 @@ function welcomeHTML() {
     <p class="small mt">${both('wIOS')}</p></div>
    <button class="btn g sm" data-a="setup">${esc(T.es.wAdmin)}</button></main>`;
 }
+const calName = () => window.Cal ? Cal.t('calT') : '';
+const calBadge = () => { const n = window.Cal ? Cal.newCount() : 0; return n ? `<i class="badge cbadge" aria-label="${esc(Cal.t('newN', { n }))}">${n}</i>` : ''; };
+function calTile() { return window.Cal ? `<button class="mo cal" data-a="calopen" id="calopen"><span class="flag cico" aria-hidden="true">📅</span><span class="oi"></span><span class="ot">${esc(calName())} ${calBadge()}</span><span class="od">${esc(Cal.t('calSub'))}</span></button>` : ''; }
 function homeHTML() {
   const m = me(), opts = myOpts();
   const tiles = opts.map(o => `<button class="mo ${o.r}" data-a="pick" data-v="${o.id}">${FLAG[o.c]}<span class="oi">${ICON[o.r]}</span><span class="ot">${esc(optName(o))}</span><span class="od">${esc(optDesc(o))}</span></button>`).join('');
   return `<main id="main"><div class="card hero"><div class="big">${esc(t('hello', { n: m.name }))}</div><p>${esc(t('homeSub'))}</p></div>
-   ${opts.length ? `<div class="mos">${tiles}</div>` : `<div class="card"><p>${esc(t('noRoles'))}</p></div>`}
+   ${opts.length ? `<div class="mos">${tiles}${calTile()}</div>` : `<div class="card"><p>${esc(t('noRoles'))}</p></div>`}
    ${syncCard()}</main>`;
 }
 /* resumen del contenido del curso (window.COURSES, generado por tools/prep.py) */
@@ -210,6 +213,7 @@ function sheetHTML() {
   const s = V.sheet; if (!s) return ''; let b = '';
   if (s.k === 'picker') {
     b = `<h3>${esc(t('yourCourses'))}</h3><div class="plist">${myOpts().map(o => `<button class="pi${o.id === L.mode ? ' on' : ''}" data-a="pick" data-v="${o.id}">${FLAG[o.c]}<span><b>${esc(optName(o))}</b><small>${esc(optDesc(o))}</small></span></button>`).join('')}
+      ${window.Cal ? `<button class="pi${L.mode === 'cal' ? ' on' : ''}" data-a="calopen">📅<span><b>${esc(calName())} ${calBadge()}</b><small>${esc(Cal.t('calSub'))}</small></span></button>` : ''}
       <button class="pi" data-a="home">🏠<span><b>${esc(t('home'))}</b></span></button></div>`;
   } else if (s.k === 'out') {
     b = `<h3>${esc(t('outQ'))}</h3><p class="small">${esc(t('outSub'))}</p><div class="btns two"><button class="btn s" data-a="close">${esc(t('cancel'))}</button><button class="btn bad" data-a="outyes">${esc(t('outYes'))}</button></div>`;
@@ -242,6 +246,7 @@ function render() {
   try {
     const c = window.PBSync && PBSync.conf();
     if (!c || !me()) h = welcomeHTML();
+    else if (L.mode === 'cal' && window.Cal) { const H = Cal.html(); h = H.main; lsheet = H.sheet; }
     else if (!curOpt()) h = homeHTML();
     else if (curOpt().r === 'learn' && window.Learn) { const o = curOpt(), H = Learn.html(o.c, () => profileHTML(o)); h = H.main; nav = H.nav; lsheet = H.sheet; }
     else if (curOpt().r === 'teach' && window.Teach) { const o = curOpt(), H = Teach.html(o.c, () => profileHTML(o)); h = H.main; nav = H.nav; lsheet = H.sheet; }
@@ -254,7 +259,7 @@ function render() {
   app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
   /* cuatro partes (barra, vista, pestañas, hoja): solo se reemplaza la que cambió */
   const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
-  app.classList.toggle('shell', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
+  app.classList.toggle('shell', !nav && L.mode !== 'cal'); app.classList.toggle('nonav', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
   if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';
   ['s-top', 's-main', 's-nav', 's-sheet'].forEach((id, i) => { if (render.parts && render.parts[i] === parts[i] && i !== 1) return; document.getElementById(id).innerHTML = parts[i]; });
   render.parts = parts;
@@ -292,6 +297,7 @@ async function linkWith(code) {
 const A = {
   tab: d => { V.tab = d.k === 'profile' ? 'profile' : 'course'; render(); },
   pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; if (window.Learn) Learn.reset(); if (window.Teach) Teach.reset(); render(); },
+  calopen: () => { L.mode = 'cal'; saveL(); V.sheet = null; Cal.open(); render(); },
   home: () => { L.mode = null; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); render(); },
   picker: () => { V.sheet = { k: 'picker' }; render(); },
   close: () => { V.sheet = null; render(); },
@@ -336,6 +342,7 @@ const A = {
 /* ------------------------------------------------------------ arranque */
 function back() {
   if (V.sheet) { V.sheet = null; render(); return true; }
+  if (L.mode === 'cal' && window.Cal) { if (Cal.back()) return true; L.mode = null; saveL(); render(); return true; }
   if (window.Teach && curOpt() && curOpt().r === 'teach') {
     if (Teach.TV.sheet) { Teach.A.tclose(); return true; }
     if (Teach.TV.tab !== 'add') { Teach.A.ttab({ k: 'add' }); return true; }
@@ -384,10 +391,10 @@ function boot() {
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
-    const f = A[a.dataset.a] || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
+    const f = A[a.dataset.a] || (window.Cal && Cal.A[a.dataset.a]) || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
     if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); f(a.dataset, a); }
   });
-  app.addEventListener('input', ev => { if (window.Learn && Learn.input(ev)) return; if (window.Teach) Teach.input(ev); });
+  app.addEventListener('input', ev => { if (window.Cal && Cal.input(ev)) return; if (window.Learn && Learn.input(ev)) return; if (window.Teach) Teach.input(ev); });
   app.addEventListener('change', ev => { if (window.Push && ev.target.closest('#pushcard')) { Push.change(ev); return; } if (window.Teach) Teach.change(ev); });
   document.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -406,6 +413,7 @@ function boot() {
   if (window.Social) Social.init(ctx);
   if (window.Games) Games.init(ctx);
   if (window.Push) Push.init(ctx);
+  if (window.Cal) { Cal.init(ctx); if (L.mode === 'cal') Cal.open(); }
   const c0 = PBSync.conf(); if (c0 && !S.p) { S.p = c0.p; S.repo = c0.repo; saveS(); }
   /* otra pestaña de este navegador cambió de perfil o se desconectó: esta se recarga para no mezclar datos */
   window.addEventListener('storage', e => { if (e.key === 'puente.sync') location.reload(); });
@@ -413,11 +421,12 @@ function boot() {
   PBSync.attach({
     get: () => S,
     set: n => { const before = JSON.stringify(S); S = norm(n); if (JSON.stringify(S) === before) return; saveS(); },
-    profiles: p => { if (JSON.stringify(p) === JSON.stringify(PROF)) return; PROF = p; store.set('puente.profiles', p); if (L.mode && !curOpt()) { L.mode = null; saveL(); } render(); },
+    profiles: p => { if (JSON.stringify(p) === JSON.stringify(PROF)) return; PROF = p; store.set('puente.profiles', p); if (L.mode && L.mode !== 'cal' && !curOpt()) { L.mode = null; saveL(); } render(); },
     peers: p => { PEERS = p || {}; },
     extra: () => (window.Learn ? Learn.extra() : {}),
     course: () => bgCourse(),
-    after: () => { if (window.Social) Social.tick(); },
+    after: () => { if (window.Social) Social.tick(); if (window.Cal) Cal.tick(); },
+    cal: () => render(),
     media: () => bgCourse(),
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {

@@ -9,6 +9,7 @@
      users/<perfil>/summary.json      resumen que ve el otro (se recalcula en cada sincronización)
      courses/<pl|tico>/words.json, edits.json, voice.json (+ voice/*.mp3), img.json (+ img/*.jpg), asks.json
      social/duels.json, challenges.json, reactions.json
+     social/calendar.json             calendario compartido: { v, ev: { id: evento }, tz: { perfil: zona horaria } }
      push/<perfil>.json               suscripciones de Web Push y horarios de recordatorio */
 /* singular y plural: «_1» para 1; en polaco «_few» para 2-4 (salvo 12-14) */
 window.PBF = (lg, n) => { n = Number(n); if (!isFinite(n)) return ''; if (n === 1) return '_1'; const a = n % 10, b = n % 100; return lg === 'pl' && a >= 2 && a <= 4 && (b < 12 || b > 14) ? '_few' : ''; };
@@ -94,7 +95,7 @@ async function check(c) {
 /* ---------------- estructura inicial del repo de datos: crea lo que falte, nunca sobrescribe */
 const EMPTY = {
   words: () => ({ v: 1, words: [] }), edits: () => ({ v: 1, hid: {}, ed: {} }), voice: () => ({ v: 1, items: {} }),
-  img: () => ({ v: 1, items: {} }), asks: () => ({ v: 1, items: [] }), list: () => ({ v: 1, items: [] })
+  img: () => ({ v: 1, items: {} }), asks: () => ({ v: 1, items: [] }), list: () => ({ v: 1, items: [] }), cal: () => ({ v: 1, ev: {}, tz: {} })
 };
 function blankProgress(p) { return { v: 1, p, courses: {}, logs: {}, devs: {}, cfg: {}, cfgT: 0, resetAt: 0 }; }
 function blankSummary(p) { return { v: 1, p, streak: 0, day: 0, today: false, xpWeek: 0, level: null, unit: null, ach: [] }; }
@@ -108,6 +109,7 @@ function plan(profiles) {
       [`courses/${k}/img.json`, EMPTY.img()], [`courses/${k}/asks.json`, EMPTY.asks()]);
   });
   ['duels', 'challenges', 'reactions'].forEach(n => f.push([`social/${n}.json`, EMPTY.list()]));
+  f.push(['social/calendar.json', EMPTY.cal()]);
   return f;
 }
 const README = '# Datos de Puente Box\n\nRepo **privado**: lo lee y escribe la app https://github.com/MarvinCG/Puente-Box con la API de contenidos de GitHub.\nNo lo edites a mano salvo `profiles.json`. Cada perfil escribe solo en sus archivos (`users/<perfil>/`, `push/<perfil>.json`).\n';
@@ -266,6 +268,7 @@ const allVoice = c => sget(`puente.${c}.allvoice`) === '1';
 const CF = {};   // CF[curso] = { edits, asks, words }
 COURSES.forEach(c => { CF[c] = Object.assign({ edits: null, asks: [], words: [] }, jget(`puente.${c}.files`, {})); });
 let SOC = jget('puente.social', { duels: [], challenges: [], reactions: [] });   // social/*.json
+let CAL = jget('puente.cal', null);   // social/calendar.json
 let PEERP = {};   // progreso del estudiante, para el panel del tutor: PEERP[perfil] (solo lectura)
 async function courseFiles(c, prof) {
   const mine = ((prof.profiles[c.p] || {}).roles || []).map(r => r.c);
@@ -284,6 +287,7 @@ async function courseFiles(c, prof) {
     try { const f = await getCached(c, `social/${n}.json`); SOC[n] = (f.data && f.data.items) || []; } catch (e) { if (e.message !== 'repo') throw e; }
   }
   sset('puente.social', JSON.stringify(SOC));
+  try { const f = await getCached(c, 'social/calendar.json'); setCal(f.data || EMPTY.cal(), true); } catch (e) { if (e.message !== 'repo') throw e; }
   // panel del tutor: progreso del estudiante de cada curso que enseña (solo lectura)
   const teach = ((prof.profiles[c.p] || {}).roles || []).filter(r => r.r === 'teach').map(r => r.c);
   for (const id of Object.keys(prof.profiles)) {
@@ -292,6 +296,7 @@ async function courseFiles(c, prof) {
   }
   api.course && api.course();
 }
+function setCal(d, fromSync) { CAL = d; sset('puente.cal', JSON.stringify(d)); if (fromSync && api && api.cal) api.cal(); }
 /** leer, cambiar y escribir un JSON del repo (reintenta si otro escribió a la vez). fn(data) cambia data en su lugar. */
 async function update(path, fn, msg, def) {
   const c = conf(); if (!c) throw new Error('nosync');
@@ -397,6 +402,7 @@ window.PBSync = {
   /** archivos del curso: ediciones del tutor { hid, ed }, preguntas y frases del tutor */
   files: c => CF[c],
   social: () => SOC,
+  cal: () => CAL, setCal: d => setCal(d),
   peerProgress: id => PEERP[id] || null,
   update, putBin,
   /** leer un JSON del repo de datos (null si no existe) */
