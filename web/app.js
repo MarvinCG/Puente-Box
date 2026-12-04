@@ -312,7 +312,8 @@ const A = {
   devold: () => { dropDevs(devList().filter(x => x.id !== S.dev && Date.now() - devSeen(x) > 30 * DAY_MS).map(x => x.id)); render(); toast(t('devGone')); },
   theme: d => { L.theme = d.v === 'light' || d.v === 'dark' ? d.v : 'auto'; saveL(); applyTheme(); render(); },
   out: () => { V.sheet = { k: 'out' }; render(); },
-  outyes: () => { if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
+  outyes: async () => { if (window.Push && S.p) { toast('…'); await Push.leave(S.p); }   /* antes de desconectar: que este navegador deje de recibir sus avisos */
+    if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
     const code = PBSync.readCode(($('#wcode') || {}).value);
     if (!code) { V.werr = `${esc(T.es.wBad)}<br>${esc(T.pl.wBad)}`; render(); return; }
@@ -414,7 +415,7 @@ function boot() {
   if (window.Teach) Teach.init(ctx);
   if (window.Social) Social.init(ctx);
   if (window.Games) Games.init(ctx);
-  if (window.Push) Push.init(ctx);
+  if (window.Push) { Push.init(ctx); if (S.p) Push.stamp(S.p); }
   if (window.Cal) { Cal.init(ctx); if (L.mode === 'cal') Cal.open(); }
   const c0 = PBSync.conf(); if (c0 && !S.p) { S.p = c0.p; S.repo = c0.repo; saveS(); }
   /* otra pestaña de este navegador cambió de perfil o se desconectó: esta se recarga para no mezclar datos */
@@ -433,6 +434,7 @@ function boot() {
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {
       if (S.p === p && S.repo === repo) return;
+      if ((S.p || S.repo) && window.Push) Push.leave(S.p);   /* este navegador deja de recibir los avisos del perfil anterior */
       if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
       S.p = p; S.repo = repo; touchDev(true);
     },

@@ -78,6 +78,13 @@ export function plan(d, now) {
   }
   return out;
 }
+/** un mismo navegador en dos perfiles: se queda solo en el más reciente (los avisos nunca se mezclan) */
+export function dedupe(push) {
+  const best = {}, drop = {};
+  for (const p in push) for (const s of (push[p] && push[p].subs) || []) { const b = best[s.endpoint]; if (!b || (s.t || 0) > b.t) best[s.endpoint] = { p, t: s.t || 0 }; }
+  for (const p in push) for (const s of (push[p] && push[p].subs) || []) if (best[s.endpoint].p !== p) (drop[p] = drop[p] || []).push(s.endpoint);
+  return drop;
+}
 export function mark(state, m) { state.sent = state.sent || {}; state.ch = state.ch || {}; if (m[0] === 'ch') state.ch[m[1]] = Date.now(); else (state.sent[m[1]] = state.sent[m[1]] || {})[m[2]] = m[3]; }
 
 /* ---- ejecución en GitHub Actions */
@@ -102,15 +109,16 @@ async function main() {
   }
   d.challenges = ((await get('social/challenges.json')).data || {}).items || [];
   const sf = await get('push/state.json'); d.state = sf.data || { sent: {}, ch: {} };
-  const todo = plan(d, Date.now()); let sent = 0; const gone = {};
+  const gone = dedupe(d.push); for (const p in gone) { const x = d.push[p]; x.subs = x.subs.filter(s => gone[p].indexOf(s.endpoint) < 0); console.log(`${p}: ${gone[p].length} navegador(es) repetido(s) en otro perfil, se quitan`); }
+  const todo = plan(d, Date.now()); let sent = 0;
   for (const n of todo) {
     for (const s of d.push[n.p].subs) {
-      try { await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify({ title: n.title, body: n.body, url: n.url, tag: n.tag }), { TTL: 6 * 3600 }); sent++; }
+      try { await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify({ p: n.p, title: n.title, body: n.body, url: n.url, tag: n.tag }), { TTL: 6 * 3600 }); sent++; }
       catch (e) { if (e.statusCode === 404 || e.statusCode === 410) (gone[n.p] = gone[n.p] || []).push(s.endpoint); else console.log('error al enviar', n.p, e.statusCode || e.message); }
     }
     mark(d.state, n.mark);
   }
-  for (const p in gone) { const x = d.push[p]; x.subs = x.subs.filter(s => gone[p].indexOf(s.endpoint) < 0); await put(`push/${p}.json`, x, d.pushSha[p], `recordatorios: quitar ${gone[p].length} suscripciones vencidas`); }
+  for (const p in gone) { const x = d.push[p]; x.subs = x.subs.filter(s => gone[p].indexOf(s.endpoint) < 0); await put(`push/${p}.json`, x, d.pushSha[p], `recordatorios: quitar ${gone[p].length} suscripciones (vencidas o repetidas en otro perfil)`); }
   d.state.last = Date.now();
   await put('push/state.json', d.state, sf.sha, `recordatorios: ${todo.length} avisos, ${sent} envíos`);
   console.log(`avisos: ${todo.length}, envíos: ${sent}`);

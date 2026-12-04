@@ -63,8 +63,20 @@ push/<perfil>.json, vapid.json, state.json   recordatorios
 - **Fusión y eliminación:** se fusiona por evento y gana el cambio más reciente. Eliminar deja `del: 1`.
 - **Sin conexión:** los cambios esperan en `puente.calq` y se suben en la siguiente sincronización.
 
+## Recordatorios (Web Push)
+```
+App (push.js)                 Repo de datos                     GitHub Actions (cada hora, tools/push.mjs)
+ Activar en este dispositivo ─▶ push/<perfil>.json  ◀── lee ── perfiles, progreso, resúmenes, preguntas, voz
+  (pushManager.subscribe,        { subs, times, tz, lang }       plan(): qué toca a cada perfil, en su hora y su idioma
+   clave pública de vapid.json)  push/vapid.json (pública)       dedupe(): un navegador en dos perfiles → solo el más reciente
+                                 push/state.json (último envío)  web-push (clave privada en GitHub Secrets) → solo a los navegadores de ese perfil
+Service worker (sw.js) ◀──────────────── aviso cifrado { p, title, body, url } ── servicio push del navegador (Google, Mozilla, Apple, Microsoft)
+ muestra el aviso solo si p es el perfil anotado en la caché «pb-meta» de ese navegador
+```
+Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela la suscripción y la quita del archivo del perfil anterior.
+
 ## Herramientas (`tools/`)
 - **Importación de contenido:** `import_content.py`, `prep.py` e `import_data.py`.
 - **Voz polaca:** `piper_audio.py`.
 - **Envío de recordatorios:** `push.mjs`.
-- **Pruebas:** `test_f0.mjs` … `test_f9.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`.
+- **Pruebas:** `test_f0.mjs` … `test_f12.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`.

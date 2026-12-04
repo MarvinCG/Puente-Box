@@ -17,7 +17,12 @@ self.addEventListener('fetch', e => {
 /* recordatorios (Web Push): el aviso lo manda la tarea programada de GitHub Actions (tools/push.mjs) */
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Puente Box', { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'pb', data: { url: d.url || './' } }));
+  /* solo se muestra si va dirigido al perfil conectado en este navegador (nunca los avisos de la otra persona) */
+  e.waitUntil((async () => {
+    let me = null; try { const r = await (await caches.open('pb-meta')).match('__me'); me = r ? await r.text() : null; } catch (x) {}
+    if (d.p && me && d.p !== me) return;
+    await self.registration.showNotification(d.title || 'Puente Box', { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'pb', data: { url: d.url || './' } });
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

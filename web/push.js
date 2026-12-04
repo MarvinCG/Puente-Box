@@ -86,6 +86,8 @@ const A = {
       await save(x => { x.subs = (x.subs || []).filter(s => s.endpoint !== j.endpoint && s.dev !== dev).concat([{ endpoint: j.endpoint, keys: j.keys, dev, n: X.devName(), t: Date.now() }]);
         X.myOpts().forEach(o => { if (!x.times[o.id]) x.times[o.id] = defTime(o); }); });
       try { reg.showNotification('Puente Box', { body: t('test'), icon: 'icons/icon-192.png', tag: 'pb-test' }); } catch (e) {}
+      const me = X.me().id, others = Object.keys((X.profiles() || {}).profiles || {}).filter(q => q !== me);
+      await stamp(me); await dropEndpoint(j.endpoint, others);
       PV.msg = ''; X.toast(t('onOk'));
     } catch (e) { PV.msg = t('unsupported') + ' (' + e.message + ')'; }
     X.render();
@@ -107,9 +109,27 @@ async function change(ev) {
   if (el.id === 'ppause') { await save(x => { x.pause = el.checked; }); X.toast(t('saved')); return true; }
   return false;
 }
+/* ---------------- que nunca se mezclen: un navegador recibe los avisos de UN solo perfil
+   1) al activar en un perfil, ese navegador se borra de los archivos de los demás perfiles;
+   2) al cambiar de perfil o salir, se cancela la suscripción del navegador y se borra del perfil anterior;
+   3) el service worker solo muestra avisos dirigidos al perfil conectado en este navegador (lo guarda en la caché «pb-meta»). */
+async function stamp(p) { try { const c = await caches.open('pb-meta'); if (p) await c.put('__me', new Response(p)); else await c.delete('__me'); } catch (e) {} }
+async function dropEndpoint(ep, profiles) {
+  for (const q of profiles) {
+    try { const d = await PBSync.readJSON(`push/${q}.json`); if (!d || !(d.subs || []).some(s => s.endpoint === ep)) continue;
+      await PBSync.update(`push/${q}.json`, x => { x.subs = (x.subs || []).filter(s => s.endpoint !== ep); }, `recordatorios: quitar un navegador de ${q} (ahora es de otro perfil)`, blank()); } catch (e) { console.warn(e); }
+  }
+}
+async function leave(oldP) {
+  try {
+    const reg = navigator.serviceWorker && navigator.serviceWorker.getRegistration && await navigator.serviceWorker.getRegistration(), sub =   /* responde al instante; sin service worker no hay suscripción */ reg && reg.pushManager && await reg.pushManager.getSubscription();
+    if (sub) { const ep = sub.toJSON().endpoint; if (oldP) await dropEndpoint(ep, [oldP]); await sub.unsubscribe(); }
+  } catch (e) { console.warn(e); }
+  await stamp(null);
+}
 /* al quitar dispositivos de la lista, también dejan de recibir recordatorios */
 async function dropDevs(ids) {
   try { const d = await PBSync.readJSON(path()); if (!d || !(d.subs || []).some(s => ids.indexOf(s.dev) >= 0)) return; await save(x => { x.subs = (x.subs || []).filter(s => ids.indexOf(s.dev) < 0); }); } catch (e) { console.warn(e); }
 }
-window.Push = { init(ctx) { X = ctx; }, card, A, change, PV, dropDevs, reload: () => { PV.data = null; } };
+window.Push = { init(ctx) { X = ctx; }, card, A, change, PV, dropDevs, stamp, leave, reload: () => { PV.data = null; } };
 })();

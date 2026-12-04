@@ -113,6 +113,15 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - En Android vibra. Con «reducir movimiento» se muestra sin animación.
 - **Siempre a la vista:** el contador 🔥 N arriba al aprender (gris si hoy todavía no practicaste) y la tarjeta de la ruta. Si hoy falta practicar, la tarjeta pasa a naranja con «¡Haz una lección hoy para no perder tus N días!». Los dos abren la hoja de la racha.
 
+**Recordatorios sin mezclar** (cada uno recibe solo los suyos):
+- Las suscripciones de cada persona están en su archivo (`push/aaron.json`, `push/karolina.json`). La tarea de cada hora arma los avisos de cada perfil con su progreso y en su idioma, y los envía solo a ese archivo.
+- Un navegador recibe los avisos de un solo perfil:
+  - al activar los recordatorios, ese navegador se borra del archivo del otro perfil;
+  - al cambiar de perfil o tocar «Salir», se cancela su suscripción y se borra del perfil anterior;
+  - si por datos viejos un navegador aparece en los dos archivos, la tarea lo deja solo en el más reciente;
+  - cada aviso lleva para quién es, y el service worker no muestra avisos de otro perfil.
+- Funciona en Android (Chrome, Firefox, Edge, Samsung Internet), en PC y Mac (Chrome, Edge, Firefox, Safari) y en iPhone/iPad desde iOS 16.4, solo con la app agregada a la pantalla de inicio.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -120,7 +129,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F11) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F12) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 
