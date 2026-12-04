@@ -259,6 +259,11 @@ function render() {
   const keep = {}, act = document.activeElement && document.activeElement.id;
   app.querySelectorAll('input[id]:not([readonly]),textarea[id]').forEach(i => { if (i.type !== 'checkbox' && i.type !== 'file' && i.id !== 'ans') keep[i.id] = i.value; });   // «ans» (ejercicio) guarda su borrador aparte
   /* cuatro partes (barra, vista, pestañas, hoja): solo se reemplaza la que cambió */
+  /* aviso de un toque para activar los recordatorios: en el inicio, la ruta y el panel del tutor (nunca dentro de una lección o un juego) */
+  if (window.Push && Push.banner && !(window.Learn && Learn.inSession()) && !(window.Games && Games.GV.g)) {
+    const o = curOpt(), where = !o ? L.mode !== 'cal' : o.r === 'learn' ? window.Learn && Learn.LV.tab === 'path' : window.Teach && Teach.TV.tab === 'add';
+    const b = where ? Push.banner() : ''; if (b) h = h.replace(/^(<main[^>]*>)/, '$1' + b);
+  }
   const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
   app.classList.toggle('shell', !nav && L.mode !== 'cal'); app.classList.toggle('nonav', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
   if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';

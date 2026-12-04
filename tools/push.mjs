@@ -1,8 +1,9 @@
-// Recordatorios de Puente Box (Fase 5). Lo corre .github/workflows/recordatorios.yml cada hora.
-// Lee del repo de datos (con DATA_TOKEN) las suscripciones y horarios (push/<perfil>.json), el progreso y los resúmenes,
+// Recordatorios de Puente Box (Fase 5). Lo corre cada hora la tarea .github/workflows/recordatorios.yml del REPO DE DATOS
+// (copia en tools/recordatorios-datos.yml): allí GitHub le da acceso al repo con su propio token, sin crear DATA_TOKEN.
+// Lee del repo de datos las suscripciones y horarios (push/<perfil>.json), el progreso y los resúmenes,
 // decide a quién le toca un aviso en su hora local y lo envía con Web Push (librería web-push, claves VAPID).
 // Un aviso por día como máximo por curso y rol; los retos se avisan aparte, en cuanto se ven. Se puede pausar.
-// Variables: DATA_TOKEN, VAPID_PRIVATE, DATA_REPO (por defecto MarvinCG/puente-box-data), VAPID_SUBJECT (opcional).
+// Variables: DATA_TOKEN (en el repo de datos, el token automático de GitHub), VAPID_PRIVATE (secreto), DATA_REPO (por defecto MarvinCG/puente-box-data), VAPID_SUBJECT (opcional).
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -90,7 +91,7 @@ export function mark(state, m) { state.sent = state.sent || {}; state.ch = state
 /* ---- ejecución en GitHub Actions */
 async function main() {
   const tok = process.env.DATA_TOKEN, priv = process.env.VAPID_PRIVATE, repo = process.env.DATA_REPO || 'MarvinCG/puente-box-data';
-  if (!tok || !priv) { console.log('Faltan los secretos DATA_TOKEN o VAPID_PRIVATE: no se envía nada (ver README).'); return; }
+  if (!tok || !priv) { console.log('Falta el secreto VAPID_PRIVATE (o el token): no se envía nada. Ver README › Recordatorios.'); return; }
   const api = `${process.env.DATA_API || 'https://api.github.com'}/repos/${repo}/contents/`, H = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   const get = async p => { const r = await fetch(api + p, { headers: H }); if (r.status === 404) return { data: null, sha: null }; if (!r.ok) throw new Error(p + ': ' + r.status); const j = await r.json(); return { data: JSON.parse(Buffer.from(j.content, 'base64').toString('utf8')), sha: j.sha }; };
   const put = async (p, data, sha, msg) => { const r = await fetch(api + p, { method: 'PUT', headers: H, body: JSON.stringify({ message: msg, content: Buffer.from(JSON.stringify(data, null, 1)).toString('base64'), sha: sha || undefined }) }); if (!r.ok) throw new Error(p + ': ' + r.status); };
@@ -119,8 +120,8 @@ async function main() {
     mark(d.state, n.mark);
   }
   for (const p in gone) { const x = d.push[p]; x.subs = x.subs.filter(s => gone[p].indexOf(s.endpoint) < 0); await put(`push/${p}.json`, x, d.pushSha[p], `recordatorios: quitar ${gone[p].length} suscripciones (vencidas o repetidas en otro perfil)`); }
-  d.state.last = Date.now();
-  await put('push/state.json', d.state, sf.sha, `recordatorios: ${todo.length} avisos, ${sent} envíos`);
+  /* el estado se guarda si se envió algo o una vez cada 12 h (para el aviso «la tarea no corre»), no un commit por hora */
+  const prev = d.state.last || 0; if (todo.length || Object.keys(gone).length || Date.now() - prev > 12 * 36e5) { d.state.last = Date.now(); await put('push/state.json', d.state, sf.sha, `recordatorios: ${todo.length} avisos, ${sent} envíos`); }
   console.log(`avisos: ${todo.length}, envíos: ${sent}`);
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main().catch(e => { console.error(e); process.exit(1); });

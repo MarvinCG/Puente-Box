@@ -20,7 +20,7 @@ Alcance: la app (`web/`), la sincronización con el repo de datos, los recordato
 | Referer | ✅ `no-referrer`: los enlaces externos (documentación, LanguageTool) no reciben la URL de la app. |
 | Caché sin conexión | ✅ El service worker guarda solo archivos de la app; nunca las respuestas de la API, que traen los datos. |
 | Datos de otro perfil en el mismo navegador | ✅ Un navegador = un perfil: si se abre el enlace de otro perfil, el progreso local empieza de cero. Si otra pestaña cambia de perfil, esta se recarga. |
-| Claves de los recordatorios | ✅ Las claves VAPID se generan en el navegador de Aarón. La pública va al repo de datos; la privada solo se muestra para copiarla a GitHub Secrets y no se guarda en ningún archivo. La tarea programada solo lee los secretos `DATA_TOKEN` y `VAPID_PRIVATE`; sin ellos, termina sin hacer nada. |
+| Claves de los recordatorios | ✅ Las claves VAPID se generan en el navegador de Aarón. La pública va al repo de datos; la privada solo se muestra para copiarla a GitHub Secrets y no se guarda en ningún archivo. La tarea programada vive en el repo de datos privado, entra con el token automático de GitHub (solo ese repo, solo mientras corre) y lee el secreto `VAPID_PRIVATE`; sin él, termina sin hacer nada. |
 | Avisos (Web Push) | ✅ El contenido va cifrado (`aes128gcm`) y firmado con VAPID. Las suscripciones vencidas (404/410) se quitan solas. |
 | Importación desde las apps viejas | ✅ Se leyó desde clones sin permiso de escritura y sin dirección de push. Los scripts solo escriben en Puente Box y en su repo de datos. |
 | Servicios externos | LanguageTool recibe solo el texto que el tutor manda a revisar. Fuera de eso, la app solo habla con GitHub. |

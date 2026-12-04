@@ -37,11 +37,11 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 
 **Fase 4** — juntos (`web/social.js`): el avance del otro, duelo semanal (gana quien cumpla más días su meta; desempate por XP), retos con bonus y reacciones rápidas.
 
-**Fase 5** — recordatorios (`web/push.js`, `tools/push.mjs`, `.github/workflows/recordatorios.yml`). Para activarlos, una sola vez:
+**Fase 5** — recordatorios (`web/push.js`, `tools/push.mjs`; la tarea vive en el repo de datos, copia en `tools/recordatorios-datos.yml`). Para activarlos, una sola vez:
 
 1. En la app, como Aarón: Perfil › «Claves de recordatorios» › «Generar claves». La pública queda en el repo de datos.
-2. En GitHub › Puente-Box › Settings › Secrets and variables › Actions, crea dos secretos: `VAPID_PRIVATE` (la clave privada que muestra la app) y `DATA_TOKEN` (el token del repo de datos). [Guía oficial](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions).
-3. En cada dispositivo: Perfil › Recordatorios › «Activar en este dispositivo», y elegir días y hora por curso. En iPhone/iPad, primero instalar la app en la pantalla de inicio ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)).
+2. En GitHub › **puente-box-data** › Settings › Secrets and variables › Actions, crea el secreto `VAPID_PRIVATE` (la clave privada que muestra la app). No hace falta `DATA_TOKEN`: la tarea usa el token automático de ese repo. [Guía oficial](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions)
+3. En cada dispositivo: tocar «Activar» en el aviso 🔔 de la pantalla principal (o Perfil › Recordatorios), y si se quiere, elegir días y hora por curso. En iPhone/iPad, primero instalar la app en la pantalla de inicio ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)).
 
 **Fase 6** — juegos (`web/games.js`), en la ruta (🎮 al final de cada unidad) y en Repaso › Juegos: emparejar, escucha y elige, contrarreloj, ordena la frase, registro (formal/informal; en tico «¿Se lo dirías a la suegra?»), deletrear, dictado, polaco ↔ español / tico ↔ neutro, ¿usted, vos o tú?, completa el diálogo y direcciones a la tica. Los de escucha solo usan frases con voz (en tico, desde 8 grabaciones).
 
@@ -121,6 +121,11 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - si por datos viejos un navegador aparece en los dos archivos, la tarea lo deja solo en el más reciente;
   - cada aviso lleva para quién es, y el service worker no muestra avisos de otro perfil.
 - Funciona en Android (Chrome, Firefox, Edge, Samsung Internet), en PC y Mac (Chrome, Edge, Firefox, Safari) y en iPhone/iPad desde iOS 16.4, solo con la app agregada a la pantalla de inicio.
+- **Para activarlos:**
+  1. Aarón: Perfil › «Claves de recordatorios» › «Generar claves».
+  2. Copia la clave privada en GitHub › **puente-box-data** › Settings › Secrets and variables › Actions como `VAPID_PRIVATE`. Es el único paso en GitHub.
+  3. En cada dispositivo aparece «🔔 ¿Activo los recordatorios?»: un toque en «Activar».
+- **Dónde corre la tarea:** en el repo de datos (`.github/workflows/recordatorios.yml`, copia en `tools/recordatorios-datos.yml`). Allí GitHub le da acceso con su token automático, así que no hace falta `DATA_TOKEN`. Como el repo es privado, la tarea no se desactiva por inactividad.
 
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 

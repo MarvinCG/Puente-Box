@@ -540,3 +540,6 @@ nav button{position:relative}
 @keyframes stkIn{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 @keyframes stkUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 @keyframes stkPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,138,0,.35)}50%{box-shadow:0 0 0 8px rgba(255,138,0,.12)}}
+
+/* ---------------- aviso de un toque para activar los recordatorios */
+.pbn{border:2px solid var(--co);background:var(--sky)}.pbn p{margin:0 0 6px}.pbn .btns{margin-top:6px}.pbn>.btn{width:auto}

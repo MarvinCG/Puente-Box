@@ -9,7 +9,7 @@ import { createServer } from 'node:http';
 import { createServer as createHttps } from 'node:https';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -77,7 +77,7 @@ const pushSrv = createHttps({ key: readFileSync(join(tmp, 'k.pem')), cert: readF
 await new Promise(r => setTimeout(r, 200));
 const run = env => new Promise(r => { const c = spawn(process.execPath, [join(ROOT, 'tools', 'push.mjs')], { env: Object.assign({}, process.env, { NODE_TLS_REJECT_UNAUTHORIZED: '0' }, env) }); let o = ''; c.stdout.on('data', x => o += x); c.stderr.on('data', x => o += x); c.on('close', code => r({ code, o })); });
 let r = await run({ DATA_TOKEN: '', VAPID_PRIVATE: '' });
-ok(r.code === 0 && r.o.includes('Faltan los secretos'), 'sin secretos, la tarea termina sin enviar nada');
+ok(r.code === 0 && r.o.includes('Falta el secreto VAPID_PRIVATE'), 'sin el secreto, la tarea termina sin enviar nada');
 r = await run({ DATA_TOKEN: 'TOK', VAPID_PRIVATE: jwk.d, DATA_API: 'http://127.0.0.1:8775', DATA_REPO: 'me/data' });
 const J = p => JSON.parse(Buffer.from(gh[p].content, 'base64').toString('utf8'));
 ok(r.code === 0 && pushes.length === 2, 'envía el aviso a cada dispositivo suscrito (' + r.o.trim() + ')');
@@ -87,8 +87,9 @@ ok(J('push/state.json').last > 0 && Object.values(J('push/state.json').sent.karo
 pushes = []; r = await run({ DATA_TOKEN: 'TOK', VAPID_PRIVATE: jwk.d, DATA_API: 'http://127.0.0.1:8775', DATA_REPO: 'me/data' });
 ok(pushes.length === 0, 'la siguiente hora ya no repite el aviso del día');
 ghSrv.close(); pushSrv.close();
-const wf = readFileSync(join(ROOT, '.github', 'workflows', 'recordatorios.yml'), 'utf8');
-ok(/cron: '7 \* \* \* \*'/.test(wf) && wf.includes('secrets.DATA_TOKEN') && wf.includes('secrets.VAPID_PRIVATE') && !/VAPID_PRIVATE: [A-Za-z0-9_-]{20,}/.test(wf), 'tarea programada cada hora; las claves solo en GitHub Secrets');
+const wf = readFileSync(join(ROOT, 'tools', 'recordatorios-datos.yml'), 'utf8');
+ok(/cron: '7 \* \* \* \*'/.test(wf) && wf.includes('github.token') && !wf.includes('secrets.DATA_TOKEN') && wf.includes('secrets.VAPID_PRIVATE') && !/VAPID_PRIVATE: [A-Za-z0-9_-]{20,}/.test(wf) && wf.includes('repository: MarvinCG/Puente-Box'), 'tarea cada hora en el repo de datos: sin DATA_TOKEN, la clave privada solo en Secrets');
+ok(!existsSync(join(ROOT, '.github', 'workflows', 'recordatorios.yml')), 'el repo de la app ya no tiene la tarea (no hay envíos dobles)');
 
 /* ---- D. service worker: muestra el aviso y abre la app */
 const L = {}, shown = []; let opened = null;

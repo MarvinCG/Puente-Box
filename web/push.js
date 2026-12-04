@@ -15,7 +15,7 @@ es: {
  ios: 'En iPhone o iPad: primero agrega la app a la pantalla de inicio (Safari › Compartir ⬆️ › «Añadir a pantalla de inicio») y ábrela desde ahí. Después activa los recordatorios.',
  nokey: 'Falta preparar las claves de los recordatorios (Aarón, en Perfil › «Claves de recordatorios»).', hour: 'Hora', pause: 'Pausar todos', paused: 'En pausa', saved: 'Guardado.', devs: 'Dispositivos con avisos: {n}', test: 'Esto es una prueba de Puente Box.',
  days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], o_learn: 'Aprendiendo {c}', o_teach: 'Enseñando {c}', c_pl: 'polaco', c_tico: 'español', last: 'Último envío programado: {t}', lastOld: '⚠️ La tarea de recordatorios no corre desde {t}. GitHub la desactiva tras 60 días sin actividad en el repo: entra a Actions › «Recordatorios» y actívala.', lastNever: 'La tarea de recordatorios todavía no ha corrido.',
- keyT: 'Claves de recordatorios', keySub: 'Se hace una sola vez. La clave pública se guarda en el repo de datos; la privada va SOLO en GitHub Secrets del repo de la app.', keyGen: 'Generar claves', keyHave: 'Claves listas (pública guardada).', keyPriv: 'Clave privada: cópiala ahora en GitHub › Puente-Box › Settings › Secrets and variables › Actions › «New repository secret», con el nombre VAPID_PRIVATE. No se vuelve a mostrar.', keyTok: 'Agrega también el secreto DATA_TOKEN con el mismo token del repo de datos.', copy: 'Copiar', copied: 'Copiado', keyRegen: 'Generar otras claves (habrá que activar los avisos de nuevo)'
+ keyT: 'Claves de recordatorios', keySub: 'Se hace una sola vez. La clave pública se guarda en el repo de datos; la privada va SOLO en GitHub Secrets del repo de datos.', bnT: '¿Activo los recordatorios en este dispositivo?', bnS: 'Un aviso al día a la hora que elijas, para tu racha y lo que te toque como tutor. Solo te llegan los tuyos. Los cambias en Perfil.', bnOn: 'Activar', bnNo: 'Ahora no', bnIos: 'Para recibir recordatorios en el iPhone o iPad, agrega Puente Box a la pantalla de inicio (Compartir › Agregar a inicio) y ábrela desde ahí.', keyGen: 'Generar claves', keyHave: 'Claves listas (pública guardada).', keyPriv: 'Clave privada: cópiala ahora en GitHub › puente-box-data › Settings › Secrets and variables › Actions › «New repository secret», con el nombre VAPID_PRIVATE. No se vuelve a mostrar. Es el único paso en GitHub.', keyTok: '', copy: 'Copiar', copied: 'Copiado', keyRegen: 'Generar otras claves (habrá que activar los avisos de nuevo)'
 },
 pl: {
  title: 'Przypomnienia', sub: 'Najwyżej jedno przypomnienie dziennie na kurs (wyzwania przychodzą osobno). Wybierz dni i godzinę; przychodzą w przybliżeniu (mogą się spóźnić kilka minut).',
@@ -23,7 +23,7 @@ pl: {
  ios: 'Na iPhonie lub iPadzie: najpierw dodaj aplikację do ekranu początkowego (Safari › Udostępnij ⬆️ › „Do ekranu początkowego”) i otwórz ją stamtąd. Potem włącz przypomnienia.',
  nokey: 'Klucze przypomnień nie są jeszcze przygotowane (Aaron, w Profil › „Klucze przypomnień”).', hour: 'Godzina', pause: 'Wstrzymaj wszystkie', paused: 'Wstrzymane', saved: 'Zapisano.', devs: 'Urządzenia z przypomnieniami: {n}', test: 'To jest test Puente Box.',
  days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], o_learn: 'Nauka: {c}', o_teach: 'Uczenie: {c}', c_pl: 'polski', c_tico: 'hiszpański', last: 'Ostatnie zaplanowane wysłanie: {t}', lastOld: '⚠️ Zadanie przypomnień nie działa od {t}. GitHub wyłącza je po 60 dniach bez aktywności w repozytorium: wejdź w Actions › „Recordatorios” i włącz je.', lastNever: 'Zadanie przypomnień jeszcze nie działało.',
- keyT: 'Klucze przypomnień', keySub: 'Robi się to raz. Klucz publiczny zapisuje się w repozytorium danych; prywatny trafia TYLKO do GitHub Secrets repozytorium aplikacji.', keyGen: 'Wygeneruj klucze', keyHave: 'Klucze gotowe (publiczny zapisany).', keyPriv: 'Klucz prywatny: skopiuj go teraz do GitHub › Puente-Box › Settings › Secrets and variables › Actions › „New repository secret” pod nazwą VAPID_PRIVATE. Nie pokaże się ponownie.', keyTok: 'Dodaj też sekret DATA_TOKEN z tym samym tokenem repozytorium danych.', copy: 'Kopiuj', copied: 'Skopiowano', keyRegen: 'Wygeneruj nowe klucze (trzeba będzie ponownie włączyć przypomnienia)'
+ keyT: 'Klucze przypomnień', keySub: 'Robi się to raz. Klucz publiczny zapisuje się w repozytorium danych; prywatny trafia TYLKO do GitHub Secrets repozytorium danych.', bnT: 'Włączyć przypomnienia na tym urządzeniu?', bnS: 'Jedno przypomnienie dziennie o wybranej godzinie: o serii i o tym, co masz do zrobienia jako nauczycielka. Dostajesz tylko swoje. Zmienisz to w Profilu.', bnOn: 'Włącz', bnNo: 'Nie teraz', bnIos: 'Aby dostawać przypomnienia na iPhonie lub iPadzie, dodaj Puente Box do ekranu początkowego (Udostępnij › Do ekranu początkowego) i otwieraj stamtąd.', keyGen: 'Wygeneruj klucze', keyHave: 'Klucze gotowe (publiczny zapisany).', keyPriv: 'Klucz prywatny: skopiuj go teraz do GitHub › puente-box-data › Settings › Secrets and variables › Actions › „New repository secret” pod nazwą VAPID_PRIVATE. Nie pokaże się ponownie. To jedyny krok na GitHubie.', keyTok: '', copy: 'Kopiuj', copied: 'Skopiowano', keyRegen: 'Wygeneruj nowe klucze (trzeba będzie ponownie włączyć przypomnienia)'
 }};
 const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p && typeof s === 'string') for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
 const PV = { data: null, vapid: undefined, state: null, msg: '', priv: '' };
@@ -73,7 +73,7 @@ function card() {
 function keyCard() {
   return `<div class="card"><h2>🔑 ${esc(t('keyT'))}</h2><p class="small">${esc(t('keySub'))}</p>
     ${PV.vapid ? `<p class="small">✅ ${esc(t('keyHave'))}</p>` : ''}
-    ${PV.priv ? `<div class="fb warn small"><p>${esc(t('keyPriv'))}</p><input class="field" readonly id="pvpriv" value="${esc(PV.priv)}"><button class="btn s sm mt" data-a="pcopy">${esc(t('copy'))}</button><p>${esc(t('keyTok'))}</p></div>` : ''}
+    ${PV.priv ? `<div class="fb warn small"><p>${esc(t('keyPriv'))}</p><input class="field" readonly id="pvpriv" value="${esc(PV.priv)}"><button class="btn s sm mt" data-a="pcopy">${esc(t('copy'))}</button></div>` : ''}
     <button class="btn s sm mt" data-a="pkeys" id="pkeys">${esc(PV.vapid ? t('keyRegen') : t('keyGen'))}</button></div>`;
 }
 const A = {
@@ -100,6 +100,7 @@ const A = {
     await PBSync.update('push/vapid.json', x => { x.v = 1; x.pub = pub; x.t = Date.now(); }, 'clave pública VAPID', { v: 1 });
     PV.vapid = pub; X.render();
   },
+  pask: () => { const L = X.L(); L.pushAsk = Date.now(); X.saveL(); X.render(); },
   pcopy: () => { const i = document.getElementById('pvpriv'); if (i) { navigator.clipboard.writeText(i.value).catch(() => {}); X.toast(t('copied')); } }
 };
 async function change(ev) {
@@ -127,9 +128,19 @@ async function leave(oldP) {
   } catch (e) { console.warn(e); }
   await stamp(null);
 }
+/* aviso de un toque en la pantalla principal: activar sin ir a Perfil (el permiso exige un toque de la persona) */
+function banner() {
+  if (!X || !X.me() || !PBSync.conf()) return '';
+  if (PV.data === null && !PV.loading) { PV.loading = true; load().finally(() => { PV.loading = false; }); return ''; }
+  const L = X.L(); if (L.pushAsk || !PV.vapid || !PV.data) return '';
+  if (PV.data.subs.some(s => s.dev === X.S().dev)) return '';
+  if (isIOS() && !standalone()) return `<div class="card pbn" id="pbn"><p><b>🔔 ${esc(t('bnT'))}</b></p><p class="small">📲 ${esc(t('bnIos'))}</p><button class="btn s sm" data-a="pask">${esc(t('bnNo'))}</button></div>`;
+  if (!supported() || Notification.permission === 'denied') return '';
+  return `<div class="card pbn" id="pbn"><p><b>🔔 ${esc(t('bnT'))}</b></p><p class="small">${esc(t('bnS'))}</p><div class="btns two"><button class="btn s sm" data-a="pask">${esc(t('bnNo'))}</button><button class="btn sm" data-a="pon" id="pbnon">${esc(t('bnOn'))}</button></div></div>`;
+}
 /* al quitar dispositivos de la lista, también dejan de recibir recordatorios */
 async function dropDevs(ids) {
   try { const d = await PBSync.readJSON(path()); if (!d || !(d.subs || []).some(s => ids.indexOf(s.dev) >= 0)) return; await save(x => { x.subs = (x.subs || []).filter(s => ids.indexOf(s.dev) < 0); }); } catch (e) { console.warn(e); }
 }
-window.Push = { init(ctx) { X = ctx; }, card, A, change, PV, dropDevs, stamp, leave, reload: () => { PV.data = null; } };
+window.Push = { init(ctx) { X = ctx; }, card, banner, A, change, PV, dropDevs, stamp, leave, reload: () => { PV.data = null; } };
 })();

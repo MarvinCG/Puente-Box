@@ -98,6 +98,29 @@ ok(!eps('karolina').includes(legacy), '«Salir» también lo quita de los avisos
 /* el envío real con estos archivos: cada aviso solo a su perfil */
 const both = dedupe({ aaron: J('push/aaron.json'), karolina: J('push/karolina.json') });
 ok(Object.keys(both).length === 0, 'al final, ningún navegador está en los dos perfiles');
+/* ---- D. activar con un toque desde la pantalla principal */
+const N = await browser('nuevo');
+await open(N.pg, 'aaron', null); await N.pg.waitForTimeout(600); await N.pg.evaluate(() => __pb.render()); await N.pg.waitForTimeout(300);
+ok(await N.pg.$('#pbn') !== null && /Activo los recordatorios/.test(await N.pg.textContent('#pbn')), 'el inicio ofrece activar los recordatorios en este dispositivo');
+await N.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; __pb.render(); }); await N.pg.waitForTimeout(150);
+ok(await N.pg.$('#main > #pbn') !== null, 'también arriba en la ruta');
+await N.pg.evaluate(() => { const L = Learn.lessons('pl').find(l => l.kind === 'learn'); Learn.startLesson('pl', L.id); __pb.render(); });
+ok(await N.pg.$('#pbn') === null, 'nunca dentro de una lección');
+await N.pg.evaluate(() => { Learn.LV.sess = null; __pb.render(); });
+await N.pg.click('#pbnon'); await N.pg.waitForTimeout(800);
+const epN = await N.pg.evaluate(() => localStorage.getItem('mock.sub'));
+ok(epN && eps('aaron').includes(epN) && !eps('karolina').includes(epN), 'un toque en «Activar»: suscrito como Aarón, con los horarios por defecto');
+ok(await N.pg.$('#pbn') === null, 'y el aviso desaparece');
+const tm = (J('push/aaron.json') || {}).times || {};
+ok(tm['learn:pl'] && tm['learn:pl'].on && tm['teach:tico'] && tm['teach:tico'].on, 'quedan activos los dos modos de Aarón (aprender polaco y enseñar tico)');
+const M = await browser('otro');
+await open(M.pg, 'karolina', null); await M.pg.waitForTimeout(600); await M.pg.evaluate(() => __pb.render()); await M.pg.waitForTimeout(300);
+ok(/Włączyć przypomnienia/.test(await M.pg.textContent('#pbn')), 'Karolina lo ve en polaco');
+await M.pg.click('[data-a="pask"]');
+ok(await M.pg.$('#pbn') === null && await M.pg.evaluate(() => !!__pb.L().pushAsk), '«Nie teraz» lo oculta en este dispositivo (sigue en Perfil)');
+const I = await br.newContext({ viewport: { width: 820, height: 1180 }, serviceWorkers: 'block', userAgent: 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' }); await fake(I);
+const ip = await I.newPage(); await ip.goto('http://localhost:8785/?i#' + code('aaron')); await ip.waitForTimeout(1500); await ip.evaluate(() => __pb.render()); await ip.waitForTimeout(300);
+ok(/pantalla de inicio/.test(await ip.textContent('#pbn').catch(() => '')) && await ip.$('#pbnon') === null, 'en el iPad desde Safari explica cómo instalarla, sin pedir permiso');
 await br.close(); srv.kill();
 console.log(errs.length ? '\n' + errs.length + ' fallas:\n' + errs.join('\n') : '\nTodo bien.');
 process.exit(errs.length ? 1 : 0);
