@@ -60,6 +60,7 @@ async function device(name, p, mode, vp, sw) {
   pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|play\(\)|NotSupportedError|no supported source/i.test(m.text())) errs.push(name + ' consola: ' + m.text()); });
   await pg.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.__played = (window.__played || []).concat(this.src.slice(0, 60)); return Promise.resolve(); }; });
   await pg.goto(B + '#' + code(p)); await pg.waitForTimeout(900);
+  await pg.evaluate(() => { __pb.L().wmode = { pl: 'type', tico: 'type' }; __pb.saveL && __pb.saveL(); });   /* F2 prueba los 6 tipos originales (con teclado); el modo sin teclado se prueba en F10 */
   if (mode) { await pg.click(`[data-a="pick"][data-v="${mode}"]`); await pg.waitForTimeout(150); }
   return { ctx, pg };
 }
@@ -68,14 +69,15 @@ const txt = pg => pg.evaluate(() => document.getElementById('app').textContent);
 /* responde el paso actual por la interfaz (toques y teclado), con la respuesta correcta o una mal */
 async function uiStep(pg, wrong) {
   const st = await pg.evaluate(() => { const s = Learn.LV.sess; if (!s) return null; if (s.end) return { end: 1 }; if (s.kind === 'cards') return { cards: 1, shown: s.shown }; if (s.kind === 'dialog') return { dialog: 1 };
-    const e = s.steps[s.i]; return { type: e.type, ans: e.ans, opts: e.opts || null, toks: e.toks || null, fb: !!s.fb }; });
+    const e = s.steps[s.i]; return { type: e.type, ans: e.ans, opts: e.opts || null, toks: e.toks || null, blanks: e.blanks ? e.blanks.slice(e.got.length) : null, fb: !!s.fb }; });
   if (!st) return 'none';
   if (st.end) { await pg.click('#lend'); return 'end'; }
   if (st.cards) { if (!st.shown) await pg.click('#lshow'); else await pg.click('[data-a="lgrade"][data-g="1"]'); return 'card'; }
   if (st.dialog) { await pg.click('#ldstep'); return 'dl'; }
   if (st.fb || st.type === 'intro') { await pg.click('#lnext'); return 'next'; }
   if (st.opts) { const i = wrong ? st.opts.findIndex(o => o !== st.ans) : st.opts.indexOf(st.ans); await pg.click(`[data-a="lpick"][data-i="${i}"]`); return st.type; }
-  if (st.type === 'build') {
+  if (st.blanks) { for (const b of st.blanks) { const i = wrong ? b.opts.findIndex(o => o !== b.a) : b.opts.indexOf(b.a); await pg.click(`[data-a="llet"][data-i="${i}"]`); } return st.type; }
+  if (st.type === 'build' || st.type === 'dictb') {
     const want = wrong ? [st.toks[0]] : st.ans.split(/\s+\/\s+/)[0].split(/\s+/), used = {};
     for (const w of want) { const i = st.toks.findIndex((x, j) => x === w && !used[j]); used[i] = 1; await pg.click(`[data-a="ltok"][data-i="${i}"]`); }
     await pg.click('#lcheck'); return 'build';

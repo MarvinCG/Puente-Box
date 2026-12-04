@@ -464,7 +464,7 @@ nav button{position:relative}
 .cdot{width:8px;height:8px;border-radius:50%;background:var(--pc);display:block}
 .cdot.k-busy{background:repeating-linear-gradient(45deg,var(--pc) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1.5px var(--pc)}
 .cday.on .cdot{box-shadow:0 0 0 1.5px #fff}
-.cmore{font-size:10px;font-style:normal;line-height:8px}
+.cmore{font-size:10px;font-style:normal;line-height:8px}.cmore::after{content:attr(data-n)}
 .cevs{display:grid;gap:8px}
 .cev{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:10px 10px 10px 0;overflow:hidden}
 .cbar{width:5px;align-self:stretch;background:var(--pc);border-radius:0 4px 4px 0;flex:none}
@@ -484,3 +484,14 @@ nav button{position:relative}
 .chead h2{text-transform:none;letter-spacing:0;font-size:19px;color:var(--ink)}
 :root[data-theme=dark] .cp-es{--pc:#8fb0ff}:root[data-theme=dark] .cp-pl{--pc:#ff8fa0}:root[data-theme=dark] .cday.on{background:#2a54c7}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cp-es{--pc:#8fb0ff}:root:not([data-theme=light]) .cp-pl{--pc:#ff8fa0}:root:not([data-theme=light]) .cday.on{background:#2a54c7}}
+
+/* ---------------- escribir sin teclado polaco: completar, elegir letras, fila de letras especiales */
+.fillph{margin-top:8px;color:var(--co)}
+.lphr{font-size:26px;font-weight:800;text-align:center;line-height:1.6;margin:8px 0 14px;word-break:break-word}
+.lb{display:inline-block;min-width:.9em;padding:0 1px;margin:0;border-bottom:3px solid var(--line);color:var(--co);text-align:center}
+.lb.cur{border-color:var(--co);background:var(--sky);border-radius:6px 6px 0 0}
+.lb.fill{border-color:var(--ok,#1a8a5a)}.lb.bad{border-color:var(--bad,#c62828);color:var(--bad,#c62828);text-decoration:line-through}
+.lopts .tok{min-width:58px;font-size:22px;font-weight:800}
+.kbar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
+.kch{min-width:42px;min-height:42px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:19px;font-weight:700;color:inherit;box-shadow:0 2px 0 var(--line)}
+.kch.kh{font-size:15px;padding:0 12px}

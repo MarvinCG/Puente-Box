@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "icons": "python3 icon.py",
-    "test": "node test_f0.mjs && node test_f1.mjs && python3 test_f1.py && node test_f2.mjs && node test_f3.mjs && node test_f4.mjs && node test_f5.mjs && node test_f6.mjs && node test_f7.mjs && node test_f8.mjs && node test_f9.mjs",
+    "test": "node test_f0.mjs && node test_f1.mjs && python3 test_f1.py && node test_f2.mjs && node test_f3.mjs && node test_f4.mjs && node test_f5.mjs && node test_f6.mjs && node test_f7.mjs && node test_f8.mjs && node test_f9.mjs && node test_f10.mjs",
     "contenido": "python3 import_content.py ../../marvincg/polski-box ../../marvincg/tico-box && python3 prep.py"
   },
   "devDependencies": {

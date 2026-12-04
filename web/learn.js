@@ -22,7 +22,7 @@ es: {
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
  goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
- qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…',
+ qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…', qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
  right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
  sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', sumNew_1: '{n} nueva', perfect: '¡Perfecta, sin errores!',
  rvTitle: 'Repaso espaciado', rvDue: '{n} para repasar hoy', rvNone: 'Nada pendiente hoy. ¡Al día!', rvStart: 'Repasar ahora', rvShow: 'Mostrar respuesta', rvAgain: 'Otra vez', rvGood: 'Bien', rvEasy: 'Fácil',
@@ -48,7 +48,7 @@ pl: {
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
  goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
- qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…',
+ qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…', qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
  right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
  sumTitle: 'Lekcja skończona!', sumRev: 'Powtórka skończona!', sumDl: 'Dialog skończony!', sumXp: '+{x} XP', sumAcc: '{p}% dobrych odpowiedzi', sumNew: 'nowe: {n}', perfect: 'Idealnie, bez błędów!',
  rvTitle: 'Powtórki', rvDue: '{n} do powtórki dzisiaj', rvNone: 'Na dziś nic. Jesteś na bieżąco!', rvStart: 'Powtarzaj teraz', rvShow: 'Pokaż odpowiedź', rvAgain: 'Jeszcze raz', rvGood: 'Dobrze', rvEasy: 'Łatwe',
@@ -280,12 +280,108 @@ function where(c) {
 const norm = s => String(s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[¡!¿?.,;:…"«»„”“()\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
 const fold = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 const alts = tx => String(tx).split(/\s+\/\s+/).map(x => x.trim()).filter(Boolean);
-function checkText(input, tx) {
+function checkText(input, tx, c) {
   const n = norm(input); if (!n) return 0;
   for (const a of alts(tx)) { if (norm(a) === n) return 2; }
   for (const a of alts(tx)) { if (fold(a) === fold(input)) return 1; }   // bien, pero con acentos o letras polacas distintas
+  if (c && soundsLike(c, input, tx)) return 3;   // escrito como suena
   return 0;
 }
+
+/* ------------------------------------------------------------ escribir sin teclado polaco
+   Modo por dispositivo (L.wmode[curso]): 'easy' = sin teclado (completar, elegir letras, armar con fichas),
+   'type' = con teclado y ayudas (fila de letras especiales, pista, se acepta por cómo suena). */
+const wmode = c => ((X.L().wmode || {})[c]) || 'easy';
+/* letras que se confunden: para elegir la buena y para los distractores */
+const CONF = {
+  pl: { 'ą': ['a', 'ę', 'om'], 'ę': ['e', 'ą', 'en'], 'ó': ['u', 'o'], 'u': ['ó'], 'ł': ['l', 'w'], 'l': ['ł'], 'ś': ['s', 'sz'], 'ć': ['c', 'cz'], 'ń': ['n'], 'ź': ['ż', 'z'], 'ż': ['rz', 'ź', 'z'],
+    'rz': ['ż', 'sz'], 'sz': ['ś', 'rz'], 'cz': ['ć', 'c'], 'ch': ['h'], 'h': ['ch'], 'e': ['ę'], 'a': ['ą'], 'o': ['ó'], 'z': ['ż', 's'], 's': ['ś', 'sz'], 'c': ['ć', 'cz'], 'n': ['ń'], 'i': ['y'], 'y': ['i'] },
+  es: { 'á': ['a'], 'é': ['e'], 'í': ['i'], 'ó': ['o'], 'ú': ['u'], 'ñ': ['n'], 'll': ['y'], 'y': ['ll', 'i'], 'b': ['v'], 'v': ['b'], 'c': ['s', 'z'], 's': ['c', 'z'], 'z': ['s', 'c'], 'g': ['j'], 'j': ['g'], 'qu': ['k', 'c'] }
+};
+const SPECIAL = { pl: 'ą ć ę ł ń ó ś ź ż'.split(' '), es: 'á é í ó ú ü ñ ¿ ¡'.split(' ') };
+const cl = c => c === 'pl' ? 'pl' : 'es';
+const capAs = (src, v) => src && src[0] !== src[0].toLowerCase() ? v.charAt(0).toUpperCase() + v.slice(1) : v;
+/** la frase con 2 o 3 huecos en las letras difíciles; cada hueco con 2-3 opciones */
+function lettersQ(c, tx) {
+  const s = alts(tx)[0], conf = CONF[cl(c)], cands = [];
+  for (let i = 0; i < s.length;) {
+    const two = s.slice(i, i + 2).toLowerCase(), one = s[i].toLowerCase();
+    if (conf[two]) { cands.push([i, 2, two]); i += 2; } else if (conf[one]) { cands.push([i, 1, one]); i++; } else i++;
+  }
+  const hard = x => /[^a-z]/.test(x[2]) || x[1] === 2;
+  let ch = shuffle(cands.filter(hard)).slice(0, 3);
+  if (ch.length < 2) ch = ch.concat(shuffle(cands.filter(x => !hard(x))).slice(0, 2 - ch.length));
+  ch.sort((a, b) => a[0] - b[0]);
+  const segs = [], blanks = []; let p = 0;
+  ch.forEach(([i, n, key]) => {
+    segs.push(s.slice(p, i)); const orig = s.slice(i, i + n);
+    const opts = [orig].concat(conf[key].map(v => capAs(orig, v))).filter((v, j, a) => a.indexOf(v) === j).slice(0, 3);
+    blanks.push({ a: orig, opts: shuffle(opts) }); p = i + n;
+  });
+  segs.push(s.slice(p));
+  return { segs, blanks, got: [] };
+}
+/** variantes mal escritas (para elegir la buena): quitar o cambiar letras difíciles */
+function misspell(c, w, n) {
+  const conf = CONF[cl(c)], out = new Set(), plain = w.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L');
+  if (plain !== w) out.add(plain);
+  for (let tries = 0; tries < 40 && out.size < n; tries++) {
+    const q = lettersQ(c, w); if (!q.blanks.length) break;
+    let v = q.segs[0]; q.blanks.forEach((b, i) => { const alt = b.opts.filter(o => o !== b.a); v += (alt.length && Math.random() < 0.7 ? alt[Math.floor(Math.random() * alt.length)] : b.a) + q.segs[i + 1]; });
+    if (v !== w) out.add(v);
+  }
+  return [...out].slice(0, n);
+}
+/** «Completa la frase»: una palabra en blanco (de preferencia con letras difíciles) y 4 opciones */
+function fillEx(c, k) {
+  const it = item(c, k), s = alts(it.tx)[0], ws = s.split(/\s+/), clean = w => w.replace(/[^\p{L}'-]/gu, '');
+  const idx = ws.map((w, i) => [clean(w), i]).filter(([w]) => w.length >= 2);
+  if (!idx.length) return null;
+  const score = w => (/[ąćęłńóśźżáéíóúñ]/i.test(w) ? 100 : 0) + w.length;   /* primero las palabras con letras difíciles, luego las largas */
+  idx.sort((a, b) => score(b[0]) - score(a[0]));
+  const [w, i] = idx[Math.floor(Math.random() * Math.min(2, idx.length))];
+  const show = ws.map((x, j) => j === i ? x.replace(w, '＿＿＿') : x).join(' ');
+  const L0 = liveIdx(c), pool = shuffle(L0.all.slice(0, 400)).flatMap(x => (item(c, x) || { tx: '' }).tx.split(/\s+/).map(clean)).filter(x => x.length >= 2 && x.toLowerCase() !== w.toLowerCase() && Math.abs(x.length - w.length) <= 3);
+  const opts = [w].concat(misspell(c, w, 1));
+  for (const x of pool) { if (opts.length >= 4) break; const y = capAs(w, x.toLowerCase()); if (opts.indexOf(y) < 0) opts.push(y); }   /* misma mayúscula que la respuesta: que no se delate sola */
+  return { type: 'fill', k, ans: w, show, opts: shuffle(opts) };
+}
+/* comparar por cómo suena (para quien escribe el polaco como lo oye, con letras del español) */
+const VOW = '[aeiouyąęó]';
+function plKey(s) {
+  let x = String(s || '').toLowerCase().replace(/[^\p{L}\s]/gu, ' ').replace(/ę(?=\s|$)/g, 'e').replace(/\s+/g, '');
+  [[/y/g, 'i'], [new RegExp('dzi(?=' + VOW + ')', 'g'), 'y'], [/dż|dź/g, 'y'], [/dzi/g, 'yi'], [new RegExp('(?:zi|si)(?=' + VOW + ')', 'g'), 's'], [/rz|ż|ź|sz|ś/g, 's'], [new RegExp('ci(?=' + VOW + ')', 'g'), 'C'], [/cz|ć/g, 'C'],
+   [/ch|h/g, 'X'], [new RegExp('ni(?=' + VOW + ')', 'g'), 'ñ'], [/ń/g, 'ñ'], [/c/g, 'ts'], [/ą/g, 'on'], [/ę/g, 'en'], [/ó/g, 'u'], [/ł/g, 'u'], [/[wv]/g, 'b'], [/j/g, 'y'], [/z/g, 's']].forEach(([a, b]) => { x = x.replace(a, b); });
+  return x.replace(/(.)\1+/g, '$1');
+}
+function esKey(s) {
+  let x = String(s || '').toLowerCase().replace(/ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'ñ').replace(/[^\p{L}\s]/gu, ' ').replace(/\s+/g, '');
+  [[/sh|zh/g, 's'], [/tch|ch/g, 'C'], [/ll/g, 'y'], [/dy(?=[aeiou])/g, 'y'], [/(?:ny|ni)(?=[aeiou])/g, 'ñ'], [/qu(?=[ei])/g, 'k'], [/c(?=[ei])/g, 's'], [/c/g, 'k'], [/g(?=[ei])/g, 'X'], [/j/g, 'X'],
+   [/h/g, ''], [/x/g, 'ks'], [/w/g, 'u'], [/v/g, 'b'], [/z/g, 's'], [/y(?=[aeiou])/g, 'Y'], [/y/g, 'i'], [/Y/g, 'y']].forEach(([a, b]) => { x = x.replace(a, b); });
+  return x.replace(/(.)\1+/g, '$1');
+}
+function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const tmp = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = tmp; } } return d[b.length]; }
+function soundsLike(c, input, tx) {
+  const ins = c === 'pl' ? [plKey(input), esKey(input)] : [esKey(input)];
+  return alts(tx).some(a => { const k = c === 'pl' ? plKey(a) : esKey(a), tol = k.length >= 12 ? 2 : k.length >= 6 ? 1 : 0; return ins.some(x => x && lev(x, k) <= tol); });
+}
+/* fila de letras especiales + pista (modo con teclado) */
+function typeBar(c, id, hintAct) {
+  return `<div class="kbar" role="group" aria-label="${esc(t('kbar'))}">${SPECIAL[cl(c)].map(ch => `<button class="kch" data-a="lkey" data-t="${id}" data-v="${ch}" aria-label="${esc(t('kins', { l: ch }))}">${ch}</button>`).join('')}${hintAct ? `<button class="kch kh" data-a="${hintAct}" data-t="${id}">💡 ${esc(t('hint'))}</button>` : ''}</div>`;
+}
+/** la pista: lo bien escrito hasta el primer error, más la letra siguiente */
+function hintFor(input, tx) {
+  const a = alts(tx)[0], v = String(input || ''); let i = 0;
+  while (i < v.length && i < a.length && fold(v[i]) === fold(a[i]) && (v[i].toLowerCase() === a[i].toLowerCase() || !/[^\x00-\x7f]/.test(a[i]))) i++;
+  return a.slice(0, Math.min(a.length, i + 1));
+}
+/* huecos de letras: pintar y elegir */
+function lettersHTML(e, fb, pre) {
+  const n = e.got.length, ph = e.segs.map((sg, i) => esc(sg) + (i < e.blanks.length ? `<span class="lb${i < n ? ' fill' : i === n && !fb ? ' cur' : ''}${fb && i < n && e.got[i] !== e.blanks[i].a ? ' bad' : ''}">${i < n ? esc(e.got[i]) : '＿'}</span>` : '')).join('');
+  const b = e.blanks[n];
+  return `<div class="lphr" aria-live="polite">${ph}</div>${!fb && b ? `<div class="toks lopts">${b.opts.map((o, i) => `<button class="tok" data-a="${pre}let" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : ''}${!fb && n ? `<button class="btn g sm" data-a="${pre}letun">↩︎ ${esc(t('undo'))}</button>` : ''}`;
+}
+const lettersAns = e => e.segs.map((sg, i) => sg + (i < e.got.length ? e.got[i] : '')).join('');
 /* frases visibles, agrupadas por unidad (se recalcula solo si cambia lo oculto o el curso) */
 const LVM = {};
 function liveIdx(c) {
@@ -313,7 +409,13 @@ function exercise(c, k, round) {
   if (buildable(it.tx)) kinds.push('build', 'build');
   if (it.tx.split(/\s+/).length <= 4) kinds.push('write');
   if (au && it.tx.split(/\s+/).length <= 6) kinds.push('dict');
-  const type = kinds[Math.floor(Math.random() * kinds.length)];
+  let type = kinds[Math.floor(Math.random() * kinds.length)];
+  if (wmode(c) === 'easy' && type === 'write') { const f = it.tx.split(/\s+/).length >= 2 && fillEx(c, k); if (f) return f; const q = lettersQ(c, it.tx); if (q.blanks.length) return Object.assign({ type: 'letters', k, ans: alts(it.tx)[0] }, q); type = 'say'; }
+  if (wmode(c) === 'easy' && type === 'dict') {
+    if (buildable(it.tx)) { const toks = alts(it.tx)[0].split(/\s+/); return { type: 'dictb', k, ans: it.tx, toks: shuffle(toks), pick: [] }; }
+    const q = lettersQ(c, it.tx); if (q.blanks.length) return Object.assign({ type: 'dictl', k, ans: alts(it.tx)[0] }, q);
+    return { type: 'listen', k, ans: gloss(c, it), opts: distract(c, k, x => gloss(c, x), 3) };
+  }
   if (type === 'say') return { type, k, ans: it.tx, opts: distract(c, k, tx, 3) };
   if (type === 'build') { const toks = alts(it.tx)[0].split(/\s+/); const extra = distract(c, k, x => (x.tx.split(/\s+/)[0] || ''), 2).filter(w => toks.indexOf(w) < 0).slice(0, 2); return { type, k, ans: it.tx, toks: shuffle(toks.concat(extra)), pick: [] }; }
   return { type, k, ans: it.tx };
@@ -354,11 +456,11 @@ function cur() { const s = LV.sess; return s && s.steps ? s.steps[s.i] : null; }
 function answer(v) {
   const s = LV.sess, e = cur(); if (!s || !e || s.fb) return;
   let r = 0;
-  if (e.type === 'mean' || e.type === 'listen' || e.type === 'say') r = v === e.ans ? 2 : 0;
-  else r = checkText(v, e.ans);
-  s.tot++; s.fb = { ok: r > 0, acc: r === 1, v };
-  if (r > 0) { if (!s.miss[e.k + e.type]) { s.ok++; s.xp += XP.ok; addXP(XP.ok); } logToday().v++; s.res[e.k] = s.res[e.k] == null ? true : s.res[e.k]; }
-  else { s.res[e.k] = false; const m = s.miss[e.k + e.type] = (s.miss[e.k + e.type] || 0) + 1; if (m <= 2) s.steps.push(Object.assign({}, e, { pick: [] })); logToday().v++; }
+  if (e.type === 'mean' || e.type === 'listen' || e.type === 'say' || e.type === 'fill') r = v === e.ans ? 2 : 0;
+  else r = checkText(v, e.ans, s.c);
+  s.tot++; s.fb = { ok: r > 0, acc: r === 1, phon: r === 3, v };
+  if (r > 0) { if (!s.miss[e.k + e.type] && !e.hint) { s.ok++; s.xp += XP.ok; addXP(XP.ok); } logToday().v++; s.res[e.k] = s.res[e.k] == null ? true : s.res[e.k]; }
+  else { s.res[e.k] = false; const m = s.miss[e.k + e.type] = (s.miss[e.k + e.type] || 0) + 1; if (m <= 2) s.steps.push(Object.assign({}, e, { pick: [], pickI: [], used: {}, got: [], draft: '', hint: false, opts: e.opts && shuffle(e.opts.slice()), toks: e.toks && shuffle(e.toks.slice()) }));   /* vuelve al final como nuevo: todas las fichas libres */ logToday().v++; }
   X.saveQuiet(); X.render(); after();
 }
 function nextStep() {
@@ -414,7 +516,7 @@ function after() {
   const s = LV.sess; if (!s || s.end) return;
   setTimeout(() => {
     if (LV.sess !== s) return;
-    if (s.steps) { const e = cur(); if (!e) return; if (!s.fb && (e.type === 'listen' || e.type === 'dict' || e.type === 'intro' || e.type === 'mean')) play(s.c, e.k);
+    if (s.steps) { const e = cur(); if (!e) return; if (!s.fb && (e.type === 'listen' || e.type === 'dict' || e.type === 'dictb' || e.type === 'dictl' || e.type === 'intro' || e.type === 'mean')) play(s.c, e.k);
       const inp = $('#ans'); if (inp) inp.focus(); }
     else if (s.kind === 'cards') play(s.c, s.ks[s.i]);
     else if (s.kind === 'dialog') { const ln = s.lines[s.i]; if (ln && ME_SPK[s.c].indexOf(ln.w) < 0) play(s.c, ln.k); }
@@ -517,6 +619,7 @@ function settingsHTML(c) {
   const asks = (tutorFiles(c).asks || []).filter(q => q.by === X.me().id || !q.by);
   return `<div class="card"><h2>⚙️ ${esc(t('settings'))}</h2>
     <div class="srow"><div class="l">${esc(t('goalSet'))}</div><div class="seg">${GOALS.map(n => `<button class="${g === n ? 'on' : ''}" data-a="lgoal" data-v="${n}">${n}</button>`).join('')}</div></div>
+    <div class="srow"><div class="l">✍️ ${esc(t('wSet'))}</div><div class="seg">${[['easy', t('wEasy')], ['type', t('wType')]].map(([k, l]) => `<button class="${wmode(c) === k ? 'on' : ''}" data-a="lwmode" data-v="${k}" aria-pressed="${wmode(c) === k}">${esc(l)}</button>`).join('')}</div></div><p class="small">${esc(t('wSub'))}</p>
     <div class="srow"><div class="l">🎄 ${esc(t('xmSet'))}</div><div class="seg">${[['auto', t('xmAuto')], ['on', t('xmOn')], ['off', t('xmOff')]].map(([k, l]) => `<button class="${xm === k ? 'on' : ''}" data-a="lxmset" data-v="${k}">${esc(l)}</button>`).join('')}</div></div>
     <div class="srow"><div class="l">🔥 ${esc(t('streakN', { n: s }))}</div><div class="small">🛡️ ${esc(t('frz', { n: f.n || 0 }))}</div></div><p class="small">${esc(t('frzSub'))}</p>
     <div class="srow"><div class="l">📥 ${esc(t('dlAll'))}</div><button class="btn s sm" style="width:auto" data-a="ldl" id="ldl">${esc(LV.dling ? t('dlOn') : t('dlAll'))}</button></div>
@@ -594,17 +697,18 @@ function sessHTML() {
       <p class="small">${esc(t('introTip'))}</p><button class="btn mt" data-a="lnext" id="lnext">${esc(t('gotIt'))}</button>`;
     return top + `<div class="lx">${body}</div>`;
   }
-  const q = { mean: 'qMean', listen: 'qListen', say: 'qSay', write: 'qWrite', dict: 'qDict', build: 'qBuild' }[e.type];
+  const q = { mean: 'qMean', listen: 'qListen', say: 'qSay', write: 'qWrite', dict: 'qDict', build: 'qBuild', fill: 'qFill', letters: 'qLetters', dictb: 'qDictB', dictl: 'qDictL' }[e.type];
   let prompt = '';
   if (e.type === 'mean') prompt = `${pic(c, it, 'bigpic')}<div class="wtx" lang="${K.target}">${esc(it.tx)}</div>${hasAudio(c, e.k) ? playBtns(c, e.k) : ''}`;
-  else if (e.type === 'listen' || e.type === 'dict') prompt = `<button class="bigplay" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" aria-label="${esc(t('listen'))}">🔊</button><button class="btn g sm" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" data-slow="1">🐢 ${esc(t('slow'))}</button>`;
-  else prompt = `${pic(c, it, 'bigpic')}<div class="wtx">${esc(gloss(c, it))}</div>${gloss2(c, it) ? `<div class="small">${esc(gloss2(c, it))}</div>` : ''}`;
+  else if (e.type === 'listen' || e.type === 'dict' || e.type === 'dictb' || e.type === 'dictl') prompt = `<button class="bigplay" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" aria-label="${esc(t('listen'))}">🔊</button><button class="btn g sm" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" data-slow="1">🐢 ${esc(t('slow'))}</button>`;
+  else prompt = `${pic(c, it, 'bigpic')}<div class="wtx">${esc(gloss(c, it))}</div>${gloss2(c, it) ? `<div class="small">${esc(gloss2(c, it))}</div>` : ''}${e.type === 'fill' ? `<div class="wtx fillph" lang="${K.target}">${esc(e.show)}</div>` : ''}`;
   let ctl = '';
   if (e.opts) ctl = `<div class="opts">${e.opts.map((o, i) => `<button class="opt${fb ? (o === e.ans ? ' ok' : o === fb.v ? ' bad' : '') : ''}" data-a="lpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
-  else if (e.type === 'build') ctl = `<div class="built" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
+  else if (e.type === 'letters' || e.type === 'dictl') ctl = lettersHTML(e, fb, 'l');
+  else if (e.type === 'build' || e.type === 'dictb') ctl = `<div class="built" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
       <div class="toks">${e.toks.map((w, i) => `<button class="tok" data-a="ltok" data-i="${i}" ${fb || e.used && e.used[i] ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="lbuild" id="lcheck">${esc(t('check'))}</button>`}`;
-  else ctl = `<input class="field" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
-  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
+  else ctl = `<input class="field" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : typeBar(c, 'ans', 'lhint')}${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
+  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.phon ? t('phon') : fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || fb.phon || e.type === 'fill' || e.type === 'letters' || e.type === 'dictl' || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
   return top + `<div class="lx"><h3>${esc(t(q))}</h3><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
 }
 
@@ -688,6 +792,11 @@ const A = {
   ltok: d => { const e = cur(); if (!e || LV.sess.fb) return; e.used = e.used || {}; const i = Number(d.i); if (e.used[i]) return; e.used[i] = true; e.pick.push(e.toks[i]); e.pickI = (e.pickI || []).concat(i); X.render(); },
   ltokun: d => { const e = cur(); if (!e || LV.sess.fb) return; const i = Number(d.i); const ti = e.pickI[i]; e.pick.splice(i, 1); e.pickI.splice(i, 1); delete e.used[ti]; X.render(); },
   lbuild: () => { const e = cur(); if (e && e.pick.length) answer(e.pick.join(' ')); },
+  llet: d => { const e = cur(); if (!e || !e.blanks || LV.sess.fb) return; const b = e.blanks[e.got.length]; if (!b) return; e.got.push(b.opts[Number(d.i)]); if (e.got.length === e.blanks.length) answer(lettersAns(e)); else X.render(); },
+  lletun: () => { const e = cur(); if (!e || !e.got || LV.sess.fb) return; e.got.pop(); X.render(); },
+  lkey: d => { const i = document.getElementById(d.t); if (!i || i.disabled) return; const a = i.selectionStart == null ? i.value.length : i.selectionStart, b = i.selectionEnd == null ? a : i.selectionEnd; i.value = i.value.slice(0, a) + d.v + i.value.slice(b); i.focus(); try { i.setSelectionRange(a + d.v.length, a + d.v.length); } catch (x) {} i.dispatchEvent(new Event('input', { bubbles: true })); },
+  lhint: d => { const e = cur(), i = document.getElementById(d.t || 'ans'); if (!e || !i || LV.sess.fb) return; e.hint = true; i.value = hintFor(i.value, e.ans); e.draft = i.value; i.focus(); },
+  lwmode: d => { const L = X.L(); L.wmode = L.wmode || {}; L.wmode[LV.c || 'pl'] = d.v === 'type' ? 'type' : 'easy'; X.saveL(); X.render(); },
   lnext: () => nextStep(),
   lshow: () => { LV.sess.shown = true; X.render(); },
   lgrade: d => cardStep(Number(d.g)),
@@ -760,6 +869,7 @@ function autoplay(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
+  wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
   reset() { LV.sess = null; LV.sheet = null; LV.tab = 'path'; LV.q = ''; LV.fq = ''; LV.wn = 40; LV.wf = 'all'; }
 };

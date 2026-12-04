@@ -12,13 +12,13 @@ const LT = {
 es: {
  games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
  g_mem: 'Emparejar', g_listen: 'Escucha y elige', g_blitz: 'Contrarreloj', g_order: 'Ordena la frase', g_reg_pl: '¿Formal o informal?', g_reg_tico: '¿Se lo dirías a la suegra?', g_spell: 'Deletrear', g_dict: 'Dictado', g_trad_pl: 'Polaco ↔ español', g_trad_tico: 'Tico ↔ neutro', g_uvt: '¿Usted, vos o tú?', g_cloze: 'Completa el diálogo', g_dir: 'Direcciones a la tica',
- d_mem: 'Une cada frase con su significado.', d_listen: 'Escucha y elige qué significa.', d_blitz: '60 segundos: todas las que puedas.', d_order: 'Toca las palabras en orden.', d_reg: 'Elige el registro de cada frase.', d_spell: 'Escribe la frase letra por letra.', d_dict: 'Escucha y escribe.', d_trad: 'Traduce en los dos sentidos.', d_uvt: 'Elige el tratamiento que va.', d_cloze: 'Elige la palabra que falta.', d_dir: '¿Qué te están indicando?',
+ d_mem: 'Une cada frase con su significado.', d_listen: 'Escucha y elige qué significa.', d_blitz: '60 segundos: todas las que puedas.', d_order: 'Toca las palabras en orden.', d_reg: 'Elige el registro de cada frase.', d_spell: 'Escribe la frase letra por letra.', d_dict: 'Escucha y escribe.', d_spell_e: 'Elige las letras que faltan.', d_dict_e: 'Escucha y arma la frase.', d_trad: 'Traduce en los dos sentidos.', d_uvt: 'Elige el tratamiento que va.', d_cloze: 'Elige la palabra que falta.', d_dir: '¿Qué te están indicando?',
  r_F: 'formal', r_N: 'neutral', r_I: 'informal', r_C: 'coloquial', typeHere: 'Escribe aquí…', unitGame: 'Juego de la unidad'
 },
 pl: {
  games: 'Gry', play: 'Graj', needVoice: 'Brakuje nagrań', time: '{s} s', score: 'punkty: {n}', done: 'Koniec gry!', again: 'Jeszcze raz', close: 'Zamknij', cont: 'Dalej', check: 'Sprawdź', next: 'Dalej', right: 'Dobrze!', wrong: 'Poprawnie: {a}', pairs: 'Pary: {n} z {m}', moves: 'próby: {n}',
  g_mem: 'Dopasuj pary', g_listen: 'Posłuchaj i wybierz', g_blitz: 'Na czas', g_order: 'Ułóż zdanie', g_reg_pl: 'Formalnie czy nieformalnie?', g_reg_tico: 'Powiedział(a)byś to teściowej?', g_spell: 'Literuj', g_dict: 'Dyktando', g_trad_pl: 'Polski ↔ hiszpański', g_trad_tico: 'Tico ↔ neutralny', g_uvt: 'Usted, vos czy tú?', g_cloze: 'Uzupełnij dialog', g_dir: 'Wskazówki po kostarykańsku',
- d_mem: 'Połącz zwrot ze znaczeniem.', d_listen: 'Posłuchaj i wybierz znaczenie.', d_blitz: '60 sekund: ile zdążysz.', d_order: 'Dotykaj słów po kolei.', d_reg: 'Wybierz rejestr zwrotu.', d_spell: 'Napisz zwrot litera po literze.', d_dict: 'Posłuchaj i napisz.', d_trad: 'Tłumacz w obie strony.', d_uvt: 'Wybierz właściwą formę zwracania się.', d_cloze: 'Wybierz brakujące słowo.', d_dir: 'Co ci wskazują?',
+ d_mem: 'Połącz zwrot ze znaczeniem.', d_listen: 'Posłuchaj i wybierz znaczenie.', d_blitz: '60 sekund: ile zdążysz.', d_order: 'Dotykaj słów po kolei.', d_reg: 'Wybierz rejestr zwrotu.', d_spell: 'Napisz zwrot litera po literze.', d_dict: 'Posłuchaj i napisz.', d_spell_e: 'Wybierz brakujące litery.', d_dict_e: 'Posłuchaj i ułóż zdanie.', d_trad: 'Tłumacz w obie strony.', d_uvt: 'Wybierz właściwą formę zwracania się.', d_cloze: 'Wybierz brakujące słowo.', d_dir: 'Co ci wskazują?',
  r_F: 'formalny', r_N: 'neutralny', r_I: 'nieformalny', r_C: 'potoczny', typeHere: 'Pisz tutaj…', unitGame: 'Gra działu'
 }};
 const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
@@ -76,7 +76,15 @@ function questions(c, kind, ks) {
   if (kind === 'trad') return pick.map((k, i) => i % 2 ? { k, show: gl(c, it(k)), ans: it(k).tx, opts: opts(k, x => x.tx, 3) } : { k, show: it(k).tx, ans: gl(c, it(k)), opts: opts(k, x => gl(c, x), 3) });
   if (kind === 'reg') return pick.map(k => ({ k, show: it(k).tx, sub: gl(c, it(k)), ans: t('r_' + it(k).r), opts: regs(c).map(r => t('r_' + r)) }));
   if (kind === 'order') return pick.map(k => ({ k, show: gl(c, it(k)), ans: it(k).tx, toks: shuffle(it(k).tx.split(/\s+/)), pick: [] }));
-  if (kind === 'spell' || kind === 'dict') return pick.map(k => ({ k, audio: kind === 'dict' ? 1 : 0, show: kind === 'spell' ? gl(c, it(k)) : '', ans: it(k).tx, type: 1 }));
+  if (kind === 'spell' || kind === 'dict') return pick.map(k => {
+    const tx = it(k).tx, base = { k, audio: kind === 'dict' ? 1 : 0, show: kind === 'spell' ? gl(c, it(k)) : '', ans: tx };
+    if (Learn.wmode(c) === 'easy') {   // sin teclado: el dictado se arma con fichas; deletrear es elegir las letras difíciles
+      const ws = tx.split(/\s+/);
+      if (kind === 'dict' && ws.length >= 3 && !/\//.test(tx)) return Object.assign(base, { toks: shuffle(ws), pick: [] });
+      const q = Learn.lettersQ(c, tx); if (q.blanks.length) return Object.assign(base, q, { ans: tx.split(/\s+\/\s+/)[0] });
+    }
+    return Object.assign(base, { type: 1 });
+  });
   if (kind === 'uvt') return pick.map(k => { const tx = it(k).tx, m = tx.match(/\b(usted|vos|tú)\b/i); return { k, show: tx.replace(m[0], '___'), sub: gl(c, it(k)), ans: m[0].toLowerCase(), opts: ['usted', 'vos', 'tú'] }; });
   if (kind === 'cloze') return pick.map(k => { const ln = items[k], ws = ln.tx.split(/\s+/), cand = ws.map((w, i) => [w.replace(/[^\p{L}]/gu, ''), i]).filter(([w]) => w.length >= 4), [w, i] = cand[Math.floor(Math.random() * cand.length)];
     const others = shuffle(Object.values(items).filter(x => x.t === 'd').flatMap(x => x.tx.split(/\s+/).map(y => y.replace(/[^\p{L}]/gu, ''))).filter(y => y.length >= 4 && y.toLowerCase() !== w.toLowerCase()));
@@ -100,9 +108,9 @@ function after() { const g = GV.g; if (!g || g.end) return; const q = g.q && g.q
 const norm = s => String(s || '').toLowerCase().replace(/[¡!¿?.,;:…"«»„”“()]/g, '').replace(/\s+/g, ' ').trim();
 function answer(v) {
   const g = GV.g, q = g && g.q && g.q[g.i]; if (!q || g.fb || g.end) return;
-  const okk = q.type || q.toks ? Learn.checkText(v, q.ans) > 0 || norm(v) === norm(q.ans) : v === q.ans;
-  g.tot++; if (okk) { g.ok++; g.xp++; Learn.addXP(1); }
-  g.fb = { ok: okk, v };
+  const r = q.type || q.toks || q.blanks ? Learn.checkText(v, q.ans, g.c) : 0, okk = q.type || q.toks || q.blanks ? r > 0 || norm(v) === norm(q.ans) : v === q.ans;
+  g.tot++; if (okk) { g.ok++; if (!q.hint) { g.xp++; Learn.addXP(1); } }
+  g.fb = { ok: okk, v, phon: r === 3 || r === 1 };
   if (g.kind === 'blitz') { later(next, okk ? 250 : 700); }
   X.render();
 }
@@ -139,9 +147,10 @@ function html() {
   let ctl;
   if (q.opts) ctl = `<div class="opts">${q.opts.map((o, i) => `<button class="opt${fb ? (o === q.ans ? ' ok' : o === fb.v ? ' bad' : '') : ''}" data-a="gpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   else if (q.toks) ctl = `<div class="built">${q.pick.map((w, i) => `<button class="tok on" data-a="gtokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div><div class="toks">${q.toks.map((w, i) => `<button class="tok" data-a="gtok" data-i="${i}" ${fb || (q.used && q.used[i]) ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="gorder" id="gcheck">${esc(t('check'))}</button>`}`;
-  else ctl = `<input class="field" id="gans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''}>${fb ? '' : `<button class="btn mt" data-a="gtype" id="gcheck">${esc(t('check'))}</button>`}`;
-  const fbh = fb && g.kind !== 'blitz' ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}"><b>${esc(fb.ok ? t('right') : t('wrong', { a: q.ans }))}</b><button class="btn mt" data-a="gnext" id="gnext">${esc(t('next'))}</button></div>` : '';
-  return top + bar + `<div class="lx"><p class="small">${esc(t('d_' + g.kind))}</p><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
+  else if (q.blanks) ctl = Learn.lettersHTML(q, fb, 'g');
+  else ctl = `<input class="field" id="gans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''}>${fb ? '' : Learn.typeBar(c, 'gans', 'ghint')}${fb ? '' : `<button class="btn mt" data-a="gtype" id="gcheck">${esc(t('check'))}</button>`}`;
+  const fbh = fb && g.kind !== 'blitz' ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}"><b>${esc(fb.ok ? (fb.phon ? Learn.t('phon') + ' ' + q.ans : t('right')) : t('wrong', { a: q.ans }))}</b><button class="btn mt" data-a="gnext" id="gnext">${esc(t('next'))}</button></div>` : '';
+  return top + bar + `<div class="lx"><p class="small">${esc(t('d_' + g.kind + ((g.kind === 'spell' || g.kind === 'dict') && Learn.wmode(c) === 'easy' ? '_e' : '')))}</p><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
 }
 function listHTML(c) {
   return `<div class="card"><h2>🎮 ${esc(t('games'))}</h2><div class="glist">${list(c).map(x => `<button class="gbtn" data-a="gstart" data-k="${x.k}" ${x.a.off ? 'disabled' : ''}><b>${esc(name(c, x.k))}</b><small>${esc(x.a.off || t('d_' + x.k))}</small></button>`).join('')}</div></div>`;
@@ -152,6 +161,9 @@ const A = {
   gagain: () => { const g = GV.g; start(g.c, g.kind, g.scope, g.lessonId); },
   gpick: d => { const q = GV.g.q[GV.g.i]; answer(q.opts[Number(d.i)]); },
   gnext: () => next(),
+  glet: d => { const g = GV.g, q = g.q[g.i]; if (g.fb || !q.blanks) return; const b = q.blanks[q.got.length]; if (!b) return; q.got.push(b.opts[Number(d.i)]); if (q.got.length === q.blanks.length) answer(Learn.lettersAns(q)); else X.render(); },
+  gletun: () => { const g = GV.g, q = g.q[g.i]; if (g.fb || !q.got) return; q.got.pop(); X.render(); },
+  ghint: d => { const g = GV.g, q = g.q[g.i], i = document.getElementById('gans'); if (g.fb || !i) return; q.hint = true; i.value = Learn.hintFor(i.value, q.ans); i.focus(); },
   gtype: () => { const v = (document.getElementById('gans') || {}).value || ''; if (v.trim()) answer(v); },
   gtok: d => { const q = GV.g.q[GV.g.i]; if (GV.g.fb) return; q.used = q.used || {}; const i = Number(d.i); if (q.used[i]) return; q.used[i] = 1; q.pick.push(q.toks[i]); q.pi = (q.pi || []).concat(i); X.render(); },
   gtokun: d => { const q = GV.g.q[GV.g.i]; if (GV.g.fb) return; const i = Number(d.i); delete q.used[q.pi[i]]; q.pick.splice(i, 1); q.pi.splice(i, 1); X.render(); },

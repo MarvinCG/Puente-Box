@@ -199,8 +199,8 @@ function monthHTML() {
   let cells = '';
   for (let i = 0; i < weeks * 7; i++) {
     const ds = addDays(start, i), L0 = by[ds] || [], out = ds.slice(0, 7) !== CV.m;
-    const dots = L0.slice(0, 3).map(o => `<i class="cdot ${pcls(o.e.by)} k-${esc(o.e.k)}"></i>`).join('') + (L0.length > 3 ? `<i class="cmore">+${L0.length - 3}</i>` : '');
-    cells += `<button class="cday${out ? ' out' : ''}${ds === today ? ' tod' : ''}${ds === CV.day ? ' on' : ''}" data-a="calday" data-v="${ds}" aria-label="${esc(t('dayL', { d: fDate(ds), n: L0.length }))}"${ds === CV.day ? ' aria-pressed="true"' : ''}><span>${noon(ds).getUTCDate()}</span><span class="cdots">${dots}</span></button>`;
+    const dots = L0.slice(0, 3).map(o => `<i class="cdot ${pcls(o.e.by)} k-${esc(o.e.k)}"></i>`).join('') + (L0.length > 3 ? `<i class="cmore" data-n="+${L0.length - 3}"></i>` : '');
+    cells += `<button class="cday${out ? ' out' : ''}${ds === today ? ' tod' : ''}${ds === CV.day ? ' on' : ''}" data-a="calday" data-v="${ds}" aria-label="${esc(t('dayL', { d: fDate(ds), n: L0.length }))}"${ds === CV.day ? ' aria-pressed="true"' : ''}><span>${noon(ds).getUTCDate()}</span><span class="cdots" aria-hidden="true">${dots}</span></button>`;
   }
   const title = fDate(first, { month: 'long', year: 'numeric' });
   return `<div class="card cmon"><div class="chead"><button class="btn s sm" data-a="calm" data-v="-1" aria-label="${esc(t('prev'))}">‹</button><h2 id="cmtitle">${esc(title.charAt(0).toUpperCase() + title.slice(1))}</h2><button class="btn s sm" data-a="calm" data-v="1" aria-label="${esc(t('next'))}">›</button>

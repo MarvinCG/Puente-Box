@@ -96,6 +96,14 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - Funciona sin conexión: lo guardado sube al volver. Solo quien creó un evento puede editarlo o eliminarlo. Lo nuevo del otro aparece con un número en el inicio.
 - Datos en `social/calendar.json`.
 
+**Escribir sin teclado polaco** (Perfil › Ajustes de estudio › Escribir; se guarda por dispositivo):
+- **Sin teclado: completar** (por defecto):
+  - «Escríbelo» pasa a ser **Completa la frase**: eliges la palabra que falta entre 4, incluida una mal escrita como trampa (Dziekuje). En las palabras sueltas, **eliges las letras que faltan** (ę/e/ą, ż/rz/z, ó/u, ł/l…).
+  - El dictado se **arma con fichas** escuchando. Si es corto, eliges las letras.
+- **Con teclado y ayudas:** una fila con las letras especiales (ą ć ę ł ń ó ś ź ż; á é í ó ú ü ñ ¿ ¡ en el curso tico) y **💡 Pista**, que corrige hasta el primer error y agrega la letra siguiente (sin el XP de primera). Además se acepta lo escrito **por cómo suena** («yenkuye» → *Dziękuję*, «cheshch» → *Cześć*), mostrando cómo se escribe.
+- Igual en los juegos Deletrear y Dictado.
+- Corregido: en «Arma la frase», cuando una frase fallada volvía al final de la lección, sus fichas seguían bloqueadas.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -103,7 +111,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F9) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F10) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 
