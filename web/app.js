@@ -137,7 +137,8 @@ function topHTML() {
   const o = curOpt(), c = window.PBSync && PBSync.conf(), st = window.PBSync ? PBSync.state : {};
   const sel = L.mode === 'cal' && window.Cal ? `<button class="chip csel" data-a="picker" aria-label="${esc(calName())} · ${esc(t('change'))}"><span aria-hidden="true">📅</span><span>${esc(calName())}</span><b>▾</b></button>` : o ? `<button class="chip csel" data-a="picker" aria-label="${esc(optName(o))} · ${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
   const sy = c ? `<button class="chip sy${st.running ? ' spin' : ''}${!st.running && st.err && st.err !== 'offline' ? ' err' : ''}${st.err === 'offline' ? ' off' : ''}" data-a="syncnow" aria-label="${esc(t('syncNow'))}">⟳</button>` : '';
-  return `<header class="top"><h1>${FLAG.pl}${FLAG.tico}<span>Puente Box</span></h1>${sel}${sy}</header>`;
+  const stk = o && o.r === 'learn' && window.Learn && Learn.streakChip ? Learn.streakChip() : '';   /* la racha siempre a la vista al aprender */
+  return `<header class="top"><h1>${FLAG.pl}${FLAG.tico}<span>Puente Box</span></h1>${stk}${sel}${sy}</header>`;
 }
 function welcomeHTML() {
   const both = k => `${esc(T.es[k])}<br><span class="pl">${esc(T.pl[k])}</span>`;
@@ -265,6 +266,7 @@ function render() {
   render.parts = parts;
   for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
   if (act && keep[act] != null) { const i = document.getElementById(act); if (i) try { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} }
+  else if (act && document.activeElement !== document.getElementById(act)) { const b = document.getElementById(act); if (b && !b.disabled) try { b.focus({ preventScroll: true }); } catch (e) {} }   /* un botón enfocado sigue enfocado tras redibujar */
   const nm = $('#main'); if (nm && render.key === key && sc > 0) nm.scrollTop = sc; render.key = key;   // escribir scrollTop obliga a calcular el diseño: solo si hace falta
 }
 /* repintado en segundo plano (sincronización): solo el indicador y la tarjeta; nunca toda la vista */

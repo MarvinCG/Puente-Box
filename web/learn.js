@@ -22,7 +22,7 @@ es: {
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
  goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
- qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…', qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
+ qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', typeHere: 'Escribe aquí…', stkTitle: '¡{n} días seguidos!', stkTitle_1: '¡1 día seguido!', stkSheet: 'Racha de {n} días', stkSheet_1: 'Racha de 1 día', stkM1: '¡Empezaste una racha! Practica mañana para que crezca.', stkM: '¡Sigue así! Vuelve mañana para no perderla.', stkMile: '¡Llegaste a {n} días seguidos! Eso es constancia.', stkFrzGot: '¡Ganaste un protector de racha! Cubre un día en que no puedas practicar.', stkSaved: 'Tu protector salvó la racha de ayer.', stkDone: '¡Hoy ya practicaste! Tu racha está a salvo.', stkRisk: '¡Haz una lección hoy para no perder tus {n} días!', stkRisk_1: '¡Haz una lección hoy para no perder tu racha!', stkZero: 'Haz una lección para empezar una racha.', stkWeek: 'Esta semana', stkNext: 'Faltan {n} días para llegar a {m}', stkNext_1: 'Falta 1 día para llegar a {m}', stkBest: 'Mejor racha: {n} días', stkBest_1: 'Mejor racha: 1 día', sd_done: 'practicaste', sd_frz: 'protegido', sd_today: 'hoy, pendiente', sd_miss: 'sin práctica', sd_fut: 'todavía no',  qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
  right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
  sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', sumNew_1: '{n} nueva', perfect: '¡Perfecta, sin errores!',
  rvTitle: 'Repaso espaciado', rvDue: '{n} para repasar hoy', rvNone: 'Nada pendiente hoy. ¡Al día!', rvStart: 'Repasar ahora', rvShow: 'Mostrar respuesta', rvAgain: 'Otra vez', rvGood: 'Bien', rvEasy: 'Fácil',
@@ -48,7 +48,7 @@ pl: {
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
  goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
- qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…', qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
+ qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', typeHere: 'Pisz tutaj…', stkTitle: '{n} dni z rzędu!', stkTitle_1: '1 dzień z rzędu!', stkSheet: 'Seria: {n} dni', stkSheet_1: 'Seria: 1 dzień', stkM1: 'Seria się zaczęła! Poćwicz jutro, żeby rosła.', stkM: 'Tak trzymaj! Wróć jutro, żeby jej nie stracić.', stkMile: '{n} dni z rzędu! To się nazywa wytrwałość.', stkFrzGot: 'Masz nową ochronę serii! Chroni dzień, w którym nie możesz ćwiczyć.', stkSaved: 'Ochrona uratowała wczorajszą serię.', stkDone: 'Dzisiejsza lekcja zrobiona! Seria jest bezpieczna.', stkRisk: 'Zrób dziś lekcję, żeby nie stracić {n} dni!', stkRisk_1: 'Zrób dziś lekcję, żeby nie stracić serii!', stkZero: 'Zrób lekcję, żeby zacząć serię.', stkWeek: 'Ten tydzień', stkNext: 'Jeszcze {n} dni do {m}', stkNext_1: 'Jeszcze 1 dzień do {m}', stkBest: 'Najlepsza seria: {n} dni', stkBest_1: 'Najlepsza seria: 1 dzień', sd_done: 'ćwiczone', sd_frz: 'chronione', sd_today: 'dziś, do zrobienia', sd_miss: 'bez ćwiczeń', sd_fut: 'jeszcze nie',  qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
  right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
  sumTitle: 'Lekcja skończona!', sumRev: 'Powtórka skończona!', sumDl: 'Dialog skończony!', sumXp: '+{x} XP', sumAcc: '{p}% dobrych odpowiedzi', sumNew: 'nowe: {n}', perfect: 'Idealnie, bez błędów!',
  rvTitle: 'Powtórki', rvDue: '{n} do powtórki dzisiaj', rvNone: 'Na dziś nic. Jesteś na bieżąco!', rvStart: 'Powtarzaj teraz', rvShow: 'Pokaż odpowiedź', rvAgain: 'Jeszcze raz', rvGood: 'Dobrze', rvEasy: 'Łatwe',
@@ -233,6 +233,47 @@ function checkFreeze() {
   if (changed) { f.t = Date.now(); X.save(); }
   return changed;
 }
+/* ------------------------------------------------------------ la racha a lo grande (como Duolingo)
+   Al terminar la primera actividad del día (la que alarga la racha) sale una pantalla de celebración;
+   el contador 🔥 está siempre arriba y la ruta avisa si hoy todavía no practicaste. */
+const MILES = [3, 7, 14, 30, 50, 100, 150, 200, 250, 365, 500, 1000];
+const activeToday = () => active(X.today());
+function bestStreak() {
+  const A = allLog(), used = (X.S().frz && X.S().frz.used) || {};
+  const days = [...new Set(Object.keys(A).concat(Object.keys(used)).map(Number))].filter(d => active(d, A) || used[d]).sort((a, b) => a - b);
+  let best = 0, run = 0, prev = null;
+  for (const d of days) { run = prev !== null && d === prev + 1 ? run + 1 : 1; prev = d; if (run > best) best = run; }
+  return Math.max(best, streak());
+}
+function weekStrip() {
+  const d = X.today(), A = allLog(), used = (X.S().frz && X.S().frz.used) || {}, mon = d - weekday(d);
+  const fmt = new Intl.DateTimeFormat(X.lang() === 'pl' ? 'pl-PL' : 'es-CR', { weekday: 'short', timeZone: 'UTC' });
+  return [...Array(7)].map((_, i) => {
+    const x = mon + i, st = active(x, A) ? 'done' : used[x] ? 'frz' : x === d ? 'today' : x > d ? 'fut' : 'miss';
+    const lab = fmt.format(new Date(x * 864e5)).replace('.', '');
+    return `<div class="sd ${st}${x === d ? ' isT' : ''}" role="listitem" aria-label="${esc(lab + ': ' + t('sd_' + st))}"><span class="sdl" aria-hidden="true">${esc(lab.charAt(0).toUpperCase())}</span><span class="sdi" aria-hidden="true">${st === 'done' ? '🔥' : st === 'frz' ? '🛡️' : ''}</span></div>`;
+  }).join('');
+}
+/** mode 'end': celebración al alargar la racha; 'sheet': la hoja que se abre desde el contador */
+function streakView(mode, okAct) {
+  const n = streak(), d = X.today(), today = activeToday(), f = X.S().frz || {};
+  const next = MILES.find(m => m > n) || n + 100, prevM = MILES.slice().reverse().find(m => m <= n) || 0, pct = Math.round(100 * (n - prevM) / Math.max(1, next - prevM));
+  const msg = mode !== 'end' ? (today ? t('stkDone') : n ? t('stkRisk', { n }) : t('stkZero'))
+    : n === 1 ? t('stkM1') : MILES.indexOf(n) >= 0 ? t('stkMile', { n }) : f.got && f.got[d] ? t('stkFrzGot') : t('stkM');
+  return `<div class="stk ${mode} ${today ? 'lit' : 'cold'}" id="stk">
+    <div class="stk-fire" aria-hidden="true"><span>🔥</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stk-n" aria-hidden="true">${mode === 'end' && n > 1 ? `<span class="o">${n - 1}</span>` : ''}<span class="nw">${n}</span></div>
+    <h2>${esc(t(mode === 'end' ? 'stkTitle' : 'stkSheet', { n }))}</h2>
+    <p class="stk-msg">${esc(msg)}</p>${mode === 'end' && f.used && f.used[d - 1] ? `<p class="stk-saved">🛡️ ${esc(t('stkSaved'))}</p>` : ''}
+    <div class="stk-week" role="list" aria-label="${esc(t('stkWeek'))}">${weekStrip()}</div>
+    <div class="stk-next"><div class="small">${esc(t('stkNext', { n: next - n, m: next }))}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <p class="small">🛡️ ${esc(t('frz', { n: f.n || 0 }))} · ${esc(t('stkBest', { n: bestStreak() }))}</p>
+    ${mode === 'end' ? `<button class="btn mt stk-go" data-a="${okAct || 'lend'}" id="lstreakok">${esc(t('cont'))}</button>` : `<button class="btn s mt" data-a="lclose">${esc(t('close'))}</button>`}
+  </div>`;
+}
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate([25, 45, 80]); } catch (e) {} };
+/** el contador de arriba (lo pinta app.js en el modo aprender) */
+const streakChip = () => { const n = streak(), on = activeToday(); return `<button class="chip stkc${on ? ' on' : ''}" data-a="lstreak" id="stkchip" aria-label="${esc(t(on ? 'stkSheet' : 'stkRisk', { n }))}"><span aria-hidden="true">🔥</span><b>${n}</b></button>`; };
 const ACH = ['les1', 'les10', 'unit1', 'perf', 'd7', 'd30', 'fav10', 'w100'];
 function checkAch(c, extra) {
   const S = X.S(); S.ach = S.ach && !Array.isArray(S.ach) ? S.ach : {};
@@ -430,7 +471,7 @@ function startLesson(c, id) {
   }
   if (l.kind === 'dialog') {
     const lines = l.items.map(k => C(c).items[k]).filter(Boolean);
-    LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0 };
+    LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0, wasOn: activeToday() };
   } else {
     let its = l.items.filter(k => hidOf(c, k) === 0);
     if (l.kind === 'review') {   // repaso de unidad: primero lo más débil
@@ -440,7 +481,7 @@ function startLesson(c, id) {
     its.forEach(k => { if (!cs(c).cards[k] && l.kind === 'learn') steps.push({ type: 'intro', k }); });
     shuffle(its).forEach(k => steps.push(exercise(c, k, 1)));
     shuffle(its).forEach(k => steps.push(exercise(c, k, 2)));
-    LV.sess = { kind: l.kind, c, id, steps, i: 0, res: {}, miss: {}, xp: 0, ok: 0, tot: 0, fb: null, items: its };
+    LV.sess = { kind: l.kind, c, id, steps, i: 0, res: {}, miss: {}, xp: 0, ok: 0, tot: 0, fb: null, items: its, wasOn: activeToday() };
   }
   LV.sheet = null; X.render(); after();
 }
@@ -448,7 +489,7 @@ function startReview(c, list, label) {
   stopAudio();
   const ks = (list || dueList(c)).slice(0, label === 'fav' ? FAV_MAX : SIZE_REVIEW);
   if (!ks.length) return;
-  LV.sess = { kind: 'cards', c, id: label || 'rev', ks, i: 0, shown: false, xp: 0, ok: 0, tot: 0, again: {} };
+  LV.sess = { kind: 'cards', c, id: label || 'rev', ks, i: 0, shown: false, xp: 0, ok: 0, tot: 0, again: {}, wasOn: activeToday() };
   LV.sheet = null; X.render(); after();
 }
 function cur() { const s = LV.sess; return s && s.steps ? s.steps[s.i] : null; }
@@ -481,6 +522,7 @@ function finish() {
   else if (s.kind === 'cards') { addXP(XP.review); s.xp += XP.review; cs(c).les._rev = { d, t: Date.now(), kind: 'cards' }; }
   if (s.kind !== 'cards') { const prev = cs(c).les[s.id] || {}; cs(c).les[s.id] = { d, t: Date.now(), n: (prev.n || 0) + 1, kind: s.kind, best: Math.max(prev.best || 0, s.tot ? Math.round(100 * s.ok / s.tot) : 100) }; }
   checkFreeze(); s.ach = checkAch(c, extra);
+  s.stkUp = !s.wasOn && activeToday();   /* primera actividad del día: la racha crece → pantalla de celebración */
   s.end = true; X.save(); X.syncNow(); X.render();
 }
 function cardStep(g) {
@@ -546,7 +588,7 @@ function pathHTML(c) {
   const K = C(c), w = where(c), x = xpOn(X.today()), g = goal(), s = streak(), f = X.S().frz || {}, xm = xmasOn();
   const hero = `<div class="card hero learn${xm ? ' xm' : ''}">${xm ? '<div class="snow"></div>' : ''}<div class="row">${ring(x, g)}<div style="flex:1">
     <h2>${esc(xm ? t('xmHello') : t('goal'))}</h2><div class="big">${esc(t('xpToday', { x, g }))}</div>
-    <p style="margin:0">🔥 ${esc(t('streakN', { n: s }))} · 🛡️ ${f.n || 0}</p></div></div>
+    <button class="hstk${activeToday() ? ' on' : s ? ' risk' : ''}" data-a="lstreak" id="hstk"><span class="hf" aria-hidden="true">🔥</span><b>${s}</b><span>${esc(activeToday() ? t('streakN', { n: s }) : s ? t('stkRisk', { n: s }) : t('stkZero'))}</span><span class="hfz">🛡️ ${f.n || 0}</span></button></div></div>
     <button class="btn w mt" data-a="lstart" data-id="${esc(w.l.id)}" id="lgo">${esc(t('start'))} · ${esc(unitName(c, w.u))} · ${esc(lessonLabel(w.l))}</button></div>`;
   const fd = fday(c), fdh = fd ? `<div class="card fday"><h2>${esc(t('fDay'))}</h2><button class="wrow" data-a="lword" data-k="${esc(fd.k)}">${pic(c, fd)}<span class="wt"><b lang="${K.target}">${esc(fd.tx)}</b><small>${esc(gloss(c, fd))}</small></span></button>${playBtns(c, fd.k)}</div>` : '';
   const sec = K.sections.map(se => `<h3 class="sech">${esc(se[X.lang()] || se.es)}</h3>` + se.units.map(uk => unitCard(c, K.units.find(u => u.k === uk), w)).join('')).join('');
@@ -666,6 +708,7 @@ function sessHTML() {
   const s = LV.sess, c = s.c, K = C(c);
   const total = s.steps ? s.steps.length : s.ks ? s.ks.length : s.lines.length, done = s.end ? total : s.i;
   const top = `<div class="shd"><button class="btn g sm x" data-a="lquit" aria-label="${esc(t('close'))}">✕</button><div class="bar big"><i style="width:${Math.round(100 * done / Math.max(1, total))}%"></i></div><span class="sxp">+${s.xp}</span></div>`;
+  if (s.end && s.stkShow) return streakView('end');
   if (s.end) {
     const acc = s.tot ? Math.round(100 * s.ok / s.tot) : 100;
     return top + `<div class="lsum"><div class="sumic">${s.perfect ? '🌟' : '🎉'}</div><h2>${esc(s.kind === 'cards' ? t('sumRev') : s.kind === 'dialog' ? t('sumDl') : t('sumTitle'))}</h2>
@@ -744,6 +787,7 @@ function html0(c, profileHTML) {
       b = `<h3>${esc(unitName(c, u))} · ${esc(lessonLabel(l))}</h3><p class="small">${esc(t('level', { n: l.lv }))} · ${l.items.length} ${esc(l.kind === 'dialog' ? t('dlLines', { n: '' }).replace(/[:\s]+$/, '') : t('items', { n: '' }).replace(/[:\s]+$/, ''))}</p>
         <div class="minis">${l.items.slice(0, 8).map(k => { const it = item(c, k); return it ? `<span class="mini">${esc(it.tx)}</span>` : ''; }).join('')}</div>
         ${o ? `<button class="btn mt" data-a="lstart" data-id="${esc(l.id)}" id="lstart">${esc(d ? t('again') : t('start'))}</button>` : `<p class="small mt">🔒 ${esc(t('locked'))}</p>`}`; }
+    else if (LV.sheet.k === 'stk') b = streakView('sheet');
     else if (LV.sheet.k === 'quit') b = `<h3>${esc(t('quit'))}</h3><p class="small">${esc(t('quitSub'))}</p><div class="btns two"><button class="btn s" data-a="lclose">${esc(t('keep'))}</button><button class="btn bad" data-a="lquityes">${esc(t('quitYes'))}</button></div>`;
     sheet = `<div class="ov" data-a="lclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="lclose">${esc(t('close'))}</button></div></div>`;
   }
@@ -803,7 +847,8 @@ const A = {
   ldstep: () => dialogStep(),
   lquit: () => { if (LV.sess && LV.sess.end) return A.lend(); LV.sheet = { k: 'quit' }; X.render(); },
   lquityes: () => { stopAudio(); LV.dl = false; LV.sess = null; LV.sheet = null; X.save(); X.render(); },
-  lend: () => { LV.sess = null; LV.sheet = null; X.render(); },
+  lend: () => { const s = LV.sess; if (s && s.end && s.stkUp && !s.stkShow) { s.stkShow = true; X.render(); buzz(); const b = $('#lstreakok'); if (b) b.focus(); return; } LV.sess = null; LV.sheet = null; X.render(); },
+  lstreak: () => { LV.sheet = { k: 'stk' }; X.render(); },
   lgoal: d => { const S = X.S(); S.cfg = S.cfg || {}; S.cfg.goal = Number(d.v); S.cfgT = Date.now(); X.save(); X.render(); },
   lxmset: d => { X.L().xmas = ['on', 'off'].indexOf(d.v) >= 0 ? d.v : 'auto'; X.saveL(); X.render(); },
   lxm: d => { LV.xp = (LV.xp || 0) + Number(d.v); X.render(); },
@@ -869,6 +914,7 @@ function autoplay(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
+  streakView, streakChip, activeToday, bestStreak, buzz,
   wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
   reset() { LV.sess = null; LV.sheet = null; LV.tab = 'path'; LV.q = ''; LV.fq = ''; LV.wn = 40; LV.wf = 'all'; }

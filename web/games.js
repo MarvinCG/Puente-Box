@@ -96,7 +96,7 @@ function questions(c, kind, ks) {
 function start(c, kind, scope, lessonId) {
   clearAll();
   const ks = pool(c, kind, scope);
-  const g = GV.g = { c, kind, scope, lessonId, i: 0, ok: 0, tot: 0, xp: 0, fb: null, end: false, t0: Date.now() };
+  const g = GV.g = { c, kind, scope, lessonId, i: 0, ok: 0, tot: 0, xp: 0, fb: null, end: false, t0: Date.now(), wasOn: Learn.activeToday() };
   if (kind === 'mem') {
     const pk = shuffle(ks).slice(0, 6); g.cards = shuffle(pk.flatMap(k => [{ k, s: Learn.item(c, k).tx, side: 'a' }, { k, s: gl(c, Learn.item(c, k)), side: 'b' }]));
     g.open = []; g.found = {}; g.moves = 0;
@@ -135,6 +135,7 @@ function exit() { clearAll(); Learn.stop(); GV.g = null; X.render(); }
 function html() {
   const g = GV.g, c = g.c;
   const top = `<div class="shd"><button class="btn g sm x" data-a="gquit" aria-label="${esc(t('close'))}">✕</button><b class="gname">${esc(name(c, g.kind))}</b><span class="sxp">${g.kind === 'blitz' && !g.end ? `<span id="gleft">${esc(t('time', { s: g.left }))}</span>` : '+' + g.xp}</span></div>`;
+  if (g.end && g.stkShow) return Learn.streakView('end', 'gquit');
   if (g.end) return top + `<div class="lsum"><div class="sumic">🎮</div><h2>${esc(t('done'))}</h2><div class="sumxp">+${g.xp} XP</div><p>${esc(t('score', { n: g.ok }))}${g.kind === 'mem' ? ' · ' + esc(t('moves', { n: g.moves })) : ''}</p>
     <div class="btns two mt"><button class="btn s" data-a="gagain">${esc(t('again'))}</button><button class="btn" data-a="gquit" id="gend">${esc(t('cont'))}</button></div></div>`;
   if (g.kind === 'mem') {
@@ -157,7 +158,7 @@ function listHTML(c) {
 }
 const A = {
   gstart: d => start(Learn.LV.c, d.k, null, null),
-  gquit: () => exit(),
+  gquit: () => { const g = GV.g; if (g && g.end && !g.wasOn && Learn.activeToday() && !g.stkShow) { g.stkShow = true; X.render(); Learn.buzz(); return; } exit(); },
   gagain: () => { const g = GV.g; start(g.c, g.kind, g.scope, g.lessonId); },
   gpick: d => { const q = GV.g.q[GV.g.i]; answer(q.opts[Number(d.i)]); },
   gnext: () => next(),
@@ -173,7 +174,7 @@ const A = {
 function key(ev) {
   const g = GV.g; if (!g) return false;
   if (ev.key === 'Escape') { exit(); return true; }
-  if (g.end) { if (ev.key === 'Enter') { exit(); return true; } return false; }
+  if (g.end) { if (ev.key === 'Enter') { A.gquit(); return true; } return false; }
   if (ev.key === 'Enter') { if (g.fb && g.kind !== 'blitz') { next(); return true; } if (document.activeElement && document.activeElement.id === 'gans') { A.gtype(); return true; } return false; }
   const q = g.q && g.q[g.i]; if (q && q.opts && !g.fb && /^[1-4]$/.test(ev.key) && q.opts[Number(ev.key) - 1]) { answer(q.opts[Number(ev.key) - 1]); return true; }
   return false;

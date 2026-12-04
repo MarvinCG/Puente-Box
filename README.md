@@ -104,6 +104,15 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - Igual en los juegos Deletrear y Dictado.
 - Corregido: en «Arma la frase», cuando una frase fallada volvía al final de la lección, sus fichas seguían bloqueadas.
 
+**La racha a lo grande** (al estilo Duolingo):
+- **Celebración:** al terminar la primera lección, repaso, diálogo o juego del día (el que alarga la racha), después del resumen sale una pantalla de racha:
+  - la llama animada y el número que sube de N-1 a N, con «¡N días seguidos!»;
+  - la semana con un fuego en cada día practicado (🛡️ en los protegidos) y cuánto falta para el siguiente hito (3, 7, 14, 30, 50, 100…);
+  - la mejor racha y los protectores;
+  - mensajes especiales al empezar una racha, en cada hito, al ganar un protector o si el protector la salvó.
+  - En Android vibra. Con «reducir movimiento» se muestra sin animación.
+- **Siempre a la vista:** el contador 🔥 N arriba al aprender (gris si hoy todavía no practicaste) y la tarjeta de la ruta. Si hoy falta practicar, la tarjeta pasa a naranja con «¡Haz una lección hoy para no perder tus N días!». Los dos abren la hoja de la racha.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -111,7 +120,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F10) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F11) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 
