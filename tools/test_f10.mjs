@@ -146,13 +146,13 @@ const gm = await pg.evaluate(() => {
     if (q.blanks) { for (const b of q.blanks) [...document.querySelectorAll('.lopts .tok')].find(x => x.textContent === b.a).click(); out[m + 'spell'].ok = Games.GV.g.fb.ok; }
     else { document.querySelector('[data-a="ghint"]').click(); out[m + 'spell'].hint = document.getElementById('gans').value; }
     Games.exit(); Games.start('pl', 'dict', null, null); __pb.render(); q = Games.GV.g.q.find(x => x.toks) || Games.GV.g.q[0];
-    out[m + 'dict'] = { toks: Games.GV.g.q.some(x => x.toks), input: !!document.getElementById('gans') || Games.GV.g.q.every(x => x.type) };
+    out[m + 'dict'] = { toks: Games.GV.g.q.some(x => x.toks), nokb: Games.GV.g.q.every(x => (x.toks || x.blanks) && !x.type), input: !!document.getElementById('gans') || Games.GV.g.q.every(x => x.type) };
     Games.exit(); __pb.render();
   }
   __pb.L().wmode.pl = 'easy'; return out;
 });
 ok(gm.easyspell.blanks && !gm.easyspell.input && gm.easyspell.ok && /Elige las letras/.test(gm.easyspell.d), 'Deletrear sin teclado: elegir letras ' + JSON.stringify(gm.easyspell));
-ok(gm.easydict.toks, 'Dictado sin teclado: armar con fichas');
+ok(gm.easydict.nokb, 'Dictado sin teclado: fichas o letras, nunca escribir');
 ok(!gm.typespell.blanks && gm.typespell.input && gm.typespell.kbar && gm.typespell.hint.length === 1, 'Deletrear con teclado: campo, letras polacas y pista ' + JSON.stringify(gm.typespell));
 ok(gm.typedict.input && !gm.typedict.toks, 'Dictado con teclado: se escribe');
 

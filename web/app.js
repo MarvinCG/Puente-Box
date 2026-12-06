@@ -266,6 +266,7 @@ function render() {
   }
   const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
   app.classList.toggle('shell', !nav && L.mode !== 'cal'); app.classList.toggle('nonav', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
+  syncBack();
   if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';
   ['s-top', 's-main', 's-nav', 's-sheet'].forEach((id, i) => { if (render.parts && render.parts[i] === parts[i] && i !== 1) return; document.getElementById(id).innerHTML = parts[i]; });
   render.parts = parts;
@@ -348,20 +349,33 @@ const A = {
 };
 
 /* ------------------------------------------------------------ arranque */
+/* botón «atrás» de Android y del navegador: la app lo atiende como Esc. Mientras no estás en el inicio hay una entrada
+   de historial «de reserva»; al tocar atrás se consume, la app retrocede un paso y, si sigue sin estar en el inicio,
+   pone otra. En el inicio no hay reserva, así que atrás sale de la app como siempre. */
+let backArmed = false, skipPop = false;
+const atRoot = () => !V.sheet && !L.mode && (!V.tab || V.tab === 'course');
+function syncBack() {
+  try {
+    if (!atRoot() && !backArmed) { history.pushState({ pb: 1 }, ''); backArmed = true; }
+    else if (atRoot() && backArmed) { backArmed = false; skipPop = true; history.back(); }
+  } catch (e) {}
+}
+window.addEventListener('popstate', () => { if (skipPop) { skipPop = false; return; } backArmed = false; if (!back()) syncBack(); });
 function back() {
   if (V.sheet) { V.sheet = null; render(); return true; }
   if (L.mode === 'cal' && window.Cal) { if (Cal.back()) return true; L.mode = null; saveL(); render(); return true; }
   if (window.Teach && curOpt() && curOpt().r === 'teach') {
     if (Teach.TV.sheet) { Teach.A.tclose(); return true; }
     if (Teach.TV.tab !== 'add') { Teach.A.ttab({ k: 'add' }); return true; }
-    return false;
+    L.mode = null; saveL(); render(); return true;
   }
   if (window.Learn && curOpt() && curOpt().r === 'learn') {
     const LV = Learn.LV;
     if (LV.sheet) { Learn.A.lclose(); return true; }
+    if (window.Games && Games.GV.g) { Games.A.gquit(); return true; }
     if (Learn.inSession()) { Learn.A.lquit(); return true; }
     if (LV.tab !== 'path') { Learn.A.ltab({ k: 'path' }); return true; }
-    return false;
+    L.mode = null; saveL(); render(); return true;   /* de un curso, «atrás» lleva al inicio */
   }
   if (V.tab !== 'course') { V.tab = 'course'; render(); return true; } return false;
 }

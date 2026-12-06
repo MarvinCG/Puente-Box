@@ -769,16 +769,8 @@ const segWords = () => `<div class="seg mb"><button class="${LV.tab === 'words' 
 function html(c, profileHTML) {
   DONE = new Map(); try { return html0(c, profileHTML); } finally { DONE = null; }
 }
-function html0(c, profileHTML) {
-  LV.c = c;
-  if (window.Games && Games.on(c)) return { main: `<main id="main" class="sess">${safe(Games.html)}</main>`, nav: '', sheet: '' };
-  if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: '' };
-  if (LV.sess) LV.sess = null;
-  if (TABS.indexOf(LV.tab) < 0 && LV.tab !== 'fav') LV.tab = 'path';
-  const body = LV.tab === 'profile' ? profileHTML() + safe(() => settingsHTML(c)) : LV.tab === 'social' ? safe(() => window.Social ? Social.html(c) : '')
-    : safe(() => (LV.tab === 'fav' || LV.tab === 'words' ? segWords() : '') + ({ path: pathHTML, review: reviewHTML, fav: favHTML, words: wordsHTML })[LV.tab](c));
-  const badge = window.Social ? Social.badge() : 0;
-  const nav = `<nav>${TABS.map(k => `<button class="${LV.tab === k || (k === 'words' && LV.tab === 'fav') ? 'on' : ''}" data-a="ltab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}${k === 'social' && badge ? ` <em class="badge">${badge}</em>` : ''}</span></button>`).join('')}</nav>`;
+/* las hojas (confirmar salir, frase, lección, racha): también durante una lección o un juego */
+function sheetOf(c) {
   let sheet = '';
   if (LV.sheet) {
     let b = '';
@@ -791,7 +783,19 @@ function html0(c, profileHTML) {
     else if (LV.sheet.k === 'quit') b = `<h3>${esc(t('quit'))}</h3><p class="small">${esc(t('quitSub'))}</p><div class="btns two"><button class="btn s" data-a="lclose">${esc(t('keep'))}</button><button class="btn bad" data-a="lquityes">${esc(t('quitYes'))}</button></div>`;
     sheet = `<div class="ov" data-a="lclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="lclose">${esc(t('close'))}</button></div></div>`;
   }
-  return { main: `<main id="main">${body}</main>`, nav, sheet };
+  return sheet;
+}
+function html0(c, profileHTML) {
+  LV.c = c;
+  if (window.Games && Games.on(c)) return { main: `<main id="main" class="sess">${safe(Games.html)}</main>`, nav: '', sheet: sheetOf(c) };
+  if (LV.sess && LV.sess.c === c) return { main: `<main id="main" class="sess">${safe(sessHTML)}</main>`, nav: '', sheet: sheetOf(c) };
+  if (LV.sess) LV.sess = null;
+  if (TABS.indexOf(LV.tab) < 0 && LV.tab !== 'fav') LV.tab = 'path';
+  const body = LV.tab === 'profile' ? profileHTML() + safe(() => settingsHTML(c)) : LV.tab === 'social' ? safe(() => window.Social ? Social.html(c) : '')
+    : safe(() => (LV.tab === 'fav' || LV.tab === 'words' ? segWords() : '') + ({ path: pathHTML, review: reviewHTML, fav: favHTML, words: wordsHTML })[LV.tab](c));
+  const badge = window.Social ? Social.badge() : 0;
+  const nav = `<nav>${TABS.map(k => `<button class="${LV.tab === k || (k === 'words' && LV.tab === 'fav') ? 'on' : ''}" data-a="ltab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}${k === 'social' && badge ? ` <em class="badge">${badge}</em>` : ''}</span></button>`).join('')}</nav>`;
+  return { main: `<main id="main">${body}</main>`, nav, sheet: sheetOf(c) };
 }
 function safe(fn) { try { return fn(); } catch (e) { console.warn(e); return `<div class="card"><p>${esc(t('err'))}</p></div>`; } }
 

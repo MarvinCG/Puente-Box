@@ -127,6 +127,16 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   3. En cada dispositivo aparece «🔔 ¿Activo los recordatorios?»: un toque en «Activar».
 - **Dónde corre la tarea:** en el repo de datos (`.github/workflows/recordatorios.yml`, copia en `tools/recordatorios-datos.yml`). Allí GitHub le da acceso con su token automático, así que no hace falta `DATA_TOKEN`. Como el repo es privado, la tarea no se desactiva por inactividad.
 
+**Botón «atrás» de Android y X de la lección:**
+- La X de la lección vuelve a preguntar «¿Salir de la lección?». La pregunta no se mostraba porque, durante una lección, la app no dibujaba las hojas.
+- El botón atrás de Android (y el del navegador) hace lo mismo que Esc:
+  - en una lección, pregunta si salir;
+  - con una hoja abierta, la cierra;
+  - en un juego, sale del juego;
+  - en otra pestaña, vuelve a Ruta (o a «Agregar» en el panel del tutor);
+  - en un curso o en el calendario, vuelve al inicio.
+  - Solo en el inicio sale de la app.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -134,7 +144,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F12) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F13) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 
