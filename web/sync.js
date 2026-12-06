@@ -32,7 +32,7 @@ const st = { last: Number(sget(LAST) || 0), err: '', running: false, reqs: 0, n3
 function http(method, url, headers, body) {
   st.reqs++;
   return fetch(url, { method, headers, body: body || undefined, cache: 'no-store' })
-    .then(r => r.text().then(text => ({ status: r.status, text, etag: r.headers.get('ETag') })))
+    .then(r => r.text().then(text => ({ status: r.status, text, etag: r.headers.get('ETag'), left: r.headers.get('X-RateLimit-Remaining') })))
     .catch(e => ({ status: 0, text: String(e) }));
 }
 
@@ -57,7 +57,9 @@ function gh(c, method, path, body, extra) {
   return http(method, `${API}/repos/${c.repo}/contents/${path}`, h, body ? JSON.stringify(body) : '');
 }
 function httpErr(r) {
-  const e = new Error(r.status === 401 ? 'token' : r.status === 403 ? 'forbidden' : r.status === 404 ? 'repo' : r.status === 409 || r.status === 422 ? 'conflict' : r.status === 0 ? 'offline' : 'http' + r.status);
+  /* límite de solicitudes de GitHub (403/429 con 0 restantes) y fallas de GitHub (5xx): no son problemas del token */
+  const rate = r.status === 429 || (r.status === 403 && (r.left === '0' || /rate limit/i.test(r.text || '')));
+  const e = new Error(rate ? 'ratelimit' : r.status >= 500 ? 'server' : r.status === 401 ? 'token' : r.status === 403 ? 'forbidden' : r.status === 404 ? 'repo' : r.status === 409 || r.status === 422 ? 'conflict' : r.status === 0 ? 'offline' : 'http' + r.status);
   e.status = r.status; return e;
 }
 async function getFile(c, path) {
@@ -143,7 +145,7 @@ function mergeLog(a, b) { const o = Object.assign({}, a || {}); for (const d in 
 function lastWins(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) if (!o[k] || tOf(b[k]) > tOf(o[k])) o[k] = b[k]; return o; }
 const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {}, les: {} });
 /* campos que esta versión no maneja (por ejemplo «imp», lo importado de Polski Box y Tico Box): se conservan tal cual */
-const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach', 'bonus'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
+const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach', 'bonus', 'gb'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
 /* protector de racha: n = cuántos tiene (gana el más nuevo); used/got = días en que se usó o se ganó uno (se suman) */
 function mergeFrz(a, b) {
   if (!a) return b ? JSON.parse(JSON.stringify(b)) : a; if (!b) return a;
@@ -169,6 +171,7 @@ function merge(local, remote) {
   S.frz = mergeFrz(S.frz, remote.frz);
   S.ach = lastWins(S.ach, remote.ach);   // logros: { clave: { t } }
   S.bonus = lastWins(S.bonus, remote.bonus);   // bonus de retos ya cobrados: { id: { t } }
+  S.gb = Object.assign({}, remote.gb || {}, S.gb || {}); for (const k in (remote.gb || {})) if ((remote.gb[k] || 0) > (S.gb[k] || 0)) S.gb[k] = remote.gb[k];   // mejores puntajes de los juegos: gana el más alto
   if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
@@ -179,7 +182,7 @@ function toRemote(S, p) {
   const cfg = {}; SYNC_CFG.forEach(k => { if (S.cfg && k in S.cfg) cfg[k] = S.cfg[k]; });
   const logs = Object.assign({}, S.ol || {}); logs[S.dev] = S.log || {};
   const o = Object.assign({}, S.xtra || {}, { v: 1, p, courses: S.courses || {}, logs, devs: S.devs || {}, cfg, cfgT: S.cfgT || 0, resetAt: S.resetAt || 0 });
-  if (S.frz) o.frz = S.frz; if (S.ach && Object.keys(S.ach).length) o.ach = S.ach; if (S.bonus && Object.keys(S.bonus).length) o.bonus = S.bonus;
+  if (S.frz) o.frz = S.frz; if (S.ach && Object.keys(S.ach).length) o.ach = S.ach; if (S.bonus && Object.keys(S.bonus).length) o.bonus = S.bonus; if (S.gb && Object.keys(S.gb).length) o.gb = S.gb;
   return o;
 }
 /** Resumen que ve el otro: solo esto se comparte. day = día local de quien escribe (las zonas horarias se tratan en F4). */
@@ -447,7 +450,9 @@ window.PBSync = {
   disconnect() {
     clearTimeout(timer); setConf(null);
     COURSES.forEach(c => { ['voiceidx', 'voicemeta', 'imgidx', 'imgmeta', 'files', 'allvoice'].forEach(x => sset(`puente.${c}.${x}`, null)); });
-    sset('puente.social', null);
+    sset('puente.social', null); sset('puente.cal', null); sset('puente.calq', null); CAL = null;   /* al salir no queda el calendario en el dispositivo */
+    /* ni el audio y las fotos descargados */
+    const old = idb; idb = null; Promise.resolve(old).then(d => { try { d && d.close(); } catch (e) {} try { indexedDB.deleteDatabase('puentebox'); } catch (e) {} }).catch(() => { try { indexedDB.deleteDatabase('puentebox'); } catch (e) {} });
   }
 };
 })();

@@ -15,10 +15,10 @@ es: {
  save: 'Guardar', saving: 'Guardando…', added: 'Frase agregada. Ya está en la app de {s}.', need: 'Completa el texto y su traducción.', plRev: 'polaco pendiente',
  recT: 'Grabar en serie', recSub: 'Una tras otra: ver el texto, grabar, escuchar, guardar o repetir.', recOf: '{n} de {m} con tu voz', recFilter: 'Qué grabar', rf_none: 'Sin voz', rf_old: 'Desactualizadas', rf_fav: 'Favoritas de {s}', rf_hard: 'Difíciles para {s}', allUnits: 'Todas las unidades',
  recStart: '● Grabar', recStop: '■ Parar', recAgain: 'Repetir', recSave: 'Guardar y seguir', recSkip: 'Saltar', recDone: '¡Listo! No queda nada por grabar con este filtro.', noMic: 'Este navegador no puede grabar. Prueba con Chrome o Safari actualizados.', micDenied: 'No hay permiso para el micrófono.',
- queue: 'Subiendo {n}…', queueErr: 'Reintentando {n} subidas…', queueErr_1: 'Reintentando {n} subida…', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
+ queue: 'Subiendo {n}…', queueErr: '{n} sin subir: se suben solas al volver la conexión.', queueErr_1: '1 sin subir: se sube sola al volver la conexión.', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
  f_all: 'Todas', f_none: 'Sin voz', f_old: 'Desactualizadas', f_nophoto: 'Sin foto', f_hid: 'Ocultas', f_rev: 'Por revisar', f_ed: 'Corregidas por {s}', f_ask: 'Con preguntas', f_fav: 'Favoritas de {s}', search: 'Buscar…', more: 'Mostrar más', none: 'Nada con este filtro.',
  edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
- askT: 'Bandeja de preguntas', askPend: '{n} sin responder', askNone: 'No hay preguntas todavía.', reply: 'Responder', replyPh: 'Tu respuesta…', send: 'Enviar', replied: 'Respuesta enviada.', answered: 'respondida',
+ askT: 'Bandeja de preguntas', askPend: '{n} sin responder', askNone: 'No hay preguntas todavía.', reply: 'Responder', replyPh: 'Tu respuesta…', replyEmpty: 'Escribe la respuesta primero.', ltEmpty: 'Escribe la frase primero.', send: 'Enviar', replied: 'Respuesta enviada.', answered: 'respondida',
  stT: 'Avance de {s}', stStreak: 'Racha', stWeek: 'XP de la semana', stUnit: 'Va en', stToday: 'Practicó hoy', yes: 'sí', no: 'todavía no', stDays: 'XP por día (14 días)', stHard: 'Frases difíciles (muchas «Otra vez»)', stFirst: 'Qué grabar primero', stNo: 'Todavía no hay datos de {s}.', cards: 'Tarjetas', mastered: 'dominadas',
  err: 'Algo salió mal. La navegación sigue.', offline: 'Sin conexión: se intentará de nuevo.', lt: 'Revisión ortográfica: LanguageTool'
 },
@@ -29,10 +29,10 @@ pl: {
  save: 'Zapisz', saving: 'Zapisuję…', added: 'Zwrot dodany. Jest już w aplikacji: {s}.', need: 'Uzupełnij tekst i tłumaczenie.', plRev: 'brak polskiego',
  recT: 'Nagrywanie seryjne', recSub: 'Jeden po drugim: zobacz tekst, nagraj, posłuchaj, zapisz albo powtórz.', recOf: '{n} z {m} twoim głosem', recFilter: 'Co nagrać', rf_none: 'Bez nagrania', rf_old: 'Nieaktualne', rf_fav: 'Ulubione: {s}', rf_hard: 'Trudne dla: {s}', allUnits: 'Wszystkie działy',
  recStart: '● Nagraj', recStop: '■ Stop', recAgain: 'Powtórz', recSave: 'Zapisz i dalej', recSkip: 'Pomiń', recDone: 'Gotowe! Z tym filtrem nie ma już nic do nagrania.', noMic: 'Ta przeglądarka nie może nagrywać. Spróbuj aktualnego Chrome albo Safari.', micDenied: 'Brak dostępu do mikrofonu.',
- queue: 'Wysyłam {n}…', queueErr: 'Ponawiam {n} wysyłek…', queueErr_1: 'Ponawiam {n} wysyłkę…', queueErr_few: 'Ponawiam {n} wysyłki…', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
+ queue: 'Wysyłam {n}…', queueErr: 'Niewysłane: {n}. Wyślą się same po powrocie połączenia.', queueErr_1: '1 niewysłane: wyśle się samo po powrocie połączenia.', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
  f_all: 'Wszystkie', f_none: 'Bez nagrania', f_old: 'Nieaktualne', f_nophoto: 'Bez zdjęcia', f_hid: 'Ukryte', f_rev: 'Do sprawdzenia', f_ed: 'Poprawione przez: {s}', f_ask: 'Z pytaniami', f_fav: 'Ulubione: {s}', search: 'Szukaj…', more: 'Pokaż więcej', none: 'Nic z tym filtrem.',
  edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
- askT: 'Skrzynka pytań', askPend: 'bez odpowiedzi: {n}', askNone: 'Na razie nie ma pytań.', reply: 'Odpowiedz', replyPh: 'Twoja odpowiedź…', send: 'Wyślij', replied: 'Odpowiedź wysłana.', answered: 'z odpowiedzią',
+ askT: 'Skrzynka pytań', askPend: 'bez odpowiedzi: {n}', askNone: 'Na razie nie ma pytań.', reply: 'Odpowiedz', replyPh: 'Twoja odpowiedź…', replyEmpty: 'Najpierw wpisz odpowiedź.', ltEmpty: 'Najpierw wpisz zwrot.', send: 'Wyślij', replied: 'Odpowiedź wysłana.', answered: 'z odpowiedzią',
  stT: 'Postępy: {s}', stStreak: 'Seria', stWeek: 'XP w tym tygodniu', stUnit: 'Jest w', stToday: 'Ćwiczył(a) dziś', yes: 'tak', no: 'jeszcze nie', stDays: 'XP dziennie (14 dni)', stHard: 'Trudne zwroty (dużo „Jeszcze raz”)', stFirst: 'Co nagrać najpierw', stNo: 'Na razie brak danych: {s}.', cards: 'Karty', mastered: 'opanowane',
  err: 'Coś poszło nie tak. Nawigacja działa dalej.', offline: 'Brak połączenia: spróbuję ponownie.', lt: 'Sprawdzanie pisowni: LanguageTool'
 }};
@@ -78,19 +78,41 @@ function filtered(c, f) {
 }
 function hard(c) { const cards = sprog(c).cards; return Object.keys(cards).filter(k => (cards[k].x || 0) >= 2 && LC(c).items[k]).sort((a, b) => (cards[b].x || 0) - (cards[a].x || 0)); }
 
-/* ---- cola de subida en segundo plano, con reintentos (hasta 5, con espera creciente) */
+/* ---- cola de subida en segundo plano (grabaciones y fotos)
+   Se guarda en IndexedDB («puentebox-outbox»): sobrevive a cerrar la app y nunca se descarta. Reintenta con espera
+   creciente (hasta 5 min) y sube al volver la conexión o al abrir la app, aunque no estés en el panel del tutor. */
+const OBX = 'puentebox-outbox', jobKey = j => j.c + '|' + j.kind + '|' + j.k;
+let obxDB = null;
+function obx() {
+  if (obxDB) return obxDB;
+  obxDB = new Promise((res, rej) => { try { const r = indexedDB.open(OBX, 1); r.onupgradeneeded = () => r.result.createObjectStore('jobs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+  return obxDB;
+}
+async function obxDo(mode, fn) { try { const d = await obx(); return await new Promise((res, rej) => { const tx = d.transaction('jobs', mode), st = tx.objectStore('jobs'), r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error); }); } catch (e) { console.warn('cola', e); return null; } }
+const obxPut = j => obxDo('readwrite', st => st.put(Object.assign({}, j, { n: 0 }), jobKey(j)));
+const obxDel = j => obxDo('readwrite', st => st.delete(jobKey(j)));
+const obxAll = () => obxDo('readonly', st => st.getAll());
 async function pump() {
   if (TV.pumping) return; TV.pumping = true;
   try {
     while (TV.queue.length) {
+      if (!PBSync.conf()) break;
       const j = TV.queue[0];
-      try { await PBSync.putMedia(j.c, j.kind, j.k, j.b64, j.meta); TV.queue.shift(); TV.qerr = 0; }
-      catch (e) { j.n = (j.n || 0) + 1; TV.qerr = TV.queue.length; if (j.n >= 5) { TV.queue.shift(); X.toast(t('offline')); } else await new Promise(r => setTimeout(r, 1000 * Math.pow(2, j.n))); }
+      try { await PBSync.putMedia(j.c, j.kind, j.k, j.b64, j.meta); TV.queue.shift(); await obxDel(j); TV.qerr = 0; }
+      catch (e) {
+        j.n = (j.n || 0) + 1; TV.qerr = TV.queue.length; qstatus();
+        if (e.message === 'offline' && !navigator.onLine) break;   /* sin red: se sigue cuando vuelva (evento «online») */
+        await new Promise(r => setTimeout(r, Math.min(300000, 1000 * Math.pow(2, j.n))));
+      }
       qstatus();
     }
   } finally { TV.pumping = false; qstatus(); }
 }
-function enqueue(job) { TV.queue = TV.queue.filter(x => !(x.c === job.c && x.kind === job.kind && x.k === job.k)); TV.queue.push(job); qstatus(); pump(); }
+async function enqueue(job) { TV.queue = TV.queue.filter(x => jobKey(x) !== jobKey(job)); TV.queue.push(job); qstatus(); await obxPut(job); pump(); }
+/* al abrir la app: recuperar lo que quedó sin subir */
+async function resume() { const L0 = (await obxAll()) || []; L0.forEach(j => { if (!TV.queue.some(x => jobKey(x) === jobKey(j))) TV.queue.push(j); }); if (TV.queue.length) { qstatus(); pump(); } }
+window.addEventListener('online', () => { if (TV.queue.length) pump(); });
+async function clearOutbox() { TV.queue = []; try { const d = await obx(); d.close(); } catch (e) {} obxDB = null; try { indexedDB.deleteDatabase(OBX); } catch (e) {} }
 function qstatus() { const el = $('#tq'); if (el) el.textContent = TV.queue.length ? (TV.qerr ? t('queueErr', { n: TV.queue.length }) : t('queue', { n: TV.queue.length })) : ''; }
 
 /* ---- LanguageTool con lista local de palabras permitidas: https://dev.languagetool.org/public-http-api */
@@ -140,7 +162,7 @@ function addHTML(c) {
     <label class="small" for="ta_photo">${esc(t('fPhoto'))}</label><input class="field" type="file" id="ta_photo" accept="image/*">${f.photo ? `<img class="bigpic photo" src="data:image/jpeg;base64,${f.photo}" alt="">` : ''}
     ${TV.lt ? `<div class="fb ${TV.lt.ok ? 'ok' : TV.lt.err ? 'warn' : 'bad'} mt small" id="tlt">${TV.lt.ok ? esc(t('ltOk')) : TV.lt.err ? esc(t('ltDown')) : TV.lt.m.map(m => `<div><b>${esc(m.w)}</b>: ${esc(m.msg)}${m.rep.length ? ' → ' + esc(m.rep.join(', ')) : ''} <button class="linkbtn" data-a="tallow" data-w="${esc(m.w)}">${esc(t('allow'))}</button></div>`).join('')}</div>` : ''}
     ${TV.err ? `<div class="fb bad mt small">${esc(TV.err)}</div>` : ''}
-    <div class="btns two mt"><button class="btn s" data-a="tlt" id="tltb">${esc(TV.ltBusy ? t('checking') : t('check'))}</button><button class="btn" data-a="tadd" id="tadd">${esc(TV.saving ? t('saving') : t('save'))}</button></div>
+    <div class="btns two mt"><button class="btn s" data-a="tlt" id="tltb">${esc(TV.ltBusy ? t('checking') : t('check'))}</button><button class="btn" data-a="tadd" id="tadd"${TV.saving ? ' disabled' : ''}>${esc(TV.saving ? t('saving') : t('save'))}</button></div>
     <p class="small"><a href="https://languagetool.org" target="_blank" rel="noopener">${esc(t('lt'))}</a></p></div>`;
 }
 function recList(c) {
@@ -249,16 +271,17 @@ async function startRec() {
   catch (e) { R.on = false; R.err = t('micDenied'); X.render(); }
 }
 const A = {
-  ttab: d => { TV.tab = d.k; TV.sheet = null; X.render(); },
+  ttab: d => { if (d.k !== TV.tab) micOff(); TV.tab = d.k; TV.sheet = null; X.render(); },
   tf: d => { TV.f = d.v; TV.n = 40; X.render(); },
   tmore: () => { TV.n += 120; X.render(); },
   tsheet: d => { TV.sheet = { k: d.k }; X.render(); },
   tclose: () => { TV.sheet = null; X.render(); },
   treg: d => { readForm(); TV.form.r = d.v; X.render(); },
   tallow: d => { allow(TV.c, d.w); TV.lt.m = TV.lt.m.filter(m => m.w !== d.w); if (!TV.lt.m.length) TV.lt = { ok: 1 }; X.render(); },
-  tlt: async () => { readForm(); const c = TV.c, txt = [TV.form.tx].concat(c === 'tico' ? [TV.form.ej] : []).filter(Boolean).join('\n'); if (!txt) return; TV.ltBusy = true; X.render();
+  tlt: async () => { readForm(); const c = TV.c, txt = [TV.form.tx].concat(c === 'tico' ? [TV.form.ej] : []).filter(Boolean).join('\n'); if (!txt) { X.toast(t('ltEmpty')); const i = $('#ta_tx'); if (i) i.focus(); return; } TV.ltBusy = true; X.render();
     try { const m = await ltCheck(c, txt); TV.lt = m.length ? { m } : { ok: 1 }; } catch (e) { TV.lt = { err: 1 }; } TV.ltBusy = false; X.render(); },
   tadd: async () => {
+    if (TV.saving) return;   /* un doble toque no agrega la frase dos veces */
     readForm(); const c = TV.c, f = TV.form, gloss = c === 'pl' ? f.es : f.neu;
     if (!(f.tx || '').trim() || !(gloss || '').trim()) { TV.err = t('need'); X.render(); return; }
     TV.err = ''; TV.saving = true; X.render();
@@ -271,7 +294,7 @@ const A = {
       allowed[c] = null; String(e.tx).toLowerCase().split(/[^\p{L}]+/u).forEach(w => w && allow(c, w));
       if (f.photo) enqueue({ c, kind: 'img', k, b64: f.photo, meta: { at: Date.now(), by: X.me().id } });
       TV.form = { r: f.r }; TV.lt = null; X.toast(t('added', { s: sname(c) }));
-    } catch (er) { TV.err = er.message === 'offline' ? t('offline') : er.message; }
+    } catch (er) { TV.err = X.err(er.message); }   /* lo escrito se queda en el formulario */
     TV.saving = false; X.render();
   },
   trf: d => { TV.rf = d.v; TV.ri = 0; X.render(); },
@@ -291,7 +314,7 @@ const A = {
       if (base.tch) { const i = Number(k.slice(1)); const d = await PBSync.update(`courses/${c}/words.json`, x => { Object.assign(x.words[i], v, { at: Date.now() }); }, `frase del tutor: ${v.tx}`, { v: 1, words: [] }); PBSync.setFile(c, 'words', d.words); }
       else { const e = Object.assign({}, nowBy()); fs.forEach(f => { if (v[f] !== (base[f] || '')) e[f] = v[f]; }); await editTutor(c, k, x => { x.ed[k] = Object.keys(e).length > 2 ? e : Object.assign({ reset: true }, nowBy()); }, `tutor: editar ${k}`); }
       TV.sheet.mode = null; X.toast(t('edOk'));
-    } catch (er) { X.toast(er.message); }
+    } catch (er) { X.toast(X.err(er.message)); }
     X.render();
   },
   taccept: async () => { const c = TV.c, k = TV.sheet.k, sed = sprog(c).ed[k]; if (!sed) return; const e = Object.assign({}, nowBy()); ['tx', 'es', 'neu', 'pl', 'n'].forEach(f => { if (sed[f] != null) e[f] = sed[f]; });
@@ -304,9 +327,9 @@ const A = {
     TV.sheet = null; X.toast(t('delOk')); X.render(); },
   tphotodel: async () => { await PBSync.delMedia(TV.c, 'img', TV.sheet.k); X.render(); },
   tvoicedel: async () => { await PBSync.delMedia(TV.c, 'voice', TV.sheet.k); X.render(); },
-  treply: async d => { const c = TV.c, v = (($('#tr_' + d.id) || {}).value || '').trim(); if (!v) return;
+  treply: async d => { const c = TV.c, v = (($('#tr_' + d.id) || {}).value || '').trim(); if (!v) { X.toast(t('replyEmpty')); const i = $('#tr_' + d.id); if (i) i.focus(); return; }
     try { const r = await PBSync.update(`courses/${c}/asks.json`, x => { const q = (x.items || []).find(y => y.id === d.id); if (q) { q.a = v; q.at2 = Date.now(); q.aby = X.me().id; } }, 'respuesta del tutor', { v: 1, items: [] }); PBSync.setFile(c, 'asks', r.items); X.toast(t('replied')); }
-    catch (er) { X.toast(er.message); } X.render(); }
+    catch (er) { X.toast(X.err(er.message)); } X.render(); }
 };
 function curList(c) { if (TV.rf === 'one' && TV.one) return [TV.one]; const sk = TV.skip || {}; return recList(c).filter(k => !sk[k]); }
 const _recList = recList;
@@ -322,5 +345,8 @@ async function change(ev) {
   if (id === 'tphoto' && ev.target.files[0]) { const c = TV.c, k = TV.sheet.k; try { const b = await photo(ev.target.files[0]); enqueue({ c, kind: 'img', k, b64: b, meta: { at: Date.now(), by: X.me().id } }); } catch (e) {} return true; }
   return false;
 }
-window.Teach = { init(ctx) { X = ctx; }, html, A, input, change, TV, pump, queue: () => TV.queue, filtered, voiceState, reset() { TV.tab = 'add'; TV.sheet = null; TV.f = 'all'; TV.q = ''; TV.rec = null; TV.skip = {}; TV.rf = 'none'; } };
+/* el micrófono nunca queda encendido sin que se vea grabando */
+function micOff() { if (window.PBRec && PBRec.recording()) PBRec.cancel(); if (TV.rec && TV.rec.on) TV.rec = null; }
+document.addEventListener('visibilitychange', () => { if (document.hidden && window.PBRec && PBRec.recording()) { micOff(); if (X) X.render(); } });
+window.Teach = { init(ctx) { X = ctx; if (window.PBSync && PBSync.conf()) resume(); }, micOff, resume, clearOutbox, html, A, input, change, TV, pump, queue: () => TV.queue, filtered, voiceState, reset() { micOff(); TV.tab = 'add'; TV.sheet = null; TV.f = 'all'; TV.q = ''; TV.rec = null; TV.skip = {}; TV.rf = 'none'; } };
 })();

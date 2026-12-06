@@ -24,13 +24,13 @@ es: {
  soonLearn: 'Muy pronto: tu ruta por niveles, con lecciones cortas, repaso y racha.', soonTeach: 'Muy pronto: tu panel de tutor para agregar frases, grabar tu voz y responder preguntas.',
  ui: 'Idioma de la app', uiFixed: 'Al enseñar, la app va en tu idioma.',
  roles: 'Tus roles', r_learn: 'aprende', r_teach: 'enseña', c_pl: 'polaco', c_tico: 'español tico',
- sync: 'Sincronización', syncing: 'Sincronizando…', syncLast: 'Última sincronización: {t}', syncNever: 'nunca', syncNow: 'Sincronizar ahora',
+ sync: 'Sincronización', synced: 'Sincronizado ✓', syncing: 'Sincronizando…', syncLast: 'Última sincronización: {t}', syncNever: 'nunca', syncNow: 'Sincronizar ahora',
  syncOn: 'Conectado como {p}', devices: 'Dispositivos: {n}', devSee: 'Ver dispositivos', devT: 'Dispositivos conectados', devSub: 'Cada navegador y la app instalada cuentan aparte: en el iPad, Safari y la app de la pantalla de inicio son dos. Quitar uno lo borra de esta lista y de los recordatorios; su progreso ya está guardado. Si vuelves a abrir Puente Box en ese dispositivo, aparece otra vez.', devThis: 'Este dispositivo', devSeen: 'Último uso: {t}', devRen: 'Renombrar', devDel: 'Quitar', devSave: 'Guardar', devOld: 'Quitar los que no se usan hace más de 30 días ({n})', devGone: 'Quitado de la lista.', devApp: 'app instalada', devNamePh: 'Por ejemplo: iPad de la sala', devNameL: 'Nombre del dispositivo',
  now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', days: 'hace {n} días', days_1: 'hace {n} día',
  e_token: 'GitHub rechazó el token. Puede que haya vencido o se haya revocado.', e_forbidden: 'El token no tiene permiso para ese repo (Contents: lectura y escritura).',
- e_repo: 'No se encontró el repo, o el token no tiene acceso a él.', e_offline: 'Sin conexión. Se sincroniza al volver.', e_conflict: 'Otro dispositivo escribió al mismo tiempo. Se reintentará.',
+ e_repo: 'No se encontró el repo, o el token no tiene acceso a él.', e_offline: 'Sin conexión. Se sincroniza al volver.', e_act: 'No se pudo guardar: sin conexión. Vuelve a intentarlo cuando tengas internet.', e_ratelimit: 'GitHub pidió esperar un rato (demasiadas solicitudes en una hora). Se reintenta solo; tu progreso está guardado en este dispositivo.', e_server: 'GitHub no responde en este momento. Se reintenta solo; tu progreso está guardado en este dispositivo.', e_conflict: 'Otro dispositivo escribió al mismo tiempo. Se reintentará.',
  e_profile: 'Ese perfil no existe en profiles.json.', e_noinit: 'El repo de datos todavía no está preparado. Aarón debe prepararlo primero.', e_public: 'El repo de datos es público. Hazlo privado antes de seguir.', e_other: 'Algo salió mal: {e}',
- out: 'Desconectar este dispositivo', outQ: '¿Desconectar este dispositivo?', outSub: 'Se borran de este dispositivo el enlace y el progreso que no se haya sincronizado. Para volver, abre otra vez tu enlace.', outYes: 'Desconectar', cancel: 'Cancelar',
+ out: 'Desconectar este dispositivo', outQ: '¿Desconectar este dispositivo?', outPend: 'Hay {n} grabaciones o fotos que todavía no se subieron. Si sales ahora, se pierden: espera a tener conexión.', outSub: 'Se borran de este dispositivo el enlace y el progreso que no se haya sincronizado. Para volver, abre otra vez tu enlace.', outYes: 'Desconectar', cancel: 'Cancelar',
  admin: 'Repo de datos y enlaces', adminSub: 'Prepara el repo, crea los enlaces de cada perfil o cámbialos si se filtró uno.', adminBtn: 'Abrir', size: 'Tamaño aproximado del repo de datos: {s} (límite recomendado: 1 GB)', sizeBtn: 'Ver tamaño',
  sT: 'Repo de datos y enlaces',
  s1: '1. Crea el repo de datos **privado** (por ejemplo, puente-box-data).', s1b: 'Crear el repo en GitHub',
@@ -58,13 +58,13 @@ pl: {
  soonLearn: 'Już wkrótce: twoja ścieżka poziomów z krótkimi lekcjami, powtórkami i serią.', soonTeach: 'Już wkrótce: panel nauczyciela do dodawania zwrotów, nagrywania głosu i odpowiadania na pytania.',
  ui: 'Język aplikacji', uiFixed: 'Gdy uczysz, aplikacja jest w twoim języku.',
  roles: 'Twoje role', r_learn: 'uczy się', r_teach: 'uczy', c_pl: 'polski', c_tico: 'hiszpański z Kostaryki',
- sync: 'Synchronizacja', syncing: 'Synchronizuję…', syncLast: 'Ostatnia synchronizacja: {t}', syncNever: 'nigdy', syncNow: 'Synchronizuj teraz',
+ sync: 'Synchronizacja', synced: 'Zsynchronizowano ✓', syncing: 'Synchronizuję…', syncLast: 'Ostatnia synchronizacja: {t}', syncNever: 'nigdy', syncNow: 'Synchronizuj teraz',
  syncOn: 'Połączono jako {p}', devices: 'Urządzenia: {n}', devSee: 'Pokaż urządzenia', devT: 'Połączone urządzenia', devSub: 'Każda przeglądarka i zainstalowana aplikacja liczą się osobno: na iPadzie Safari i aplikacja z ekranu początkowego to dwa urządzenia. Usunięcie urządzenia usuwa je z tej listy i z przypomnień; jego postępy są już zapisane. Jeśli znów otworzysz Puente Box na tym urządzeniu, pojawi się ponownie.', devThis: 'To urządzenie', devSeen: 'Ostatnio używane: {t}', devRen: 'Zmień nazwę', devDel: 'Usuń', devSave: 'Zapisz', devOld: 'Usuń nieużywane od ponad 30 dni ({n})', devGone: 'Usunięto z listy.', devApp: 'aplikacja', devNamePh: 'Na przykład: iPad w salonie', devNameL: 'Nazwa urządzenia',
  now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', days: '{n} dni temu', days_1: '{n} dzień temu',
  e_token: 'GitHub odrzucił token. Mógł wygasnąć albo zostać unieważniony.', e_forbidden: 'Token nie ma uprawnień do tego repozytorium (Contents: odczyt i zapis).',
- e_repo: 'Nie znaleziono repozytorium albo token nie ma do niego dostępu.', e_offline: 'Brak połączenia. Synchronizacja nastąpi po powrocie.', e_conflict: 'Inne urządzenie zapisało w tym samym czasie. Spróbuję ponownie.',
+ e_repo: 'Nie znaleziono repozytorium albo token nie ma do niego dostępu.', e_offline: 'Brak połączenia. Synchronizacja nastąpi po powrocie.', e_act: 'Nie udało się zapisać: brak połączenia. Spróbuj ponownie, gdy będziesz mieć internet.', e_ratelimit: 'GitHub poprosił o chwilę przerwy (za dużo zapytań w ciągu godziny). Ponowi się samo; postępy są zapisane na tym urządzeniu.', e_server: 'GitHub teraz nie odpowiada. Ponowi się samo; postępy są zapisane na tym urządzeniu.', e_conflict: 'Inne urządzenie zapisało w tym samym czasie. Spróbuję ponownie.',
  e_profile: 'Tego profilu nie ma w profiles.json.', e_noinit: 'Repozytorium danych nie jest jeszcze przygotowane. Najpierw musi to zrobić Aarón.', e_public: 'Repozytorium danych jest publiczne. Zmień je na prywatne.', e_other: 'Coś poszło nie tak: {e}',
- out: 'Odłącz to urządzenie', outQ: 'Odłączyć to urządzenie?', outSub: 'Z tego urządzenia zostaną usunięte link i niezsynchronizowane postępy. Aby wrócić, otwórz ponownie swój link.', outYes: 'Odłącz', cancel: 'Anuluj',
+ out: 'Odłącz to urządzenie', outQ: 'Odłączyć to urządzenie?', outPend: 'Nagrania lub zdjęcia jeszcze niewysłane: {n}. Jeśli teraz wyjdziesz, przepadną — poczekaj na połączenie.', outSub: 'Z tego urządzenia zostaną usunięte link i niezsynchronizowane postępy. Aby wrócić, otwórz ponownie swój link.', outYes: 'Odłącz', cancel: 'Anuluj',
  admin: 'Repozytorium danych i linki', adminSub: 'Przygotuj repozytorium, utwórz linki dla każdego profilu albo zmień je, jeśli któryś wyciekł.', adminBtn: 'Otwórz', size: 'Przybliżony rozmiar repozytorium danych: {s} (zalecany limit: 1 GB)', sizeBtn: 'Pokaż rozmiar',
  sT: 'Repozytorium danych i linki',
  s1: '1. Utwórz **prywatne** repozytorium danych (np. puente-box-data).', s1b: 'Utwórz repozytorium na GitHubie',
@@ -129,6 +129,8 @@ const ICON = {
 const optName = o => t('o_' + o.r + '_' + o.c), optDesc = o => t('d_' + o.r + '_' + o.c);
 
 function ago(ts) { const s = (Date.now() - ts) / 1000; if (s < 60) return t('now'); if (s < 3600) return t('mins', { n: Math.floor(s / 60) }); if (s < 86400) return t('hours', { n: Math.floor(s / 3600) }); return t('days', { n: Math.floor(s / 86400) }); }
+/* error de una acción que escribe directo (no espera en cola): sin red no se guardó, hay que reintentar */
+function actMsg(e) { return e === 'offline' || /fetch|network|Failed/i.test(String(e || '')) ? t('e_act') : errMsg(e || 'other'); }
 function errMsg(e) { const k = 'e_' + e; return T.es[k] ? t(k) : t('e_other', { e: esc(e) }); }
 function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1).replace('.', ',') + ' MB' : n + ' KB'; }
 
@@ -217,7 +219,8 @@ function sheetHTML() {
       ${window.Cal ? `<button class="pi${L.mode === 'cal' ? ' on' : ''}" data-a="calopen">📅<span><b>${esc(calName())} ${calBadge()}</b><small>${esc(Cal.t('calSub'))}</small></span></button>` : ''}
       <button class="pi" data-a="home">🏠<span><b>${esc(t('home'))}</b></span></button></div>`;
   } else if (s.k === 'out') {
-    b = `<h3>${esc(t('outQ'))}</h3><p class="small">${esc(t('outSub'))}</p><div class="btns two"><button class="btn s" data-a="close">${esc(t('cancel'))}</button><button class="btn bad" data-a="outyes">${esc(t('outYes'))}</button></div>`;
+    const pend = window.Teach ? Teach.queue().length : 0;   /* grabaciones o fotos sin subir: avisar antes de perderlas */
+    b = `<h3>${esc(t('outQ'))}</h3><p class="small">${esc(t('outSub'))}</p>${pend ? `<div class="fb warn small" id="outpend">${esc(t('outPend', { n: pend }))}</div>` : ''}<div class="btns two"><button class="btn s" data-a="close">${esc(t('cancel'))}</button><button class="btn bad" data-a="outyes">${esc(t('outYes'))}</button></div>`;
   } else if (s.k === 'setup') b = setupHTML(s);
   else if (s.k === 'devs') b = devsHTML(s);
   return `<div class="ov" data-a="close" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="close">${esc(t('close'))}</button></div></div>`;
@@ -286,7 +289,8 @@ function bgCourse() {
   if (window.Learn && Learn.inSession()) return;
   clearTimeout(bgCourse.t); bgCourse.t = setTimeout(render, 80);
 }
-function toast(msg) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
+function toast(msg) { document.querySelectorAll('.toast').forEach(x => x.remove());   /* uno a la vez: si se apilan, se tapan y no se leen */
+  const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
 async function copyText(s) { try { await navigator.clipboard.writeText(s); } catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); } toast(t('copied')); }
 
 /* ------------------------------------------------------------ acciones */
@@ -305,12 +309,12 @@ async function linkWith(code) {
 const A = {
   tab: d => { V.tab = d.k === 'profile' ? 'profile' : 'course'; render(); },
   pick: d => { if (!myOpts().some(o => o.id === d.v)) return; L.mode = d.v; saveL(); V.sheet = null; V.tab = 'course'; if (window.Learn) Learn.reset(); if (window.Teach) Teach.reset(); render(); },
-  calopen: () => { L.mode = 'cal'; saveL(); V.sheet = null; Cal.open(); render(); },
-  home: () => { L.mode = null; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); render(); },
+  calopen: () => { L.mode = 'cal'; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); if (window.Teach) Teach.reset(); Cal.open(); render(); },
+  home: () => { L.mode = null; saveL(); V.sheet = null; if (window.Learn) Learn.reset(); if (window.Teach) Teach.reset(); render(); },
   picker: () => { V.sheet = { k: 'picker' }; render(); },
   close: () => { V.sheet = null; render(); },
   ui: d => { const o = curOpt(); if (!o || o.r !== 'learn') return; L.uiL[o.c] = d.v === 'pl' ? 'pl' : 'es'; saveL(); render(); },
-  syncnow: () => PBSync.run('manual'),
+  syncnow: async () => { await PBSync.run('manual'); const st = PBSync.state; toast(st.err ? errMsg(st.err) : t('synced')); },   /* que se note que sincronizó */
   devs: () => { V.sheet = { k: 'devs' }; render(); },
   devren: d => { if (V.sheet && V.sheet.k === 'devs') { V.sheet.ren = d.v || null; render(); const i = $('#dvname'); if (i) { i.focus(); i.select(); } } },
   devrensave: d => { const i = $('#dvname'), v = i ? i.value.trim().slice(0, 40) : '', cur = S.devs[d.v]; if (!cur) return; const o = Object.assign({}, cur, { t: Date.now() }); if (v && v !== devLabel(Object.assign({}, cur, { nm: '' }))) o.nm = v; else delete o.nm; S.devs[d.v] = o; saveS(); PBSync.soon(); V.sheet.ren = null; render(); },
@@ -319,6 +323,8 @@ const A = {
   theme: d => { L.theme = d.v === 'light' || d.v === 'dark' ? d.v : 'auto'; saveL(); applyTheme(); render(); },
   out: () => { V.sheet = { k: 'out' }; render(); },
   outyes: async () => { if (window.Push && S.p) { toast('…'); await Push.leave(S.p); }   /* antes de desconectar: que este navegador deje de recibir sus avisos */
+    if (window.Teach) Teach.clearOutbox();
+    if (window.Cal) Cal.reset();
     if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
     const code = PBSync.readCode(($('#wcode') || {}).value);
@@ -367,7 +373,7 @@ function back() {
   if (window.Teach && curOpt() && curOpt().r === 'teach') {
     if (Teach.TV.sheet) { Teach.A.tclose(); return true; }
     if (Teach.TV.tab !== 'add') { Teach.A.ttab({ k: 'add' }); return true; }
-    L.mode = null; saveL(); render(); return true;
+    L.mode = null; saveL(); Teach.reset(); render(); return true;
   }
   if (window.Learn && curOpt() && curOpt().r === 'learn') {
     const LV = Learn.LV;
@@ -375,7 +381,7 @@ function back() {
     if (window.Games && Games.GV.g) { Games.A.gquit(); return true; }
     if (Learn.inSession()) { Learn.A.lquit(); return true; }
     if (LV.tab !== 'path') { Learn.A.ltab({ k: 'path' }); return true; }
-    L.mode = null; saveL(); render(); return true;   /* de un curso, «atrás» lleva al inicio */
+    L.mode = null; saveL(); Learn.reset(); render(); return true;   /* de un curso, «atrás» lleva al inicio */
   }
   if (V.tab !== 'course') { V.tab = 'course'; render(); return true; } return false;
 }
@@ -414,7 +420,8 @@ function boot() {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
     const f = A[a.dataset.a] || (window.Cal && Cal.A[a.dataset.a]) || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
-    if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); f(a.dataset, a); }
+    if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); let r; try { r = f(a.dataset, a); } catch (e) { console.warn(e); toast(actMsg(e.message)); }
+      if (r && typeof r.catch === 'function') r.catch(e => { console.warn(e); toast(actMsg(e && e.message)); render(); }); }   /* ninguna acción falla en silencio */
   });
   app.addEventListener('input', ev => { if (window.Cal && Cal.input(ev)) return; if (window.Learn && Learn.input(ev)) return; if (window.Teach) Teach.input(ev); });
   app.addEventListener('change', ev => { if (window.Push && ev.target.closest('#pushcard')) { Push.change(ev); return; } if (window.Teach) Teach.change(ev); });
@@ -425,7 +432,7 @@ function boot() {
   });
   touchDev(true);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && PBSync.conf() && touchDev()) PBSync.soon(); });
-  const ctx = {
+  const ctx = { err: actMsg,
     S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
     lang, render, toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
     langFor: o => { const m = me(), nat = m && m.native === 'pl' ? 'pl' : 'es'; if (o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; } return nat; }, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
@@ -453,7 +460,8 @@ function boot() {
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {
       if (S.p === p && S.repo === repo) return;
-      if ((S.p || S.repo) && window.Push) Push.leave(S.p);   /* este navegador deja de recibir los avisos del perfil anterior */
+      if ((S.p || S.repo) && window.Push) Push.leave(S.p);
+      if ((S.p || S.repo) && window.Cal) Cal.reset();   /* cambios del calendario sin subir eran del perfil anterior */   /* este navegador deja de recibir los avisos del perfil anterior */
       if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
       S.p = p; S.repo = repo; touchDev(true);
     },

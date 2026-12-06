@@ -121,7 +121,7 @@ const lastW = await A.pg.evaluate(async () => {
   const ext = Learn.extra(); return { pwk: ext.pwk, pmet: ext.pmet.filter(Boolean).length };
 });
 ok(lastW.pmet === 3, 'la semana pasada de Aarón: 3 días con la meta');
-ok((J('social/duels.json').items || []).length === 1 && J('social/duels.json').items[0].w === null, 'la semana pasada (sin práctica de ninguno) ya quedó cerrada como empate');
+ok(!(J('social/duels.json') || { items: [] }).items.length, 'una semana en que nadie practicó no se guarda como duelo (antes quedaba como empate)');
 seed('social/duels.json', { v: 1, items: [] });   // se repite el cierre con datos simulados
 const sk = J('users/karolina/summary.json'); seed('users/karolina/summary.json', Object.assign({}, sk, { pwk: lastW.pwk, pmet: [true, false, false, false, false, false, false], pxpw: 200 }));
 await sync(A); await A.pg.waitForTimeout(500);

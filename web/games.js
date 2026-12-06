@@ -188,5 +188,5 @@ function autoplay() {
   }
   return { end: g.end, ok: g.ok, kind: g.kind };
 }
-window.Games = { init(ctx) { X = ctx; }, on: c => !!(GV.g && GV.g.c === c), html, A, key, list, listHTML, start, unitGame, exit, autoplay, available, pool, timers: () => T.ids.size, GV, name };
+window.Games = { init(ctx) { X = ctx; }, abort() { clearAll(); GV.g = null; }, on: c => !!(GV.g && GV.g.c === c), html, A, key, list, listHTML, start, unitGame, exit, autoplay, available, pool, timers: () => T.ids.size, GV, name };
 })();

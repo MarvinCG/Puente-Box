@@ -308,6 +308,6 @@ const A = {
 function input(ev) { if (!CV.form || !ev.target.closest('#cform')) return false; const p = document.getElementById('cprev'); if (p) p.textContent = preview(); return true; }
 function back() { if (CV.form) { A.calclose(); return true; } return false; }
 
-window.Cal = { init(ctx) { X = ctx; }, html, open, A, input, back, newCount, tick: flush, CV, t,
+window.Cal = { init(ctx) { X = ctx; }, reset() { Q = {}; saveQ(); CV.form = null; MEMO = { src: null, q: null, map: null }; }, html, open, A, input, back, newCount, tick: flush, CV, t,
   _: { wall, dayKey, occ, offset, addDays, range, build, events, Q: () => Q } };
 })();

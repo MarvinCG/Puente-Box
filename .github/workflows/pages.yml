@@ -47,7 +47,11 @@ jobs:
           python3 tools/piper_audio.py
 
       - name: Estampar la versión de la caché sin conexión
-        run: sed -i "s/pb-dev/pb-${GITHUB_SHA::8}/" web/sw.js
+        run: |
+          sed -i "s/pb-dev/pb-${GITHUB_SHA::8}/" web/sw.js
+          MEDIA=$(cd web && find a e icons -type f | sort | xargs sha1sum | sha1sum | cut -c1-10)
+          sed -i "s/pb-media-dev/pb-media-${MEDIA}/" web/sw.js
+          grep -q "pb-media-${MEDIA}" web/sw.js
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

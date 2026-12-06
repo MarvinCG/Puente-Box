@@ -21,9 +21,9 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `push.js` | **Push**: configuración de recordatorios y suscripción Web Push. |
 | `games.js` | **Games**: los 11 juegos. |
 | `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
-| `recorder.js` | Grabación con el micrófono y conversión a MP3 (carga `vendor/lame.min.js` solo al grabar). |
+| `recorder.js` | Grabación con el micrófono y conversión a MP3 (carga `vendor/lame.min.js` solo al grabar). `cancel()` apaga el micrófono sin guardar. |
 | `app.js` | El armazón: perfiles, enlace personal, inicio, selector de curso, Perfil, dispositivos conectados, tema. Une todos los módulos con un objeto `ctx` común. |
-| `sw.js` | Service worker. Los archivos de la app van primero por red; emojis, íconos y audio van primero por caché. También recibe los avisos. |
+| `sw.js` | Service worker. Los archivos de la app van primero por red (caché `pb-<sha>`). Emojis, íconos y audio generado van primero por caché, en una aparte (`pb-media-<huella>`) que sobrevive a las actualizaciones. `pb-meta` anota de qué perfil es el navegador. También recibe los avisos. |
 | `style.css` | Estilos, incluidos el diseño ancho (tablet y PC) y el modo oscuro. |
 
 ### Cómo se pinta la pantalla
@@ -47,6 +47,16 @@ courses/<pl|tico>/                words, edits, asks, voice.json + voice/*.mp3, 
 social/                           duels, challenges, reactions, calendar
 push/<perfil>.json, vapid.json, state.json   recordatorios
 ```
+
+## Qué guarda cada dispositivo
+- **`localStorage`:**
+  - `puente.v1` (progreso, con el token del enlace) y `puente.local` (ajustes del dispositivo: modo, idioma, tema, escribir, navidad);
+  - copias de lectura: perfiles, social, calendario, índices de voz y fotos;
+  - `puente.calq`: cambios del calendario sin subir.
+- **IndexedDB:**
+  - `puentebox`: audio y fotos descargados;
+  - `puentebox-outbox`: grabaciones y fotos esperando subirse.
+- **Al tocar «Salir»** se borra todo lo anterior, después de avisar si hay algo sin subir.
 
 ## Dispositivos conectados
 - Cada navegador y cada app instalada tienen su propio identificador. En el iPad, Safari y la app de la pantalla de inicio cuentan como dos.

@@ -137,6 +137,19 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - en un curso o en el calendario, vuelve al inicio.
   - Solo en el inicio sale de la app.
 
+**Revisión a fondo (diciembre)**, con pruebas automáticas que tocan todos los botones de cada pantalla (`test_f14`), comparan dos dispositivos (`test_f15`) y revisan todas las pantallas en claro, oscuro, angosto, horizontal y PC (`test_f16`):
+- **Grabaciones y fotos:** la cola de subida se guarda en el dispositivo (IndexedDB), así que sobrevive a cerrar la app y nunca descarta nada. Sube sola al volver la conexión, y «Salir» avisa si queda algo pendiente.
+- **Récords de los juegos:** se sincronizan (gana el más alto).
+- **Micrófono:** se apaga al cambiar de pestaña o de pantalla y al pasar la app a segundo plano.
+- **Juego abierto:** se cierra (con su reloj) al cambiar de curso, ir al inicio o abrir el calendario.
+- **Dobles toques:** ya no duplican retos, reacciones, frases del tutor ni suscripciones.
+- **Errores:** ninguna acción falla en silencio; los mensajes salen en tu idioma y son claros. «Sin conexión» se distingue de «GitHub pidió esperar» y de «GitHub no responde».
+- **Avisos:** salen de uno en uno, y ⟳ confirma «Sincronizado ✓».
+- **«Salir»:** no deja en el dispositivo el calendario, el audio descargado ni la cola.
+- **Audio sin conexión:** el descargado ya no se borra con cada actualización de la app.
+- **Retos y duelos:** una semana sin práctica de nadie ya no cuenta como duelo empatado.
+- **Ajustes de pantalla:** la unidad actual se puede cerrar en la ruta; el foco del teclado se ve en fondo claro; la etiqueta de registro tiene contraste suficiente.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -144,7 +157,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F13) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F16) y pruebas de Python de la ruta y la importación
 python3 icon.py   # regenera los íconos
 ```
 

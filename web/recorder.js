@@ -38,6 +38,8 @@ function cleanup() {
   stream = rec = ac = an = null;
 }
 const recording = () => !!rec;
+/** cancelar sin guardar: apaga el micrófono ya (al cambiar de pantalla o pasar a segundo plano) */
+function cancel() { clearTimeout(stopTimer); cancelAnimationFrame(raf); if (rec) { rec.onstop = null; try { rec.stop(); } catch (e) {} } cleanup(); }
 
 /** Blob (webm/ogg/mp4 from MediaRecorder) -> { b64, url, secs } */
 async function toMp3(blob) {
@@ -73,5 +75,5 @@ async function toMp3(blob) {
   let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return { b64: btoa(bin), url: URL.createObjectURL(mp3), secs: Math.round(pcm.length / RATE * 10) / 10, bytes: bytes.length };
 }
-window.PBRec = { supported, start, stop, recording, toMp3 };
+window.PBRec = { supported, start, stop, recording, cancel, toMp3 };
 })();
