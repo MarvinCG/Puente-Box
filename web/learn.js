@@ -151,10 +151,21 @@ const words = c => Object.keys(C(c).items).filter(k => C(c).items[k].t === 'w');
 const live = c => words(c).filter(k => hidOf(c, k) === 0);
 
 /* ------------------------------------------------------------ voz: la del tutor primero; generada solo en el curso polaco */
+/* frases gemelas: el mismo texto en dos claves (p. ej. una línea de diálogo y la frase suelta). Basta grabar una. */
+const TWIN = {};
+function twins(c) {
+  const its = C(c).items; if (TWIN[c] && TWIN[c].src === its) return TWIN[c].map;
+  const by = {}, map = {}; for (const k in its) { const x = its[k]; if (!x || !x.tx) continue; const n = x.tx.trim().toLowerCase().replace(/\s+/g, ' '); (by[n] = by[n] || []).push(k); }
+  for (const n in by) if (by[n].length > 1) by[n].forEach(k => { map[k] = by[n].filter(j => j !== k); });
+  TWIN[c] = { src: its, map }; return map;
+}
+/** la gemela que ya tiene grabación del tutor (para no grabar dos veces lo mismo) */
+function twinVoice(c, k) { const v = window.PBSync && PBSync.voice(c), it = item(c, k); if (!v || !it) return null; for (const j of twins(c)[k] || []) { const m = v.meta(j), jt = item(c, j); if (m && jt && (!m.tx || m.tx === jt.tx) && jt.tx === it.tx) return j; } return null; }
 function voiceSrc(c, k) {
   const it = item(c, k); if (!it) return null;
   const v = window.PBSync && PBSync.voice(c), m = v && v.meta(k);
   if (m && (!m.tx || m.tx === it.tx)) return { kind: 'tutor' };
+  const tw = twinVoice(c, k); if (tw) return { kind: 'tutor', key: tw };
   if (c === 'pl' && C('pl').cfg.voices.indexOf('generated') >= 0 && !(it._ed && it.tx !== C(c).items[k].tx)) return { kind: 'gen', url: 'a/pl/' + k + '.mp3' };
   return null;
 }
@@ -163,7 +174,7 @@ let AU = null;
 async function play(c, k, slow) {
   const s = voiceSrc(c, k); if (!s) return false;
   let url = s.url;
-  if (s.kind === 'tutor') { const b = await PBSync.voice(c).get(k); if (!b) return false; url = 'data:audio/mpeg;base64,' + b; }
+  if (s.kind === 'tutor') { const b = await PBSync.voice(c).get(s.key || k); if (!b) return false; url = 'data:audio/mpeg;base64,' + b; }
   try {
     if (!AU) AU = new Audio();
     AU.pause(); AU.src = url; AU.playbackRate = slow ? 0.75 : 1;
@@ -929,6 +940,7 @@ function autoplay(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
+  twinVoice,
   streakView, streakChip, activeToday, bestStreak, buzz,
   wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,

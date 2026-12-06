@@ -33,7 +33,7 @@ Una sola app para aprender y enseñar **polaco** y **español de Costa Rica**: u
 - **Voces**: en el curso polaco, la de Karolina donde grabó y la voz generada donde no; en el curso tico, solo la de Aarón. Descarga de todo el audio para usar sin conexión.
 - Tema navideño Costa Rica · Polonia (Perfil › Tema navideño).
 
-**Fase 3** — enseñar (`web/teach.js`): Agregar (LanguageTool + lista local, emoji automático, foto), Grabar en serie con cola de subida, Frases con filtros (sin voz, desactualizadas, sin foto, ocultas, por revisar, corregidas por el estudiante, con preguntas, favoritas del estudiante), Preguntas y panel del Estudiante.
+**Fase 3** — enseñar (`web/teach.js`): Agregar (LanguageTool + lista local, emoji automático, foto), Grabar en serie con cola de subida (la grabación aparece al instante y el MP3 se codifica en un worker; la misma frase en dos claves se graba una sola vez), Frases con filtros (sin voz, desactualizadas, sin foto, ocultas, por revisar, corregidas por el estudiante, con preguntas, favoritas del estudiante), Preguntas y panel del Estudiante.
 
 **Fase 4** — juntos (`web/social.js`): el avance del otro, duelo semanal (gana quien cumpla más días su meta; desempate por XP), retos con bonus y reacciones rápidas.
 

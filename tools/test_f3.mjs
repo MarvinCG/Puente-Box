@@ -90,8 +90,19 @@ await K.pg.screenshot({ path: join(ROOT, 'shots/f3_agregar.png'), fullPage: true
 await K.pg.click('[data-a="ttab"][data-k="rec"]');
 ok((await K.pg.textContent('#trecof')).includes('z'), 'contador «X z Y twoim głosem»');
 fail = 1;
-await K.pg.click('#trstart'); await K.pg.waitForTimeout(1300); await K.pg.click('#trstop'); await K.pg.waitForTimeout(800);
-ok(!!(await K.pg.$('#tprev')), 'escuchar la grabación antes de guardar');
+await K.pg.click('#trstart'); await K.pg.waitForSelector('#trstop', { timeout: 3000 }); await K.pg.waitForTimeout(1300);
+const tStop = Date.now(); await K.pg.click('#trstop'); await K.pg.waitForSelector('#tprev', { timeout: 3000 });
+ok(Date.now() - tStop < 600, 'la grabación aparece al instante al parar (' + (Date.now() - tStop) + ' ms)');
+await K.pg.waitForFunction(() => Teach.TV.rec && Teach.TV.rec.b64, null, { timeout: 8000 });
+ok(await K.pg.evaluate(() => /^blob:/.test(document.querySelector('#tprev').src)), 'la vista previa pasa al MP3 recortado');
+ok(await K.pg.evaluate(() => !window.lamejs), 'el MP3 se codifica en un worker (la página no carga lamejs)');
+/* frases gemelas: la línea de diálogo y la frase suelta con el mismo texto comparten grabación */
+const tw = await K.pg.evaluate(() => { const its = LearnCourse('pl').items, by = {}; let pair = null;
+  for (const k in its) { const n = (its[k].tx || '').trim().toLowerCase(); if (by[n] && !pair) pair = [by[n], k]; by[n] = by[n] || k; }
+  if (!pair) return 'sin pares';
+  const real = PBSync.voice, fake = c => { const v = real(c); return Object.assign({}, v, { meta: k => k === pair[0] ? { tx: its[pair[0]].tx } : v.meta(k), has: k => k === pair[0] || v.has(k) }); };
+  PBSync.voice = fake; const r = Learn.twinVoice('pl', pair[1]); PBSync.voice = real; return r === pair[0] ? 'ok' : 'mal ' + pair + ' ' + r; });
+ok(tw === 'ok', 'misma frase en dos claves: basta una grabación (' + tw + ')');
 const k1 = await K.pg.evaluate(() => { const ks = Teach.TV; return null; });
 await K.pg.click('#trsave'); await K.pg.waitForTimeout(200);
 ok(!!(await K.pg.$('#trstart')), 'pasa sola a la siguiente frase sin esperar la subida');

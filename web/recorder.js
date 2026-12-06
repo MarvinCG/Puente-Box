@@ -14,7 +14,9 @@ async function start(levelCb, autoStop) {
   chunks = [];
   rec = new MediaRecorder(stream);
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const started = new Promise(ok => { rec.onstart = ok; setTimeout(ok, 1500); });
   rec.start();
+  await started;   // la interfaz dice «graba» solo cuando el micrófono ya está grabando: así no se pierde el inicio
   try {   // live level meter
     ac = new (window.AudioContext || window.webkitAudioContext)();
     const src = ac.createMediaStreamSource(stream); an = ac.createAnalyser(); an.fftSize = 512; src.connect(an);
@@ -41,39 +43,63 @@ const recording = () => !!rec;
 /** cancelar sin guardar: apaga el micrófono ya (al cambiar de pantalla o pasar a segundo plano) */
 function cancel() { clearTimeout(stopTimer); cancelAnimationFrame(raf); if (rec) { rec.onstop = null; try { rec.stop(); } catch (e) {} } cleanup(); }
 
-/** Blob (webm/ogg/mp4 from MediaRecorder) -> { b64, url, secs } */
-async function toMp3(blob) {
+/** Blob de MediaRecorder -> PCM mono 16 bits a 24 kHz, recortado y normalizado (rápido: lo hace el navegador) */
+async function prepare(blob) {
   const C = window.AudioContext || window.webkitAudioContext, ctx = new C();
   const ab = await blob.arrayBuffer();
   const audio = await new Promise((ok, bad) => { const p = ctx.decodeAudioData(ab, ok, bad); if (p && p.then) p.then(ok, bad); });
   try { ctx.close(); } catch (e) {}
-  // mix to mono
-  const n = audio.length, mono = new Float32Array(n);
+  const n = audio.length, sr = audio.sampleRate, mono = new Float32Array(n);
   for (let c = 0; c < audio.numberOfChannels; c++) { const d = audio.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / audio.numberOfChannels; }
-  // trim silence at both ends (keep 80 ms of air) and normalise to -1 dBFS
   let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(mono[i]));
   if (peak < 0.01) throw new Error('silence');
-  const th = Math.max(0.02, peak * 0.07), pad = Math.round(audio.sampleRate * 0.08);
-  let a = 0, b = n - 1; while (a < n && Math.abs(mono[a]) < th) a++; while (b > a && Math.abs(mono[b]) < th) b--;
-  a = Math.max(0, a - pad); b = Math.min(n - 1, b + pad * 2);
-  const cut = mono.subarray(a, b + 1), g = 0.89 / peak;
-  // resample with an offline context
-  const outLen = Math.ceil(cut.length * RATE / audio.sampleRate);
+  /* recorte de silencios por ventanas de 10 ms (energía, no muestras sueltas) y con margen amplio:
+     las consonantes suaves del inicio (cz, sz, s, f, h, p) tienen poca energía y antes se cortaban */
+  const w = Math.max(1, Math.round(sr * 0.01)), nw = Math.ceil(n / w), en = new Float32Array(nw);
+  let top = 0; for (let k = 0; k < nw; k++) { let s = 0; const e = Math.min(n, (k + 1) * w); for (let i = k * w; i < e; i++) s += mono[i] * mono[i]; en[k] = Math.sqrt(s / (e - k * w)); top = Math.max(top, en[k]); }
+  const th = Math.max(0.004, top * 0.03);
+  let a = 0, b = nw - 1; while (a < nw && en[a] < th) a++; while (b > a && en[b] < th) b--;
+  const lead = Math.round(0.25 / 0.01), tail = Math.round(0.3 / 0.01);
+  const s0 = Math.max(0, (a - lead) * w), s1 = Math.min(n, (b + 1 + tail) * w);
+  const cut = mono.subarray(s0, s1), g = 0.89 / peak;
+  const outLen = Math.ceil(cut.length * RATE / sr);
   const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, off = new OC(1, outLen, RATE);
-  const src = off.createBuffer(1, cut.length, audio.sampleRate); src.getChannelData(0).set(cut);
+  const src = off.createBuffer(1, cut.length, sr); src.getChannelData(0).set(cut);
   const node = off.createBufferSource(); node.buffer = src; const gain = off.createGain(); gain.gain.value = g;
   node.connect(gain); gain.connect(off.destination); node.start();
   const rendered = await new Promise((ok, bad) => { off.oncomplete = e => ok(e.renderedBuffer); const p = off.startRendering(); if (p && p.then) p.then(ok, bad); });
   const f = rendered.getChannelData(0), pcm = new Int16Array(f.length);
-  for (let i = 0; i < f.length; i++) { const s = Math.max(-1, Math.min(1, f[i])); pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
-  // fade in/out 10 ms against clicks
+  for (let i = 0; i < f.length; i++) { const v = Math.max(-1, Math.min(1, f[i])); pcm[i] = v < 0 ? v * 0x8000 : v * 0x7fff; }
   const fd = Math.round(RATE * 0.01); for (let i = 0; i < fd && i < pcm.length; i++) { pcm[i] = pcm[i] * i / fd; pcm[pcm.length - 1 - i] = pcm[pcm.length - 1 - i] * i / fd; }
+  return pcm;
+}
+/* codificación MP3 en un Web Worker; si el navegador no lo permite, en el hilo principal como antes */
+let W = null, wid = 0; const waits = {};
+function worker() {
+  if (W === false) return null;
+  try { W = W || new Worker('mp3worker.js'); W.onmessage = e => { const r = waits[e.data.id]; delete waits[e.data.id]; if (r) e.data.err ? r.bad(new Error(e.data.err)) : r.ok(e.data.mp3); }; W.onerror = () => { Object.keys(waits).forEach(k => { waits[k].bad(new Error('worker')); delete waits[k]; }); W = false; }; return W; }
+  catch (e) { W = false; return null; }
+}
+/** precargar el worker al empezar a grabar, para que al parar ya esté listo */
+function warm() { worker(); }
+function encMain(pcm) {
   const enc = new window.lamejs.Mp3Encoder(1, RATE, KBPS), parts = [];
   for (let i = 0; i < pcm.length; i += 1152) { const o = enc.encodeBuffer(pcm.subarray(i, i + 1152)); if (o.length) parts.push(new Uint8Array(o)); }
   const fl = enc.flush(); if (fl.length) parts.push(new Uint8Array(fl));
-  const mp3 = new Blob(parts, { type: 'audio/mpeg' }), bytes = new Uint8Array(await mp3.arrayBuffer());
-  let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return { b64: btoa(bin), url: URL.createObjectURL(mp3), secs: Math.round(pcm.length / RATE * 10) / 10, bytes: bytes.length };
+  let n = 0; parts.forEach(p => n += p.length); const out = new Uint8Array(n); n = 0; parts.forEach(p => { out.set(p, n); n += p.length; }); return out;
 }
-window.PBRec = { supported, start, stop, recording, cancel, toMp3 };
+async function encode(pcm, mainFallback) {
+  const w = worker();
+  if (w) { try { return await new Promise((ok, bad) => { const id = ++wid; waits[id] = { ok, bad }; w.postMessage({ id, pcm, rate: RATE, kbps: KBPS }); }); } catch (e) {} }
+  await mainFallback(); return encMain(pcm);
+}
+/** Blob -> { b64, url, secs, bytes }. mainFallback carga lamejs en la página si el worker falla. */
+async function toMp3(blob, mainFallback) {
+  const pcm = await prepare(blob), secs = Math.round(pcm.length / RATE * 10) / 10;
+  const bytes = await encode(pcm.slice(), mainFallback || (async () => {}));
+  const mp3 = new Blob([bytes], { type: 'audio/mpeg' });
+  let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return { b64: btoa(bin), url: URL.createObjectURL(mp3), secs, bytes: bytes.length };
+}
+window.PBRec = { supported, start, stop, recording, cancel, toMp3, warm };
 })();

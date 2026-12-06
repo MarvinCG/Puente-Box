@@ -26,7 +26,7 @@ Medido con `tools/test_f7.mjs` (Playwright, Chrome sin interfaz, **CPU 4 veces m
 4. **Lecciones:** los distractores de los ejercicios salen de un índice por unidad, en lugar de barajar las 633 frases en cada ejercicio (abrir una lección pasó de ~22 a ~4 ms).
 5. **Juegos:** la lista de juegos disponibles se recalcula solo si cambian el curso, las grabaciones o lo oculto (Repaso pasó de 28 a ~6 ms).
 6. **Lo que no se ve no se dibuja:** `content-visibility: auto` en las unidades cerradas y en las filas de las listas largas.
-7. **Carga:** el codificador MP3 (`vendor/lame.min.js`, 150 KB) ya no se descarga al abrir la app: se carga la primera vez que un tutor graba. Las imágenes de las unidades se cargan al aparecer (`loading="lazy"`).
+7. **Carga:** el codificador MP3 (`vendor/lame.min.js`, 150 KB) ya no se descarga al abrir la app: lo carga un Web Worker (`mp3worker.js`) al empezar a grabar, y codifica fuera del hilo principal, así que al parar la grabación aparece al instante. Las imágenes de las unidades se cargan al aparecer (`loading="lazy"`).
 
 ## Peso de la app (sin comprimir)
 

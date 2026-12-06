@@ -21,7 +21,8 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `push.js` | **Push**: configuración de recordatorios y suscripción Web Push. |
 | `games.js` | **Games**: los 11 juegos. |
 | `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
-| `recorder.js` | Grabación con el micrófono y conversión a MP3 (carga `vendor/lame.min.js` solo al grabar). `cancel()` apaga el micrófono sin guardar. |
+| `recorder.js` | Grabación con el micrófono: espera a que MediaRecorder arranque antes de decir «Grabando», recorta silencios por energía en ventanas de 10 ms (deja 250 ms antes y 300 ms después, para no comerse «cz», «sz», «s»…), normaliza y pasa a 24 kHz. `cancel()` apaga el micrófono sin guardar. |
+| `mp3worker.js` | Codifica el MP3 con `vendor/lame.min.js` en un Web Worker. Al parar, el panel muestra la grabación al instante y el MP3 se prepara detrás; «Guardar» espera si aún no está. |
 | `app.js` | El armazón: perfiles, enlace personal, inicio, selector de curso, Perfil, dispositivos conectados, tema. Une todos los módulos con un objeto `ctx` común. |
 | `sw.js` | Service worker. Los archivos de la app van primero por red (caché `pb-<sha>`). Emojis, íconos y audio generado van primero por caché, en una aparte (`pb-media-<huella>`) que sobrevive a las actualizaciones. `pb-meta` anota de qué perfil es el navegador. También recibe los avisos. |
 | `style.css` | Estilos, incluidos el diseño ancho (tablet y PC) y el modo oscuro. |

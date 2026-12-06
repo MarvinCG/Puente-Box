@@ -14,7 +14,7 @@ es: {
  r_F: 'formal', r_N: 'neutral', r_I: 'informal', r_C: 'coloquial', check: 'Revisar ortografía', checking: 'Revisando…', ltOk: 'Sin errores de ortografía.', ltDown: 'No se pudo revisar ahora. Puedes guardar igual.', allow: 'Es correcto, permitir',
  save: 'Guardar', saving: 'Guardando…', added: 'Frase agregada. Ya está en la app de {s}.', need: 'Completa el texto y su traducción.', plRev: 'polaco pendiente',
  recT: 'Grabar en serie', recSub: 'Una tras otra: ver el texto, grabar, escuchar, guardar o repetir.', recOf: '{n} de {m} con tu voz', recFilter: 'Qué grabar', rf_none: 'Sin voz', rf_old: 'Desactualizadas', rf_fav: 'Favoritas de {s}', rf_hard: 'Difíciles para {s}', allUnits: 'Todas las unidades',
- recStart: '● Grabar', recStop: '■ Parar', recAgain: 'Repetir', recSave: 'Guardar y seguir', recSkip: 'Saltar', recDone: '¡Listo! No queda nada por grabar con este filtro.', noMic: 'Este navegador no puede grabar. Prueba con Chrome o Safari actualizados.', micDenied: 'No hay permiso para el micrófono.',
+ recStart: '● Grabar', recStop: '■ Parar', recAgain: 'Repetir', recSave: 'Guardar y seguir', recSkip: 'Saltar', recWait: 'Preparando el micrófono…', recNow: 'Grabando', recSaving: 'Guardando…', recSilent: 'No se oyó nada. Prueba otra vez, más cerca del micrófono.', recDone: '¡Listo! No queda nada por grabar con este filtro.', noMic: 'Este navegador no puede grabar. Prueba con Chrome o Safari actualizados.', micDenied: 'No hay permiso para el micrófono.',
  queue: 'Subiendo {n}…', queueErr: '{n} sin subir: se suben solas al volver la conexión.', queueErr_1: '1 sin subir: se sube sola al volver la conexión.', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
  f_all: 'Todas', f_none: 'Sin voz', f_old: 'Desactualizadas', f_nophoto: 'Sin foto', f_hid: 'Ocultas', f_rev: 'Por revisar', f_ed: 'Corregidas por {s}', f_ask: 'Con preguntas', f_fav: 'Favoritas de {s}', search: 'Buscar…', more: 'Mostrar más', none: 'Nada con este filtro.',
  edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
@@ -28,7 +28,7 @@ pl: {
  r_F: 'formalnie', r_N: 'neutralnie', r_I: 'nieformalnie', r_C: 'potocznie', check: 'Sprawdź pisownię', checking: 'Sprawdzam…', ltOk: 'Bez błędów pisowni.', ltDown: 'Nie udało się teraz sprawdzić. Możesz zapisać mimo to.', allow: 'Jest poprawne, zezwól',
  save: 'Zapisz', saving: 'Zapisuję…', added: 'Zwrot dodany. Jest już w aplikacji: {s}.', need: 'Uzupełnij tekst i tłumaczenie.', plRev: 'brak polskiego',
  recT: 'Nagrywanie seryjne', recSub: 'Jeden po drugim: zobacz tekst, nagraj, posłuchaj, zapisz albo powtórz.', recOf: '{n} z {m} twoim głosem', recFilter: 'Co nagrać', rf_none: 'Bez nagrania', rf_old: 'Nieaktualne', rf_fav: 'Ulubione: {s}', rf_hard: 'Trudne dla: {s}', allUnits: 'Wszystkie działy',
- recStart: '● Nagraj', recStop: '■ Stop', recAgain: 'Powtórz', recSave: 'Zapisz i dalej', recSkip: 'Pomiń', recDone: 'Gotowe! Z tym filtrem nie ma już nic do nagrania.', noMic: 'Ta przeglądarka nie może nagrywać. Spróbuj aktualnego Chrome albo Safari.', micDenied: 'Brak dostępu do mikrofonu.',
+ recStart: '● Nagraj', recStop: '■ Stop', recAgain: 'Powtórz', recSave: 'Zapisz i dalej', recSkip: 'Pomiń', recWait: 'Przygotowuję mikrofon…', recNow: 'Nagrywam', recSaving: 'Zapisuję…', recSilent: 'Nic nie było słychać. Spróbuj jeszcze raz, bliżej mikrofonu.', recDone: 'Gotowe! Z tym filtrem nie ma już nic do nagrania.', noMic: 'Ta przeglądarka nie może nagrywać. Spróbuj aktualnego Chrome albo Safari.', micDenied: 'Brak dostępu do mikrofonu.',
  queue: 'Wysyłam {n}…', queueErr: 'Niewysłane: {n}. Wyślą się same po powrocie połączenia.', queueErr_1: '1 niewysłane: wyśle się samo po powrocie połączenia.', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
  f_all: 'Wszystkie', f_none: 'Bez nagrania', f_old: 'Nieaktualne', f_nophoto: 'Bez zdjęcia', f_hid: 'Ukryte', f_rev: 'Do sprawdzenia', f_ed: 'Poprawione przez: {s}', f_ask: 'Z pytaniami', f_fav: 'Ulubione: {s}', search: 'Szukaj…', more: 'Pokaż więcej', none: 'Nic z tym filtrem.',
  edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
@@ -54,7 +54,7 @@ function keysOf(c) {
   KO[c] = { C, k }; return k;
 }
 function voiceState(c, k) {
-  const m = PBSync.voice(c).meta(k), it = window.Learn.item(c, k); if (!m) return 0; return !m.tx || !it || m.tx === it.tx ? 1 : 2;   // 0 sin voz · 1 bien · 2 desactualizada
+  const m = PBSync.voice(c).meta(k), it = window.Learn.item(c, k); if (!m) return window.Learn.twinVoice && window.Learn.twinVoice(c, k) ? 1 : 0; return !m.tx || !it || m.tx === it.tx ? 1 : 2;   // 0 sin voz · 1 bien (o la misma frase ya grabada en otra clave) · 2 desactualizada
 }
 const tutorHid = (c, k) => { const h = ((files(c).edits || {}).hid || {})[k]; return h && h.h ? (h.x ? 2 : 1) : 0; };
 const gl = (c, it) => c === 'pl' ? it.es : (it.neu || '') + (it.pl ? ' · ' + it.pl : '');
@@ -187,7 +187,7 @@ function recHTML(c) {
      <div class="wtx" lang="${c === 'pl' ? 'pl' : 'es'}">${esc(it.tx)}</div><div class="small">${esc(gl(c, it))}</div>
      <div class="meter"><i id="tlvl"></i></div>
      ${R.err ? `<div class="fb bad small">${esc(R.err)}</div>` : ''}
-     ${R.on ? `<button class="btn bad mt" data-a="trstop" id="trstop">${esc(t('recStop'))}</button>` : R.url ? `<audio controls src="${R.url}" id="tprev"></audio><div class="btns two mt"><button class="btn s" data-a="trstart">${esc(t('recAgain'))}</button><button class="btn" data-a="trsave" id="trsave">${esc(t('recSave'))}</button></div>` : `<button class="btn mt" data-a="trstart" id="trstart">${esc(t('recStart'))}</button>`}
+     ${R.on && R.wait ? `<button class="btn mt" id="trwait" disabled>${esc(t('recWait'))}</button>` : R.on ? `<button class="btn bad mt" data-a="trstop" id="trstop">● ${esc(t('recNow'))} · ${esc(t('recStop'))}</button>` : R.url ? `<audio controls src="${R.url}" id="tprev"></audio><div class="btns two mt"><button class="btn s" data-a="trstart">${esc(t('recAgain'))}</button><button class="btn" data-a="trsave" id="trsave" ${R.saving ? 'disabled' : ''}>${esc(t(R.saving ? 'recSaving' : 'recSave'))}</button></div>` : `<button class="btn mt" data-a="trstart" id="trstart">${esc(t('recStart'))}</button>`}
      <button class="btn g sm mt" data-a="trskip">${esc(t('recSkip'))}</button></div>`}
    <p class="small" id="tq"></p>`;
 }
@@ -267,10 +267,10 @@ function loadLame() {
   return lameP || (lameP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'vendor/lame.min.js'; sc.onload = res; sc.onerror = () => { lameP = null; rej(new Error('lame')); }; document.head.appendChild(sc); }));
 }
 async function startRec() {
-  const R = TV.rec = { on: true }; X.render();
-  loadLame().catch(() => {});
-  try { await PBRec.start(l => { const el = $('#tlvl'); if (el) el.style.width = Math.round(l * 100) + '%'; }, () => A.trstop()); }
-  catch (e) { R.on = false; R.err = t('micDenied'); X.render(); }
+  const R = TV.rec = { on: true, wait: true }; X.render();
+  PBRec.warm();
+  try { await PBRec.start(l => { const el = $('#tlvl'); if (el) el.style.width = Math.round(l * 100) + '%'; }, () => A.trstop()); if (TV.rec === R && R.on) { R.wait = false; X.render(); } }
+  catch (e) { R.on = false; R.wait = false; R.err = t('micDenied'); X.render(); }
 }
 const A = {
   ttab: d => { if (d.k !== TV.tab) micOff(); TV.tab = d.k; TV.sheet = null; X.render(); },
@@ -302,8 +302,17 @@ const A = {
   trf: d => { TV.rf = d.v; TV.ri = 0; X.render(); },
   trec1: d => { const c = TV.c; TV.tab = 'rec'; TV.sheet = null; TV.rf = 'one'; TV.one = d.k; TV.ri = 0; TV.rec = null; X.render(); },
   trstart: () => startRec(),
-  trstop: async () => { const R = TV.rec; if (!R || !R.on) return; R.on = false; try { const b = await PBRec.stop(); await loadLame(); const m = await PBRec.toMp3(b); R.b64 = m.b64; R.url = m.url; R.secs = m.secs; } catch (e) { R.err = t('micDenied'); } X.render(); },
-  trsave: () => { const c = TV.c, ks = curList(c), k = ks[TV.ri], R = TV.rec; if (!k || !R || !R.b64) return;
+  /* al parar se muestra la grabación al instante (audio crudo); el MP3 recortado se prepara detrás y reemplaza la vista previa */
+  trstop: async () => { const R = TV.rec; if (!R || !R.on || R.wait) return; R.on = false;
+    let b = null; try { b = await PBRec.stop(); } catch (e) {}
+    if (!b || !b.size) { R.err = t('micDenied'); X.render(); return; }
+    R.url = URL.createObjectURL(b); X.render();
+    R.job = PBRec.toMp3(b, loadLame).then(m => { R.b64 = m.b64; R.secs = m.secs; if (TV.rec !== R) return; const raw = R.url; R.url = m.url; const el = $('#tprev'); if (el && el.paused) el.src = m.url; setTimeout(() => URL.revokeObjectURL(raw), 30000); },
+      e => { if (TV.rec !== R) return; R.url = null; R.err = t(e && e.message === 'silence' ? 'recSilent' : 'micDenied'); X.render(); });
+  },
+  trsave: async () => { const c = TV.c, ks = curList(c), k = ks[TV.ri], R = TV.rec; if (!k || !R || R.saving) return;
+    if (!R.b64 && R.job) { R.saving = true; X.render(); try { await R.job; } catch (e) {} R.saving = false; if (TV.rec !== R) return; if (!R.b64) { X.render(); return; } }
+    if (!R.b64) return;
     enqueue({ c, kind: 'voice', k, b64: R.b64, meta: { at: Date.now(), tx: window.Learn.item(c, k).tx, by: X.me().id } });
     TV.rec = null; if (TV.rf === 'one') { TV.rf = 'none'; TV.one = null; } else if (TV.rf === 'fav' || TV.rf === 'hard' || TV.rf === 'none' || TV.rf === 'old') TV.skip = Object.assign(TV.skip || {}, { [k]: 1 }); X.render(); },
   trskip: () => { const ks = curList(TV.c); TV.skip = Object.assign(TV.skip || {}, { [ks[TV.ri]]: 1 }); TV.rec = null; X.render(); },
