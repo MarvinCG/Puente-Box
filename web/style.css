@@ -544,3 +544,4 @@ nav button{position:relative}
 
 /* ---------------- aviso de un toque para activar los recordatorios */
 .pbn{border:2px solid var(--co);background:var(--sky)}.pbn p{margin:0 0 6px}.pbn .btns{margin-top:6px}.pbn>.btn{width:auto}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}

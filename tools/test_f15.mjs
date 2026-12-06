@@ -204,6 +204,14 @@ const sum1 = await A.pg.evaluate(() => { const c = 'pl', L = Learn.lessons(c).fi
 ok(!/días seguidos/.test(sum1[0]) && sum1[1] === 'racha', 'primera lección del día: el resumen no repite la racha; la dice la pantalla grande');
 ok(/días seguidos/.test(sum1[2]), 'en las siguientes lecciones del día, el resumen sí la muestra');
 
+/* ---- buzón de preguntas: solo si quedan preguntas viejas sin responder */
+seed('courses/pl/asks.json', { v: 1, items: [] });
+await sync(A); await A.pg.evaluate(() => { __pb.L().mode = 'teach:tico'; Teach.TV.tab = 'add'; __pb.render(); });
+ok(await A.pg.$('[data-a="ttab"][data-k="asks"]') !== null, 'tutor: con una pregunta vieja sin responder, la pestaña «Preguntas» sigue');
+seed('courses/tico/asks.json', { v: 1, items: [{ id: 'q1', k: 'e19', q: '¿?', by: 'karolina', t: 1, a: 'listo', at2: 2 }] });
+await sync(A); await A.pg.evaluate(() => { Teach.TV.tab = 'add'; __pb.render(); });
+ok(await A.pg.$('[data-a="ttab"][data-k="asks"]') === null, 'sin preguntas pendientes, la pestaña desaparece (las preguntas van por chat)');
+
 /* ---- duelo vacío */
 seed('social/duels.json', { v: 1, items: [{ id: '2020-W01', wk: '2020-W01', r: { aaron: { days: 0, xp: 0 }, karolina: { days: 0, xp: 0 } }, w: null, t: 1 }, { id: '2020-W02', wk: '2020-W02', r: { aaron: { days: 3, xp: 40 }, karolina: { days: 2, xp: 30 } }, w: 'aaron', t: 2 }] });
 await sync(A); await A.pg.evaluate(() => { Learn.LV.sheet = null; Learn.LV.tab = 'social'; __pb.render(); }); await A.pg.waitForTimeout(200);

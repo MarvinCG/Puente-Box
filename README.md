@@ -150,6 +150,8 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - **Retos y duelos:** una semana sin práctica de nadie ya no cuenta como duelo empatado.
 - **Retos, uno por día:** cada tipo de reto se puede enviar una vez al día a la otra persona; después el botón queda «enviado hoy ✓». La lista muestra solo los activos y los cumplidos hoy, sin repetidos ni vencidos.
 - **Racha:** el resumen de la primera lección del día ya no repite la racha que enseguida muestra la pantalla grande.
+- **Preguntar por chat:** en la hoja de cada frase, «💬 Preguntar por chat» abre el menú de compartir del teléfono (WhatsApp, Instagram…) con solo la palabra. En PC ofrece WhatsApp o copiarla. Ya no hay chat dentro de la app: la pestaña «Preguntas» del tutor solo aparece si quedan preguntas viejas sin responder.
+- **Sin «Quitar de mi estudio»:** las frases ya quitadas siguen en Frases › Quitadas, con «Volver a estudiarla».
 - **Ajustes de pantalla:** la unidad actual se puede cerrar en la ruta; el foco del teclado se ve en fondo claro; la etiqueta de registro tiene contraste suficiente.
 
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).

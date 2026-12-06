@@ -149,12 +149,17 @@ await A.pg.click('#favgo'); const fv = await uiRun(A.pg); ok(fv.has('end'), '«R
 await A.pg.click('[data-a="ltab"][data-k="words"]'); await A.pg.fill('#lq', ''); await A.pg.click('#lwres .wrow');
 await A.pg.click('[data-a="ledit"]'); await A.pg.fill('#le_es', 'Hola (editado)'); await A.pg.click('[data-a="ledsave"]');
 ok(await A.pg.evaluate(() => Learn.item('pl', 'w000').es === 'Hola (editado)') && (await txt(A.pg)).includes('modificada'), 'modificar una frase');
-await A.pg.click('[data-a="lask"]'); await A.pg.click('[data-a="lasktag"][data-v="a_tr"]'); await A.pg.fill('#laskq', '¿Sirve en la tarde?'); await A.pg.click('#lasksend'); await A.pg.waitForTimeout(300);
-const ask = (J('courses/pl/asks.json').items || [])[0];
-ok(ask && ask.k === 'w000' && ask.by === 'aaron' && ask.q.startsWith('la traducción no calza — '), '«Pregunta al tutor» con motivo rápido llega a courses/pl/asks.json');
-await A.pg.click('[data-a="lhide"]');
-ok(await A.pg.evaluate(() => Learn.hidOf('pl', 'w000') === 1), 'quitar de mi estudio');
-await A.pg.click('[data-a="lwf"][data-v="hid"]'); ok((await A.pg.$$('#lwres .wr')).length === 1, 'aparece en Frases › Quitadas');
+/* preguntar por chat (menú de compartir con solo la palabra) y sin «Quitar de mi estudio» */
+const shared = await A.pg.evaluate(async () => { let got = null; navigator.share = async d => { got = d; }; document.querySelector('[data-a="lchat"]').click(); await new Promise(r => setTimeout(r, 50)); return got; });
+ok(shared && shared.text === (await A.pg.evaluate(() => Learn.item('pl', 'w000').tx.split(/\s+\/\s+/)[0])) && !shared.url, '«Preguntar por chat» abre el menú de compartir solo con la palabra');
+await A.pg.evaluate(async () => { navigator.share = undefined; document.querySelector('[data-a="lchat"]').click(); await new Promise(r => setTimeout(r, 50)); });
+ok(/wa\.me\/\?text=/.test(await A.pg.getAttribute('#lchatwa', 'href')) && await A.pg.$('#lchatcopy') !== null, 'sin menú de compartir (PC): WhatsApp o copiar la palabra');
+await A.pg.click('[data-a="ledcancel"]');
+ok(await A.pg.$('[data-a="lhide"]') === null && await A.pg.$('[data-a="lask"]') === null, 'ya no están «Quitar de mi estudio» ni «Pregunta al tutor»');
+ok(await A.pg.$('[data-a="lwf"][data-v="hid"]') === null, 'sin frases quitadas no aparece el filtro «Quitadas»');
+await A.pg.evaluate(() => { const S = __pb.S(); S.courses.pl.hid.w000 = { h: true, t: Date.now(), by: 'aaron' }; __pb.render(); });
+await A.pg.click('[data-a="lclose"]').catch(() => {}); await A.pg.evaluate(() => { Learn.LV.sheet = null; __pb.render(); });
+await A.pg.click('[data-a="lwf"][data-v="hid"]'); ok((await A.pg.$$('#lwres .wr')).length === 1, 'las que ya estaban quitadas siguen en Frases › Quitadas');
 await A.pg.click('#lwres .wrow'); await A.pg.click('[data-a="lhide"]'); ok(await A.pg.evaluate(() => Learn.hidOf('pl', 'w000') === 0), 'volver a estudiarla');
 await A.pg.click('[data-a="lwf"][data-v="all"]'); await A.pg.click('#lwres .wr:nth-child(3) .wrow');
 const delk = await A.pg.evaluate(() => Learn.LV.sheet.w);

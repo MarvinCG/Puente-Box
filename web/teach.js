@@ -237,7 +237,7 @@ function sheetHTML(c) {
     <div class="btns two mt"><button class="btn s" data-a="thide">${esc(h ? t('unhide') : t('hide'))}</button><button class="btn s bad" data-a="tdel">${esc(TV.sheet.del ? t('delQ') : t('del'))}</button></div>
     ${ph ? `<button class="btn g sm mt" data-a="tphotodel">${esc(t('photoDel'))}</button>` : ''}${v ? `<button class="btn g sm mt" data-a="tvoicedel">${esc(t('voiceDel'))}</button>` : ''}`;
 }
-const TABS = ['add', 'rec', 'items', 'asks', 'student', 'profile'];
+const TABS0 = ['add', 'rec', 'items', 'asks', 'student', 'profile'];
 const ICON = {
   add: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>', rec: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
   items: '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>', asks: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>',
@@ -245,8 +245,10 @@ const ICON = {
 };
 function safe(fn) { try { return fn(); } catch (e) { console.warn(e); return `<div class="card"><p>${esc(t('err'))}</p></div>`; } }
 function html(c, profileHTML) {
-  TV.c = c; if (TABS.indexOf(TV.tab) < 0) TV.tab = 'add';
   const pend = (files(c).asks || []).filter(q => !q.a).length;
+  /* las preguntas ahora van por chat: la pestaña solo aparece si quedan preguntas viejas sin responder */
+  const TABS = TABS0.filter(k => k !== 'asks' || pend || TV.tab === 'asks');
+  TV.c = c; if (TABS.indexOf(TV.tab) < 0) TV.tab = 'add';
   const body = TV.tab === 'profile' ? profileHTML() : safe(() => ({ add: addHTML, rec: recHTML, items: itemsHTML, asks: asksHTML, student: studentHTML })[TV.tab](c));
   const nav = `<nav>${TABS.map(k => `<button class="${TV.tab === k ? 'on' : ''}" data-a="ttab" data-k="${k}">${ICON[k]}<span>${esc(t(k))}${k === 'asks' && pend ? ` <em class="badge">${pend}</em>` : ''}</span></button>`).join('')}</nav>`;
   const sheet = TV.sheet ? `<div class="ov" data-a="tclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${safe(() => sheetHTML(c))}<button class="btn g sm mt2" data-a="tclose">✕</button></div></div>` : '';
