@@ -713,7 +713,7 @@ function sessHTML() {
     const acc = s.tot ? Math.round(100 * s.ok / s.tot) : 100;
     return top + `<div class="lsum"><div class="sumic">${s.perfect ? '🌟' : '🎉'}</div><h2>${esc(s.kind === 'cards' ? t('sumRev') : s.kind === 'dialog' ? t('sumDl') : t('sumTitle'))}</h2>
       <div class="sumxp">${esc(t('sumXp', { x: s.xp }))}</div><p>${esc(t('sumAcc', { p: acc }))}${s.items ? ' · ' + esc(t('sumNew', { n: s.steps.filter(x => x.type === 'intro').length })) : ''}</p>${s.perfect ? `<p><b>${esc(t('perfect'))}</b></p>` : ''}
-      <p class="small">🔥 ${esc(t('streakN', { n: streak() }))} · ${esc(t('xpToday', { x: xpOn(X.today()), g: goal() }))}</p>
+      <p class="small">${s.stkUp ? '' : `🔥 ${esc(t('streakN', { n: streak() }))} · `}${esc(t('xpToday', { x: xpOn(X.today()), g: goal() }))}</p>
       <button class="btn mt" data-a="lend" id="lend">${esc(t('cont'))}</button></div>`;
   }
   if (s.kind === 'cards') {

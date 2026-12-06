@@ -148,6 +148,8 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - **«Salir»:** no deja en el dispositivo el calendario, el audio descargado ni la cola.
 - **Audio sin conexión:** el descargado ya no se borra con cada actualización de la app.
 - **Retos y duelos:** una semana sin práctica de nadie ya no cuenta como duelo empatado.
+- **Retos, uno por día:** cada tipo de reto se puede enviar una vez al día a la otra persona; después el botón queda «enviado hoy ✓». La lista muestra solo los activos y los cumplidos hoy, sin repetidos ni vencidos.
+- **Racha:** el resumen de la primera lección del día ya no repite la racha que enseguida muestra la pantalla grande.
 - **Ajustes de pantalla:** la unidad actual se puede cerrar en la ruta; el foco del teclado se ve en fondo claro; la etiqueta de registro tiene contraste suficiente.
 
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).

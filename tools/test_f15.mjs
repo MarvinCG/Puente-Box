@@ -40,6 +40,7 @@ async function device(name, p) {
   await pg.goto('http://localhost:8788/#' + code(p)); await pg.waitForTimeout(1100);
   return { ctx, pg };
 }
+const wipe = () => { for (const k of Object.keys(files)) if (/^users\/aaron\//.test(k)) delete files[k]; };
 const sync = async d => { await d.pg.evaluate(() => PBSync.run('test')); await d.pg.waitForTimeout(250); };
 /* lo que debe ser igual en todos los dispositivos del mismo perfil */
 const view = d => d.pg.evaluate(() => {
@@ -137,7 +138,9 @@ const chb = await A.pg.$('[data-a="schal"]');
 if (chb) { await A.pg.evaluate(() => { const b = document.querySelector('[data-a="schal"]'); b.click(); b.click(); b.click(); }); await A.pg.waitForTimeout(800);
   await A.pg.evaluate(() => { const b = document.querySelector('[data-a="schal"]'); if (b) b.click(); }); await A.pg.waitForTimeout(500);
   ok(((J('social/challenges.json') || { items: [] }).items.length - ch0) === 1, 'cuatro toques en un reto lo envían una sola vez');
-  ok(/Ya le enviaste ese reto/.test(await A.pg.textContent('.toast').catch(() => '')), 'y avisa que ya está enviado');
+  ok(await A.pg.evaluate(() => { const b = document.querySelector('[data-a="schal"]'); return b.disabled && /enviado hoy/.test(b.textContent); }), 'el botón de ese reto queda «enviado hoy ✓» y bloqueado (uno por día)');
+  ok(await A.pg.evaluate(() => { const b = document.getElementById('schr'); return !!b && !b.disabled; }), 'el otro tipo de reto se puede enviar igual');
+  ok(await A.pg.evaluate(() => { Social.A.schal({ k: document.querySelector('[data-a="schal"]').dataset.k }); return true; }) && /Hoy ya le enviaste/.test(await A.pg.textContent('.toast').catch(() => '')), 'si igual se intenta, avisa «Hoy ya le enviaste ese reto»');
 } else ok(false, 'no se encontró el botón de reto');
 const nt = await A.pg.evaluate(async () => { Learn.A.lfav({ k: Learn.lessons('pl')[0].items[0] }); Learn.A.lfav({ k: Learn.lessons('pl')[0].items[0] }); Learn.A.lgoal({ v: 20 }); await new Promise(z => setTimeout(z, 50)); return document.querySelectorAll('.toast').length; });
 ok(nt <= 1, 'los avisos no se apilan: como mucho uno a la vez (' + nt + ')');
@@ -174,6 +177,32 @@ await A.pg.evaluate(() => { __pb.V.sheet = null; __pb.render(); });
 OFF = false; await A.pg.evaluate(() => window.dispatchEvent(new Event('online'))); await A.pg.waitForTimeout(2500);
 ok(await A.pg.evaluate(() => Teach.queue().length) === 0 && !!files[`courses/tico/voice/${k1}.mp3`], 'al volver la conexión se sube sola');
 ok(await A.pg.evaluate(async () => { const d = await new Promise(r => { const q = indexedDB.open('puentebox-outbox', 1); q.onsuccess = () => r(q.result); }); const n = await new Promise(r => { const g = d.transaction('jobs').objectStore('jobs').count(); g.onsuccess = () => r(g.result); }); d.close(); return n === 0; }), 'y se borra de la cola guardada');
+
+/* ---- lista de retos limpia */
+{
+  const now = Date.now(), H = 36e5;
+  seed('social/challenges.json', { v: 1, items: [
+    { id: 'a1', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H, done: null },
+    { id: 'a2', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H + 500, done: null },
+    { id: 'a3', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H + 900, done: null },
+    { id: 'b1', from: 'aaron', to: 'karolina', kind: 'review', target: null, t: now - 60 * H, done: null },
+    { id: 'c1', from: 'karolina', to: 'aaron', kind: 'lesson', target: 'pl:u01:1', t: now - 50 * H, done: { t: now - 40 * H, by: 'aaron' } },
+    { id: 'd1', from: 'aaron', to: 'karolina', kind: 'lesson', target: 'tico:fam:1', t: now - 3 * H, done: { t: now - H, by: 'karolina' } } ] });
+  await sync(A); await A.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; Learn.LV.sheet = null; Learn.LV.tab = 'social'; __pb.render(); }); await A.pg.waitForTimeout(200);
+  const rows = await A.pg.$$eval('.chr', r => r.map(x => x.textContent.replace(/\s+/g, ' ').trim()));
+  ok(rows.length === 2, 'retos: 3 iguales se ven como 1, los vencidos y los cumplidos otro día no aparecen (' + rows.length + ' filas)');
+  ok(rows.some(r => /Para ti.*Repasa conmigo/.test(r)) && rows.some(r => /cumplido|Cumplido|\+20/.test(r)), 'quedan el activo y el cumplido hoy');
+}
+/* ---- resumen sin racha cuando viene la celebración */
+wipe(); await A.pg.evaluate(() => { const S = __pb.S(), d = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); S.log = {}; S.ol = {}; S.log[d - 1] = { v: 2, xp: 20 }; __pb.L().mode = 'learn:pl'; Learn.LV.tab = 'path'; __pb.render(); });
+const sum1 = await A.pg.evaluate(() => { const c = 'pl', L = Learn.lessons(c).find(l => l.kind === 'learn'); Learn.startLesson(c, L.id); const s = Learn.LV.sess; let g = 0;
+  while (!s.end && g++ < 300) { const e = s.steps[s.i]; if (!e) break; if (e.type === 'intro' || s.fb) { Learn.A.lnext(); continue; } if (e.blanks) { e.got = e.blanks.map(b => b.a); Learn.answer(Learn.lettersAns(e)); } else Learn.answer(e.ans); }
+  __pb.render(); const t1 = document.querySelector('.lsum').textContent; Learn.A.lend(); const t2 = document.getElementById('stk') ? 'racha' : ''; Learn.A.lend();
+  Learn.startLesson(c, L.id); g = 0; while (!s.end && g++ < 0) {} const s2 = Learn.LV.sess; g = 0;
+  while (!s2.end && g++ < 300) { const e = s2.steps[s2.i]; if (!e) break; if (e.type === 'intro' || s2.fb) { Learn.A.lnext(); continue; } if (e.blanks) { e.got = e.blanks.map(b => b.a); Learn.answer(Learn.lettersAns(e)); } else Learn.answer(e.ans); }
+  __pb.render(); const t3 = document.querySelector('.lsum').textContent; Learn.A.lend(); return [t1, t2, t3]; });
+ok(!/días seguidos/.test(sum1[0]) && sum1[1] === 'racha', 'primera lección del día: el resumen no repite la racha; la dice la pantalla grande');
+ok(/días seguidos/.test(sum1[2]), 'en las siguientes lecciones del día, el resumen sí la muestra');
 
 /* ---- duelo vacío */
 seed('social/duels.json', { v: 1, items: [{ id: '2020-W01', wk: '2020-W01', r: { aaron: { days: 0, xp: 0 }, karolina: { days: 0, xp: 0 } }, w: null, t: 1 }, { id: '2020-W02', wk: '2020-W02', r: { aaron: { days: 3, xp: 40 }, karolina: { days: 2, xp: 30 } }, w: 'aaron', t: 2 }] });
