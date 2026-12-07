@@ -172,7 +172,11 @@ function merge(local, remote) {
   S.ach = lastWins(S.ach, remote.ach);   // logros: { clave: { t } }
   S.bonus = lastWins(S.bonus, remote.bonus);   // bonus de retos ya cobrados: { id: { t } }
   S.gb = Object.assign({}, remote.gb || {}, S.gb || {}); for (const k in (remote.gb || {})) if ((remote.gb[k] || 0) > (S.gb[k] || 0)) S.gb[k] = remote.gb[k];   // mejores puntajes de los juegos: gana el más alto
-  if ((remote.cfgT || 0) > (S.cfgT || 0)) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
+  /* gana el último que eligió; si los dos tienen 0 (nadie eligió en Puente Box, p. ej. la meta importada de Polski Box),
+     gana el repo: antes cada dispositivo nuevo se quedaba con 20 y subía su valor, así que la meta (y los días cumplidos
+     del duelo) cambiaba según el dispositivo que sincronizaba último */
+  const rT = remote.cfgT || 0, lT = S.cfgT || 0;
+  if (rT > lT || (rT === lT && remote.cfg && SYNC_CFG.some(k => k in remote.cfg))) { SYNC_CFG.forEach(k => { if (remote.cfg && k in remote.cfg) S.cfg[k] = remote.cfg[k]; }); S.cfgT = remote.cfgT; }
   const logs = remote.logs || {}; S.ol = S.ol || {};
   for (const dev in logs) { if (dev === S.dev) S.log = mergeLog(S.log, logs[dev]); else S.ol[dev] = mergeLog(S.ol[dev], logs[dev]); }
   S.devs = lastWins(S.devs, remote.devs);   // por dispositivo, gana el más reciente (si no, dos pestañas se pisan sin fin)

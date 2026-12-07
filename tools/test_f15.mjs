@@ -217,6 +217,15 @@ seed('social/duels.json', { v: 1, items: [{ id: '2020-W01', wk: '2020-W01', r: {
 await sync(A); await A.pg.evaluate(() => { Learn.LV.sheet = null; Learn.LV.tab = 'social'; __pb.render(); }); await A.pg.waitForTimeout(200);
 const hist = await A.pg.textContent('#main');
 ok(/Tú 1/.test(hist) && /0 empates|empates: 0|0 empate/.test(hist.replace(/\s+/g, ' ')) || !/1 empate/.test(hist), 'el historial ya no cuenta como empate una semana en que nadie practicó');
+/* ---- meta diaria: la del repo gana en un dispositivo que nunca la eligió (iPad con 20 y teléfono con 10) */
+const cfgR = await A.pg.evaluate(() => {
+  const loc = { v: 1, dev: 'dX', courses: {}, log: {}, ol: {}, devs: {}, cfg: { goal: 20 }, cfgT: 0 };
+  const m1 = PBSync.merge(JSON.parse(JSON.stringify(loc)), { cfg: { goal: 10 }, cfgT: 0, logs: {} });
+  const m2 = PBSync.merge(Object.assign(JSON.parse(JSON.stringify(loc)), { cfg: { goal: 30 }, cfgT: 500 }), { cfg: { goal: 10 }, cfgT: 100, logs: {} });
+  const m3 = PBSync.merge(JSON.parse(JSON.stringify(loc)), { cfg: { goal: 50 }, cfgT: 900, logs: {} });
+  return [m1.cfg.goal, m2.cfg.goal, m3.cfg.goal].join(',');
+});
+ok(cfgR === '10,30,50', 'meta diaria: el dispositivo nuevo toma la del repo; si alguien la eligió, gana la más reciente (' + cfgR + ')');
 await br.close(); srv.kill();
 console.log(errs.length ? '\n' + errs.length + ' fallas:\n' + errs.join('\n') : '\nTodo bien.');
 process.exit(errs.length ? 1 : 0);
