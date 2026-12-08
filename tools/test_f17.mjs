@@ -213,6 +213,30 @@ await R.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; __pb.render(); });
 await playLesson(R.pg, false);
 ok(await R.pg.evaluate(() => !document.getElementById('confetti') && Learn.LV.sess.end), 'con «reducir movimiento»: sin confeti');
 
+/* ---- 11. diálogos con las ediciones del tutor: «Andrés» → «Karolina» en el juego de roles, sin líneas eliminadas */
+seed('courses/tico/edits.json', { v: 1, hid: { dfam_2: { h: 1, x: 1, t: Date.now() - 1000, by: 'aaron' } }, ed: { dfam_4: { t: Date.now() - 1000, by: 'aaron', tx: 'Sírvase. Karolina, mi amor, ¿usted me trae el fresco?', neu: 'Sírvete. Karolina, cariño, ¿me traes el refresco?', pl: 'Częstuj się. Karolina, kochanie, przyniesiesz mi napój?' } } });
+await K.pg.evaluate(() => PBSync.run('t'));
+const dl = await K.pg.evaluate(() => {
+  const c = 'tico', l = Learn.lessons(c).find(x => x.kind === 'dialog' && x.items.includes('dfam_4'));
+  __pb.L().mode = 'learn:tico'; Learn.LV.tab = 'path'; Learn.LV.sheet = { k: 'les', id: l.id }; __pb.render();
+  const sheet = document.querySelector('.sheet').textContent;
+  Learn.LV.sheet = null; Learn.startLesson(c, l.id); const s = Learn.LV.sess;
+  const keys = s.lines.map(x => x.k), t4 = (s.lines.find(x => x.k === 'dfam_4') || {}).tx || '', n4 = (s.lines.find(x => x.k === 'dfam_4') || {}).neu || '';
+  let g = 0; while (!s.lines.slice(0, s.i + 1).some(x => x.k === 'dfam_4') && g++ < 40) Learn.A.ldstep();
+  const shown = document.querySelector('#main').textContent;
+  return { total: l.items.length, keys, t4, n4, shown, sheet };
+});
+ok(/Karolina, mi amor/.test(dl.t4) && /Karolina, cariño/.test(dl.n4), 'el juego de roles usa la línea editada por el tutor (texto y traducción)');
+ok(!dl.keys.includes('dfam_2') && dl.keys.length === dl.total - 1, 'la línea que el tutor eliminó ya no sale en el diálogo (' + dl.keys.length + ' de ' + dl.total + ')');
+ok(/Karolina, mi amor/.test(dl.shown) && !/Andrés, mi amor/.test(dl.shown), 'en pantalla dice «Karolina», no «Andrés»');
+ok(new RegExp((dl.total - 1) + ' ').test(dl.sheet), 'la hoja de la lección cuenta solo las líneas que se ven');
+const cz = await K.pg.evaluate(() => {
+  Learn.LV.sess = null; const seen = new Set(); let bad = 0;
+  for (let n = 0; n < 12; n++) { Games.start('tico', 'cloze', 'fam', null); const g = Games.GV.g; if (!g) break; g.q.forEach(q => { seen.add(q.k); if (q.k === 'dfam_4' && /Andrés/.test(q.show)) bad++; }); Games.exit(); }
+  return { del: seen.has('dfam_2'), bad, n: seen.size };
+});
+ok(cz.n > 0 && !cz.del && !cz.bad, 'juego «Completa el diálogo»: sin la línea eliminada y con el texto editado (' + cz.n + ' líneas vistas)');
+
 await br.close(); srv.kill();
 console.log(errs.length ? '\n' + errs.length + ' fallas:\n' + errs.join('\n') : '\nTodo bien: F17 pasa.');
 process.exit(errs.length ? 1 : 0);

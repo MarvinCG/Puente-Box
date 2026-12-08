@@ -171,6 +171,8 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - **El otro, en su día:** «Hoy ya practicó» y la racha se calculan con la zona horaria de esa persona. Una racha perdida ya no se sigue viendo hasta que vuelva a abrir la app.
 - **XP de la semana en el panel del tutor:** suma todos los dispositivos (antes, si practicaba en el teléfono y el iPad el mismo día, salía de menos).
 - **Textos:** «Vas ganando tú» y «Prowadzisz» (antes «Va ganando Tú»), «nivel 4».
+- **Diálogos con las ediciones del tutor:** el juego de roles, «Escuchar el diálogo», el juego «Completa el diálogo» y la hoja de la lección usan la línea editada por el tutor y no muestran las líneas ocultas o eliminadas.
+  - Antes salía el texto original: Aarón cambió «Andrés» por «Karolina» y grabó así, y Karolina seguía leyendo «Andrés» con la grabación diciendo «Karolina».
 - **Docker en casa:** plan por fases en [`docs/roadmap-docker.md`](docs/roadmap-docker.md) (solo planificación).
 
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).

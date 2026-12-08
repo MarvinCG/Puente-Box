@@ -34,16 +34,19 @@ const LC = c => window.LearnCourse(c);
 const gl = (c, it) => c === 'pl' ? it.es : (it.neu || it.pl || '');
 const live = (c, scope) => Object.keys(LC(c).items).filter(k => { const it = LC(c).items[k]; return it.t === 'w' && Learn.hidOf(c, k) === 0 && (!scope || it.u === scope); });
 const voiced = (c, ks) => ks.filter(k => Learn.hasAudio(c, k));
+/* las frases y líneas se miran ya editadas por el tutor, y las de diálogo sin las ocultas o eliminadas */
+const txOf = (c, k) => (Learn.item(c, k) || LC(c).items[k]).tx;
+const liveDl = c => Object.keys(LC(c).items).filter(k => LC(c).items[k].t === 'd' && Learn.hidOf(c, k) === 0);
 function pool(c, kind, scope) {
-  let ks = live(c, scope); const items = LC(c).items;
+  let ks = live(c, scope); const items = LC(c).items, T = k => txOf(c, k);
   if (ks.length < 6 && scope) ks = live(c);   // unidad pequeña: se completa con el curso
   if (kind === 'listen' || kind === 'dict') return voiced(c, ks.length >= 8 ? ks : live(c));
-  if (kind === 'order') return ks.filter(k => { const n = items[k].tx.split(/\s+/).length; return n >= 3 && n <= 9 && !/\//.test(items[k].tx); });
+  if (kind === 'order') return ks.filter(k => { const n = T(k).split(/\s+/).length; return n >= 3 && n <= 9 && !/\//.test(T(k)); });
   if (kind === 'reg') return ks.filter(k => items[k].r && (c === 'tico' || 'FI'.includes(items[k].r)));
-  if (kind === 'spell') return ks.filter(k => items[k].tx.split(/\s+/).length <= 2 && items[k].tx.length <= 18 && !/\//.test(items[k].tx));
-  if (kind === 'uvt') return live(c).filter(k => /\b(usted|vos|tú)\b/i.test(items[k].tx));
-  if (kind === 'cloze') return Object.keys(items).filter(k => items[k].t === 'd' && (!scope || items[k].u === scope || ks.length < 6) && items[k].tx.split(/\s+/).filter(w => w.replace(/[^\p{L}]/gu, '').length >= 4).length >= 1);
-  if (kind === 'dir') return live(c, 'bus').filter(k => /metros|varas|cuadras|norte|sur|este|oeste|derecha|izquierda|contiguo|diagonal|costado|esquin|vuelta|rotonda|lejos|aquí nada más/i.test(items[k].tx));
+  if (kind === 'spell') return ks.filter(k => T(k).split(/\s+/).length <= 2 && T(k).length <= 18 && !/\//.test(T(k)));
+  if (kind === 'uvt') return live(c).filter(k => /\b(usted|vos|tú)\b/i.test(T(k)));
+  if (kind === 'cloze') return liveDl(c).filter(k => (!scope || items[k].u === scope || ks.length < 6) && T(k).split(/\s+/).filter(w => w.replace(/[^\p{L}]/gu, '').length >= 4).length >= 1);
+  if (kind === 'dir') return live(c, 'bus').filter(k => /metros|varas|cuadras|norte|sur|este|oeste|derecha|izquierda|contiguo|diagonal|costado|esquin|vuelta|rotonda|lejos|aquí nada más/i.test(T(k)));
   return ks;
 }
 function available(c, kind, scope) {
@@ -56,7 +59,8 @@ function available(c, kind, scope) {
 /* qué juegos se pueden jugar: se recalcula solo si cambia el curso, las grabaciones o lo oculto */
 const LM = {};
 function list(c, scope) {
-  const key = [scope || '', PBSync.voice(c).count(), Object.keys(Learn.cs(c).hid).length, Object.keys(((PBSync.files(c) || {}).edits || {}).hid || {}).length].join('|'), C = LC(c);
+  const te = ((PBSync.files(c) || {}).edits || {}), stamp = o => { let m = 0; for (const k in (o || {})) m = Math.max(m, (o[k] && o[k].t) || 0); return m; };
+  const key = [scope || '', PBSync.voice(c).count(), Object.keys(Learn.cs(c).hid).length, Object.keys(te.hid || {}).length, stamp(te.ed), stamp(te.hid), stamp(Learn.cs(c).ed)].join('|'), C = LC(c);   // también cambia con las ediciones
   const m = LM[c + ':' + (scope || '')]; if (m && m.C === C && m.key === key) return m.v;
   const v = KINDS.map(k => ({ k, a: available(c, k, scope) })).filter(x => x.a); LM[c + ':' + (scope || '')] = { C, key, v }; return v;
 }
@@ -86,8 +90,8 @@ function questions(c, kind, ks) {
     return Object.assign(base, { type: 1 });
   });
   if (kind === 'uvt') return pick.map(k => { const tx = it(k).tx, m = tx.match(/\b(usted|vos|tú)\b/i); return { k, show: tx.replace(m[0], '___'), sub: gl(c, it(k)), ans: m[0].toLowerCase(), opts: ['usted', 'vos', 'tú'] }; });
-  if (kind === 'cloze') return pick.map(k => { const ln = items[k], ws = ln.tx.split(/\s+/), cand = ws.map((w, i) => [w.replace(/[^\p{L}]/gu, ''), i]).filter(([w]) => w.length >= 4), [w, i] = cand[Math.floor(Math.random() * cand.length)];
-    const others = shuffle(Object.values(items).filter(x => x.t === 'd').flatMap(x => x.tx.split(/\s+/).map(y => y.replace(/[^\p{L}]/gu, ''))).filter(y => y.length >= 4 && y.toLowerCase() !== w.toLowerCase()));
+  if (kind === 'cloze') return pick.map(k => { const ln = it(k), ws = ln.tx.split(/\s+/), cand = ws.map((w, i) => [w.replace(/[^\p{L}]/gu, ''), i]).filter(([w]) => w.length >= 4), [w, i] = cand[Math.floor(Math.random() * cand.length)];
+    const others = shuffle(liveDl(c).flatMap(j => it(j).tx.split(/\s+/).map(y => y.replace(/[^\p{L}]/gu, ''))).filter(y => y.length >= 4 && y.toLowerCase() !== w.toLowerCase()));
     const o = [w]; for (const y of others) { if (!o.some(z => z.toLowerCase() === y.toLowerCase())) o.push(y); if (o.length >= 4) break; }
     return { k, show: ws.map((x, j) => j === i ? x.replace(w, '___') : x).join(' '), sub: gl(c, ln), who: ln.w, ans: w, opts: shuffle(o) }; });
   if (kind === 'dir') return pick.map(k => ({ k, audio: Learn.hasAudio(c, k) ? 1 : 0, show: it(k).tx, ans: gl(c, it(k)), opts: opts(k, x => gl(c, x), 3) }));

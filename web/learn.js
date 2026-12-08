@@ -146,6 +146,8 @@ function item(c, k) {
   const e = edOf(c, k); return e ? Object.assign({}, base, e, { _ed: 1 }) : base;
 }
 const gloss = (c, it) => c === 'pl' ? it.es : (it.neu || it.pl || '');
+/* líneas o frases de una lección que se ven: sin las ocultas ni las eliminadas */
+const liveLines = (c, l) => l.items.filter(k => C(c).items[k] && hidOf(c, k) === 0);
 const gloss2 = (c, it) => c === 'tico' ? (it.pl || '') : '';
 const words = c => Object.keys(C(c).items).filter(k => C(c).items[k].t === 'w');
 const live = c => words(c).filter(k => hidOf(c, k) === 0);
@@ -481,7 +483,10 @@ function startLesson(c, id) {
     cs(c).les[l.id] = { d: X.today(), t: Date.now(), n: 1, kind: 'game' }; X.save(); X.render(); return;   // unidad sin juego posible: se da por hecha
   }
   if (l.kind === 'dialog') {
-    const lines = l.items.map(k => C(c).items[k]).filter(Boolean);
+    /* con las ediciones del tutor (y del estudiante) y sin las líneas que el tutor ocultó o eliminó. Antes salía el texto
+       original: Aarón cambió «Andrés» por «Karolina» y grabó así, pero Karolina seguía leyendo «Andrés» con su voz diciendo otra cosa */
+    const lines = liveLines(c, l).map(k => item(c, k)).filter(Boolean);
+    if (!lines.length) { cs(c).les[l.id] = { d: X.today(), t: Date.now(), n: 1, kind: 'dialog' }; LV.sheet = null; X.save(); X.render(); return; }   // diálogo sin líneas: se da por hecho
     LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0, wasOn: activeToday(), t0: Date.now() };
   } else {
     let its = l.items.filter(k => hidOf(c, k) === 0);
@@ -810,8 +815,9 @@ function sheetOf(c) {
     let b = '';
     if (LV.sheet.k === 'word') b = safe(() => wordSheet(c, LV.sheet.w));
     else if (LV.sheet.k === 'les') { const l = lessons(c).find(x => x.id === LV.sheet.id), u = C(c).units.find(x => x.k === l.u), o = lessonOpen(c, l), d = lessonDone(c, l);
-      b = `<h3>${esc(unitName(c, u))} · ${esc(lessonLabel(l))}</h3><p class="small">${esc(t('level', { n: l.lv }))} · ${l.items.length} ${esc(l.kind === 'dialog' ? t('dlLines', { n: '' }).replace(/[:\s]+$/, '') : t('items', { n: '' }).replace(/[:\s]+$/, ''))}</p>
-        <div class="minis">${l.items.slice(0, 8).map(k => { const it = item(c, k); return it ? `<span class="mini">${esc(it.tx)}</span>` : ''; }).join('')}</div>
+      const lk = liveLines(c, l);
+      b = `<h3>${esc(unitName(c, u))} · ${esc(lessonLabel(l))}</h3><p class="small">${esc(t('level', { n: l.lv }))} · ${lk.length} ${esc(l.kind === 'dialog' ? t('dlLines', { n: '' }).replace(/[:\s]+$/, '') : t('items', { n: '' }).replace(/[:\s]+$/, ''))}</p>
+        <div class="minis">${lk.slice(0, 8).map(k => { const it = item(c, k); return it ? `<span class="mini">${esc(it.tx)}</span>` : ''; }).join('')}</div>
         ${o ? `<button class="btn mt" data-a="lstart" data-id="${esc(l.id)}" id="lstart">${esc(d ? t('again') : t('start'))}</button>` : `<p class="small mt">🔒 ${esc(t('locked'))}</p>`}`; }
     else if (LV.sheet.k === 'stk') b = streakView('sheet');
     else if (LV.sheet.k === 'quit') b = `<h3>${esc(t('quit'))}</h3><p class="small">${esc(t('quitSub'))}</p><div class="btns two"><button class="btn s" data-a="lclose">${esc(t('keep'))}</button><button class="btn bad" data-a="lquityes">${esc(t('quitYes'))}</button></div>`;
@@ -842,7 +848,7 @@ const A = {
   lfavrev: () => { const c = LV.c, cards = cs(c).cards, d = X.today(); const ks = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k] && hidOf(c, k) === 0)
     .sort((a, b) => ((cards[a] || {}).due == null ? -1 : cards[a].due <= d ? 0 : 1) - ((cards[b] || {}).due == null ? -1 : cards[b].due <= d ? 0 : 1)); startReview(c, ks, 'fav'); },
   lplay: d => play(d.c, d.k, !!d.slow),
-  lplaydl: d => { const l = lessons(LV.c).find(x => x.id === d.id); if (l) playDialog(LV.c, l.items); },
+  lplaydl: d => { const l = lessons(LV.c).find(x => x.id === d.id); if (l) playDialog(LV.c, liveLines(LV.c, l)); },
   lword: d => { LV.sheet = { k: 'word', w: d.k }; X.render(); },
   lclose: () => { if (LV.sheet && LV.sheet.k === 'quit') { LV.sheet = null; X.render(); return; } LV.sheet = null; X.render(); },
   lfav: d => { const o = cs(LV.c), was = !!(o.fav[d.k] && o.fav[d.k].f); o.fav[d.k] = { f: !was, t: Date.now() }; checkAch(LV.c); X.save();
