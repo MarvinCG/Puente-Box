@@ -49,6 +49,8 @@ jobs:
       - name: Estampar la versión de la caché sin conexión
         run: |
           sed -i "s/pb-dev/pb-${GITHUB_SHA::8}/" web/sw.js
+          sed -i "s/^const APPV = 'pb-dev';/const APPV = 'pb-${GITHUB_SHA::8}';/" web/app.js
+          grep -q "^const APPV = 'pb-${GITHUB_SHA::8}';" web/app.js
           MEDIA=$(cd web && find a e icons -type f | sort | xargs sha1sum | sha1sum | cut -c1-10)
           sed -i "s/pb-media-dev/pb-media-${MEDIA}/" web/sw.js
           grep -q "pb-media-${MEDIA}" web/sw.js

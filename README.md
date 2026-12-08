@@ -154,6 +154,25 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
 - **Sin «Quitar de mi estudio»:** las frases ya quitadas siguen en Frases › Quitadas, con «Volver a estudiarla».
 - **Ajustes de pantalla:** la unidad actual se puede cerrar en la ruta; el foco del teclado se ve en fondo claro; la etiqueta de registro tiene contraste suficiente.
 
+**Sonidos, animaciones y sincronización visible (diciembre)**:
+- **Sonidos** (`web/fx.js`, sintetizados con Web Audio, sin archivos): acierto, error, fin de lección o juego, racha, logro, fichas del repaso, reacciones y los últimos 5 s del contrarreloj. Se apagan en Perfil › Tema y sonido, por dispositivo. En Android, el error también vibra.
+- **Animaciones** (sin animación si el sistema pide reducir el movimiento):
+  - la barra de la lección crece paso a paso y el +XP salta al sumar;
+  - la respuesta entra desde abajo y queda fija al pie de la pantalla, con la opción correcta que late y la equivocada que tiembla;
+  - el resumen trae confeti, el XP contando, tarjetas de XP, aciertos y tiempo, y la meta del día en palabras;
+  - las hojas entran solo al abrirse;
+  - los botones se hunden al tocarlos;
+  - el emoji de la reacción sube.
+- **Sincronización:**
+  - un punto naranja en ⟳ avisa si hay cambios sin subir, y Perfil lo dice en palabras;
+  - al volver la conexión se sube solo;
+  - tras un choque entre dispositivos espera un poco antes de reintentar.
+- **Versión nueva:** la app la busca al volver a abrirla. Si no hay nada a medias, se recarga sola; si no, aparece «✨ Versión nueva · Actualizar». El service worker ya no mezcla archivos de dos versiones.
+- **El otro, en su día:** «Hoy ya practicó» y la racha se calculan con la zona horaria de esa persona. Una racha perdida ya no se sigue viendo hasta que vuelva a abrir la app.
+- **XP de la semana en el panel del tutor:** suma todos los dispositivos (antes, si practicaba en el teléfono y el iPad el mismo día, salía de menos).
+- **Textos:** «Vas ganando tú» y «Prowadzisz» (antes «Va ganando Tú»), «nivel 4».
+- **Docker en casa:** plan por fases en [`docs/roadmap-docker.md`](docs/roadmap-docker.md) (solo planificación).
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -161,7 +180,8 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F16) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F17) y pruebas de Python de la ruta y la importación
+PB_DATA=../../puente-box-data node test_f14.mjs   # recorre todos los botones con una copia de los datos reales (no escribe nada)
 python3 icon.py   # regenera los íconos
 ```
 

@@ -10,13 +10,13 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LT = {
 es: {
- games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
+ games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', pts: 'Puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
  g_mem: 'Emparejar', g_listen: 'Escucha y elige', g_blitz: 'Contrarreloj', g_order: 'Ordena la frase', g_reg_pl: '¿Formal o informal?', g_reg_tico: '¿Se lo dirías a la suegra?', g_spell: 'Deletrear', g_dict: 'Dictado', g_trad_pl: 'Polaco ↔ español', g_trad_tico: 'Tico ↔ neutro', g_uvt: '¿Usted, vos o tú?', g_cloze: 'Completa el diálogo', g_dir: 'Direcciones a la tica',
  d_mem: 'Une cada frase con su significado.', d_listen: 'Escucha y elige qué significa.', d_blitz: '60 segundos: todas las que puedas.', d_order: 'Toca las palabras en orden.', d_reg: 'Elige el registro de cada frase.', d_spell: 'Escribe la frase letra por letra.', d_dict: 'Escucha y escribe.', d_spell_e: 'Elige las letras que faltan.', d_dict_e: 'Escucha y arma la frase.', d_trad: 'Traduce en los dos sentidos.', d_uvt: 'Elige el tratamiento que va.', d_cloze: 'Elige la palabra que falta.', d_dir: '¿Qué te están indicando?',
  r_F: 'formal', r_N: 'neutral', r_I: 'informal', r_C: 'coloquial', typeHere: 'Escribe aquí…', unitGame: 'Juego de la unidad'
 },
 pl: {
- games: 'Gry', play: 'Graj', needVoice: 'Brakuje nagrań', time: '{s} s', score: 'punkty: {n}', done: 'Koniec gry!', again: 'Jeszcze raz', close: 'Zamknij', cont: 'Dalej', check: 'Sprawdź', next: 'Dalej', right: 'Dobrze!', wrong: 'Poprawnie: {a}', pairs: 'Pary: {n} z {m}', moves: 'próby: {n}',
+ games: 'Gry', play: 'Graj', needVoice: 'Brakuje nagrań', time: '{s} s', score: 'punkty: {n}', pts: 'Punkty', done: 'Koniec gry!', again: 'Jeszcze raz', close: 'Zamknij', cont: 'Dalej', check: 'Sprawdź', next: 'Dalej', right: 'Dobrze!', wrong: 'Poprawnie: {a}', pairs: 'Pary: {n} z {m}', moves: 'próby: {n}',
  g_mem: 'Dopasuj pary', g_listen: 'Posłuchaj i wybierz', g_blitz: 'Na czas', g_order: 'Ułóż zdanie', g_reg_pl: 'Formalnie czy nieformalnie?', g_reg_tico: 'Powiedział(a)byś to teściowej?', g_spell: 'Literuj', g_dict: 'Dyktando', g_trad_pl: 'Polski ↔ hiszpański', g_trad_tico: 'Tico ↔ neutralny', g_uvt: 'Usted, vos czy tú?', g_cloze: 'Uzupełnij dialog', g_dir: 'Wskazówki po kostarykańsku',
  d_mem: 'Połącz zwrot ze znaczeniem.', d_listen: 'Posłuchaj i wybierz znaczenie.', d_blitz: '60 sekund: ile zdążysz.', d_order: 'Dotykaj słów po kolei.', d_reg: 'Wybierz rejestr zwrotu.', d_spell: 'Napisz zwrot litera po literze.', d_dict: 'Posłuchaj i napisz.', d_spell_e: 'Wybierz brakujące litery.', d_dict_e: 'Posłuchaj i ułóż zdanie.', d_trad: 'Tłumacz w obie strony.', d_uvt: 'Wybierz właściwą formę zwracania się.', d_cloze: 'Wybierz brakujące słowo.', d_dir: 'Co ci wskazują?',
  r_F: 'formalny', r_N: 'neutralny', r_I: 'nieformalny', r_C: 'potoczny', typeHere: 'Pisz tutaj…', unitGame: 'Gra działu'
@@ -101,7 +101,7 @@ function start(c, kind, scope, lessonId) {
     const pk = shuffle(ks).slice(0, 6); g.cards = shuffle(pk.flatMap(k => [{ k, s: Learn.item(c, k).tx, side: 'a' }, { k, s: gl(c, Learn.item(c, k)), side: 'b' }]));
     g.open = []; g.found = {}; g.moves = 0;
   } else g.q = questions(c, kind, ks);
-  if (kind === 'blitz') { g.left = 60; every(() => { g.left--; const el = document.getElementById('gleft'); if (el) el.textContent = t('time', { s: g.left }); if (g.left <= 0) finish(); }, 1000); }
+  if (kind === 'blitz') { g.left = 60; every(() => { g.left--; const el = document.getElementById('gleft'); if (el) { el.textContent = t('time', { s: g.left }); el.classList.toggle('hurry', g.left <= 10); } if (g.left > 0 && g.left <= 5 && window.SFX) SFX.play('tick'); if (g.left <= 0) finish(); }, 1000); }
   X.render(); after();
 }
 function after() { const g = GV.g; if (!g || g.end) return; const q = g.q && g.q[g.i]; if (q && q.audio && !g.fb) later(() => Learn.play(g.c, q.k), 80); const inp = document.getElementById('gans'); if (inp) inp.focus(); }
@@ -112,7 +112,8 @@ function answer(v) {
   g.tot++; if (okk) { g.ok++; if (!q.hint) { g.xp++; Learn.addXP(1); } }
   g.fb = { ok: okk, v, phon: r === 3 || r === 1 };
   if (g.kind === 'blitz') { later(next, okk ? 250 : 700); }
-  X.render();
+  g.fbIn = true; X.render(); g.fbIn = false;
+  if (window.SFX) SFX.play(okk ? 'ok' : 'bad');
 }
 function next() { const g = GV.g; if (!g || g.end) return; g.fb = null; g.i++; if (g.i >= g.q.length) return finish(); X.render(); after(); }
 function memTap(i) {
@@ -120,8 +121,8 @@ function memTap(i) {
   g.open.push(i);
   if (g.open.length === 2) {
     g.moves++; const [a, b] = g.open.map(j => g.cards[j]);
-    if (a.k === b.k && a.side !== b.side) { g.found[a.k] = 1; g.open = []; g.ok++; g.xp++; Learn.addXP(1); if (Object.keys(g.found).length === g.cards.length / 2) later(finish, 400); }
-    else { g.busy = true; later(() => { g.open = []; g.busy = false; X.render(); }, 700); }
+    if (a.k === b.k && a.side !== b.side) { g.found[a.k] = 1; g.open = []; g.ok++; g.xp++; Learn.addXP(1); if (window.SFX) SFX.play('ok'); if (Object.keys(g.found).length === g.cards.length / 2) later(finish, 400); }
+    else { g.busy = true; if (window.SFX) SFX.play('tap'); later(() => { g.open = []; g.busy = false; X.render(); }, 700); }
   }
   X.render();
 }
@@ -129,28 +130,35 @@ function finish() {
   const g = GV.g; if (!g || g.end) return; clearAll(); g.end = true; g.xp += 5; Learn.addXP(5);
   if (g.lessonId) { const cs = Learn.cs(g.c), prev = cs.les[g.lessonId] || {}; cs.les[g.lessonId] = { d: X.today(), t: Date.now(), n: (prev.n || 0) + 1, kind: 'game', best: Math.max(prev.best || 0, g.ok) }; }
   const S = X.S(); S.gb = S.gb || {}; const key = g.c + ':' + g.kind; if ((g.ok || 0) > (S.gb[key] || 0)) S.gb[key] = g.ok;
-  Learn.save(); X.syncNow && X.syncNow(); X.render();
+  g.secs = Math.max(1, Math.round((Date.now() - g.t0) / 1000));
+  Learn.save(); X.syncNow && X.syncNow();
+  g.fx = true; X.render(); g.fx = false;
+  if (window.SFX) SFX.play('done');
+  if (window.VFX) { VFX.confetti(); VFX.countUp(document.getElementById('sumxpn')); }
 }
 function exit() { clearAll(); Learn.stop(); GV.g = null; X.render(); }
 function html() {
   const g = GV.g, c = g.c;
   const top = `<div class="shd"><button class="btn g sm x" data-a="gquit" aria-label="${esc(t('close'))}">✕</button><b class="gname">${esc(name(c, g.kind))}</b><span class="sxp">${g.kind === 'blitz' && !g.end ? `<span id="gleft">${esc(t('time', { s: g.left }))}</span>` : '+' + g.xp}</span></div>`;
   if (g.end && g.stkShow) return Learn.streakView('end', 'gquit');
-  if (g.end) return top + `<div class="lsum"><div class="sumic">🎮</div><h2>${esc(t('done'))}</h2><div class="sumxp">+${g.xp} XP</div><p>${esc(t('score', { n: g.ok }))}${g.kind === 'mem' ? ' · ' + esc(t('moves', { n: g.moves })) : ''}</p>
+  if (g.end) return top + `<div class="lsum${g.fx ? ' enter' : ''}"><div class="sumic">🎮</div><h2>${esc(t('done'))}</h2>
+    <div class="stats"><div class="stat xp"><span>XP</span>${g.fx ? `<b id="sumxpn" data-count="${g.xp}" data-fmt="+{n}">+${g.xp}</b>` : `<b id="sumxpn">+${g.xp}</b>`}</div><div class="stat acc"><span>${esc(t('pts'))}</span><b>${g.ok}</b></div>${g.secs ? `<div class="stat tm"><span>${esc(Learn.t('statTime'))}</span><b>${Learn.mmss(g.secs)}</b></div>` : ''}</div>
+    <p class="small">${esc(t('score', { n: g.ok }))}${g.kind === 'mem' ? ' · ' + esc(t('moves', { n: g.moves })) : ''}</p>
     <div class="btns two mt"><button class="btn s" data-a="gagain">${esc(t('again'))}</button><button class="btn" data-a="gquit" id="gend">${esc(t('cont'))}</button></div></div>`;
   if (g.kind === 'mem') {
     const n = Object.keys(g.found).length;
     return top + `<p class="small center">${esc(t('pairs', { n, m: g.cards.length / 2 }))} · ${esc(t('moves', { n: g.moves }))}</p><div class="memg">${g.cards.map((cd, i) => { const show = g.found[cd.k] || g.open.indexOf(i) >= 0;
       return `<button class="memc${g.found[cd.k] ? ' ok' : show ? ' open' : ''}" data-a="gmem" data-i="${i}" aria-label="${show ? esc(cd.s) : '?'}">${show ? esc(cd.s) : '❓'}</button>`; }).join('')}</div>`;
   }
-  const q = g.q[g.i], fb = g.fb, bar = `<div class="bar"><i style="width:${Math.round(100 * g.i / g.q.length)}%"></i></div>`;
+  const pct = Math.round(100 * g.i / g.q.length), p0 = g.pct0 != null ? g.pct0 : pct; g.pct0 = pct;
+  const q = g.q[g.i], fb = g.fb, bar = `<div class="bar"><i style="width:${p0}%"${p0 !== pct ? ` data-grow="${pct}"` : ''}></i></div>`;
   const prompt = `${q.who ? `<div class="small">${esc(q.who)}</div>` : ''}${q.audio ? `<button class="bigplay" data-a="lplay" data-c="${c}" data-k="${esc(q.k)}" aria-label="🔊">🔊</button>` : ''}${q.show ? `<div class="wtx">${esc(q.show)}</div>` : ''}${q.sub ? `<div class="small">${esc(q.sub)}</div>` : ''}`;
   let ctl;
-  if (q.opts) ctl = `<div class="opts">${q.opts.map((o, i) => `<button class="opt${fb ? (o === q.ans ? ' ok' : o === fb.v ? ' bad' : '') : ''}" data-a="gpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
+  if (q.opts) ctl = `<div class="opts">${q.opts.map((o, i) => `<button class="opt${fb ? (o === q.ans ? ' ok' + (g.fbIn ? ' pop' : '') : o === fb.v ? ' bad' + (g.fbIn ? ' shake' : '') : '') : ''}" data-a="gpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   else if (q.toks) ctl = `<div class="built">${q.pick.map((w, i) => `<button class="tok on" data-a="gtokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div><div class="toks">${q.toks.map((w, i) => `<button class="tok" data-a="gtok" data-i="${i}" ${fb || (q.used && q.used[i]) ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="gorder" id="gcheck">${esc(t('check'))}</button>`}`;
   else if (q.blanks) ctl = Learn.lettersHTML(q, fb, 'g');
   else ctl = `<input class="field" id="gans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''}>${fb ? '' : Learn.typeBar(c, 'gans', 'ghint')}${fb ? '' : `<button class="btn mt" data-a="gtype" id="gcheck">${esc(t('check'))}</button>`}`;
-  const fbh = fb && g.kind !== 'blitz' ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}"><b>${esc(fb.ok ? (fb.phon ? Learn.t('phon') + ' ' + q.ans : t('right')) : t('wrong', { a: q.ans }))}</b><button class="btn mt" data-a="gnext" id="gnext">${esc(t('next'))}</button></div>` : '';
+  const fbh = fb && g.kind !== 'blitz' ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}${g.fbIn ? ' enter' : ''}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.phon ? Learn.t('phon') + ' ' + q.ans : t('right')) : t('wrong', { a: q.ans }))}</b><button class="btn mt" data-a="gnext" id="gnext">${esc(t('next'))}</button></div>` : '';
   return top + bar + `<div class="lx"><p class="small">${esc(t('d_' + g.kind + ((g.kind === 'spell' || g.kind === 'dict') && Learn.wmode(c) === 'easy' ? '_e' : '')))}</p><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
 }
 function listHTML(c) {
@@ -158,7 +166,7 @@ function listHTML(c) {
 }
 const A = {
   gstart: d => start(Learn.LV.c, d.k, null, null),
-  gquit: () => { const g = GV.g; if (g && g.end && !g.wasOn && Learn.activeToday() && !g.stkShow) { g.stkShow = true; X.render(); Learn.buzz(); return; } exit(); },
+  gquit: () => { const g = GV.g; if (g && g.end && !g.wasOn && Learn.activeToday() && !g.stkShow) { g.stkShow = true; X.render(); Learn.buzz(); if (window.SFX) SFX.play('streak'); return; } exit(); },
   gagain: () => { const g = GV.g; start(g.c, g.kind, g.scope, g.lessonId); },
   gpick: d => { const q = GV.g.q[GV.g.i]; answer(q.opts[Number(d.i)]); },
   gnext: () => next(),
@@ -180,7 +188,8 @@ function key(ev) {
   return false;
 }
 /* pruebas: juega solo el juego actual con las respuestas correctas */
-function autoplay() {
+function autoplay() { return window.SFX && SFX.quiet ? SFX.quiet(autoplay0) : autoplay0(); }   /* sin sonidos ni confeti */
+function autoplay0() {
   const g = GV.g; let n = 0;
   while (GV.g === g && !g.end && n++ < 300) {
     if (g.kind === 'mem') { const ks = [...new Set(g.cards.map(x => x.k))].filter(k => !g.found[k]); if (!ks.length) { finish(); break; } const k = ks[0]; g.cards.forEach((x, i) => { if (x.k === k && !g.found[k]) memTap(i); }); continue; }

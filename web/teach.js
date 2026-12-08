@@ -19,7 +19,7 @@ es: {
  f_all: 'Todas', f_none: 'Sin voz', f_old: 'Desactualizadas', f_nophoto: 'Sin foto', f_hid: 'Ocultas', f_rev: 'Por revisar', f_ed: 'Corregidas por {s}', f_ask: 'Con preguntas', f_fav: 'Favoritas de {s}', search: 'Buscar…', more: 'Mostrar más', none: 'Nada con este filtro.',
  edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
  askT: 'Bandeja de preguntas', askPend: '{n} sin responder', askNone: 'No hay preguntas todavía.', reply: 'Responder', replyPh: 'Tu respuesta…', replyEmpty: 'Escribe la respuesta primero.', ltEmpty: 'Escribe la frase primero.', send: 'Enviar', replied: 'Respuesta enviada.', answered: 'respondida',
- stT: 'Avance de {s}', stStreak: 'Racha', stWeek: 'XP de la semana', stUnit: 'Va en', stToday: 'Practicó hoy', yes: 'sí', no: 'todavía no', stDays: 'XP por día (14 días)', stHard: 'Frases difíciles (muchas «Otra vez»)', stFirst: 'Qué grabar primero', stNo: 'Todavía no hay datos de {s}.', cards: 'Tarjetas', mastered: 'dominadas',
+ stT: 'Avance de {s}', stStreak: 'Racha', stWeek: 'XP de la semana', stUnit: 'Va en', stToday: 'Practicó hoy', lvl: 'nivel {n}', yes: 'sí', no: 'todavía no', stDays: 'XP por día (14 días)', stHard: 'Frases difíciles (muchas «Otra vez»)', stFirst: 'Qué grabar primero', stNo: 'Todavía no hay datos de {s}.', cards: 'Tarjetas', mastered: 'dominadas',
  err: 'Algo salió mal. La navegación sigue.', offline: 'Sin conexión: se intentará de nuevo.', lt: 'Revisión ortográfica: LanguageTool'
 },
 pl: {
@@ -33,7 +33,7 @@ pl: {
  f_all: 'Wszystkie', f_none: 'Bez nagrania', f_old: 'Nieaktualne', f_nophoto: 'Bez zdjęcia', f_hid: 'Ukryte', f_rev: 'Do sprawdzenia', f_ed: 'Poprawione przez: {s}', f_ask: 'Z pytaniami', f_fav: 'Ulubione: {s}', search: 'Szukaj…', more: 'Pokaż więcej', none: 'Nic z tym filtrem.',
  edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
  askT: 'Skrzynka pytań', askPend: 'bez odpowiedzi: {n}', askNone: 'Na razie nie ma pytań.', reply: 'Odpowiedz', replyPh: 'Twoja odpowiedź…', replyEmpty: 'Najpierw wpisz odpowiedź.', ltEmpty: 'Najpierw wpisz zwrot.', send: 'Wyślij', replied: 'Odpowiedź wysłana.', answered: 'z odpowiedzią',
- stT: 'Postępy: {s}', stStreak: 'Seria', stWeek: 'XP w tym tygodniu', stUnit: 'Jest w', stToday: 'Ćwiczył(a) dziś', yes: 'tak', no: 'jeszcze nie', stDays: 'XP dziennie (14 dni)', stHard: 'Trudne zwroty (dużo „Jeszcze raz”)', stFirst: 'Co nagrać najpierw', stNo: 'Na razie brak danych: {s}.', cards: 'Karty', mastered: 'opanowane',
+ stT: 'Postępy: {s}', stStreak: 'Seria', stWeek: 'XP w tym tygodniu', stUnit: 'Jest w', stToday: 'Ćwiczył(a) dziś', lvl: 'poziom {n}', yes: 'tak', no: 'jeszcze nie', stDays: 'XP dziennie (14 dni)', stHard: 'Trudne zwroty (dużo „Jeszcze raz”)', stFirst: 'Co nagrać najpierw', stNo: 'Na razie brak danych: {s}.', cards: 'Karty', mastered: 'opanowane',
  err: 'Coś poszło nie tak. Nawigacja działa dalej.', offline: 'Brak połączenia: spróbuję ponownie.', lt: 'Sprawdzanie pisowni: LanguageTool'
 }};
 const t = (k, p) => { const D = LT[X.lang()] || LT.es; let s = (p && p.n != null && D[k + PBF(X.lang(), p.n)]) || D[k]; if (s == null) s = LT.es[k] || k; if (p) for (const x in p) s = s.split('{' + x + '}').join(p[x]); return s; };
@@ -205,16 +205,16 @@ function asksHTML(c) {
 }
 function studentHTML(c) {
   const st = student(c), s = sname(c); if (!st) return '';
-  const sum = X.peers()[st.id], p = PBSync.peerProgress(st.id);
+  const sum = X.peers()[st.id], p = PBSync.peerProgress(st.id), ps = window.Social && Social.peerState ? Social.peerState(sum) : { streak: sum ? sum.streak || 0 : 0, today: !!(sum && sum.today) };   // racha y «hoy» en el día del estudiante
   if (!sum && !p) return `<div class="card"><p>${esc(t('stNo', { s }))}</p></div>`;
   const d0 = X.today(), days = []; for (let i = 13; i >= 0; i--) { let x = 0; const lg = (p && p.logs) || {}; for (const dev in lg) x += ((lg[dev][d0 - i] || {}).xp || 0); days.push(x); }
   const mx = Math.max(10, ...days), cards = sprog(c).cards, n = Object.keys(cards).length, m = Object.keys(cards).filter(k => (cards[k].b || 0) >= 6).length;
   const hk = hard(c).slice(0, 10), first = Array.from(new Set(Object.keys(sprog(c).fav).filter(k => sprog(c).fav[k].f).concat(hard(c)))).filter(k => LC(c).items[k] && voiceState(c, k) !== 1).slice(0, 10);
   const uName = sum && sum.course === c ? (X.lang() === 'pl' ? sum.unitNamePl : sum.unitName) || sum.unit : '—';
   return `<div class="card"><h2>📈 ${esc(t('stT', { s }))}</h2><div class="kvs">
-     <div class="kvr"><span>${esc(t('stStreak'))}</span><b>🔥 ${sum ? sum.streak : 0}</b></div><div class="kvr"><span>${esc(t('stWeek'))}</span><b>${sum ? sum.xpWeek : 0} XP</b></div>
-     <div class="kvr"><span>${esc(t('stUnit'))}</span><b>${esc(uName)}${sum && sum.level ? ' · ' + sum.level : ''}${sum && sum.pct != null ? ' · ' + sum.pct + '%' : ''}</b></div>
-     <div class="kvr"><span>${esc(t('stToday'))}</span><b>${esc(sum && sum.today && sum.day >= d0 - 1 ? t('yes') : t('no'))}</b></div>
+     <div class="kvr"><span>${esc(t('stStreak'))}</span><b id="ststreak">🔥 ${ps.streak}</b></div><div class="kvr"><span>${esc(t('stWeek'))}</span><b id="stweek">${sum ? (sum.xpw != null ? sum.xpw : sum.xpWeek || 0) : 0} XP</b></div>
+     <div class="kvr"><span>${esc(t('stUnit'))}</span><b>${esc(uName)}${sum && sum.level ? ' · ' + esc(t('lvl', { n: sum.level })) : ''}${sum && sum.pct != null ? ' · ' + sum.pct + ' %' : ''}</b></div>
+     <div class="kvr"><span>${esc(t('stToday'))}</span><b>${esc(ps.today ? t('yes') : t('no'))}</b></div>
      <div class="kvr"><span>${esc(t('cards'))}</span><b>${n} · ${m} ${esc(t('mastered'))}</b></div></div>
     <h3 class="mt2">${esc(t('stDays'))}</h3><div class="bars" role="img" aria-label="${esc(t('stDays'))}">${days.map(x => `<i style="height:${Math.round(100 * x / mx)}%" title="${x} XP"></i>`).join('')}</div></div>
    <div class="card"><h2>${esc(t('stHard'))}</h2>${hk.length ? hk.map(k => row(c, k)).join('') : '<p class="small">—</p>'}</div>

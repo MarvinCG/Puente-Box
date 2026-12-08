@@ -93,7 +93,8 @@ select.field{font-size:16px}
 .days i{display:block;width:100%;background:var(--co);border-radius:5px;min-height:3px}.days i.z{background:var(--line)}
 .days span{font-size:10px;color:var(--mute)}
 .ov{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(10,18,40,.55);display:flex;align-items:flex-end;z-index:20}
-.sheet{background:var(--bg);width:100%;max-height:88%;overflow-y:auto;border-radius:24px 24px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px);animation:up .18s ease-out}
+.sheet{background:var(--bg);width:100%;max-height:88%;overflow-y:auto;border-radius:24px 24px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.sheet.enter{animation:up .22s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sheet .grab{width:42px;height:5px;background:var(--line);border-radius:9px;margin:0 auto 12px}
 .sheet h3{margin:0 0 4px;font-size:20px}
@@ -545,3 +546,53 @@ nav button{position:relative}
 /* ---------------- aviso de un toque para activar los recordatorios */
 .pbn{border:2px solid var(--co);background:var(--sky)}.pbn p{margin:0 0 6px}.pbn .btns{margin-top:6px}.pbn>.btn{width:auto}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* ---- efectos: respuesta fija abajo, barras que crecen, XP que salta, resumen con estadísticas, confeti y avisos */
+.lx .fbk{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 -4px 22px rgba(0,0,0,.16)}
+.shd .bar i,.shd~.bar i{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.lsum .stats{display:flex;gap:10px;justify-content:center;margin:14px auto 6px;max-width:460px}
+.lsum .stat{flex:1;min-width:0;padding:0;border-radius:16px;border:2px solid var(--line);overflow:hidden;background:var(--card)}
+.lsum .stat span{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:5px 4px;color:#fff}
+.lsum .stat b{display:block;font-size:24px;font-weight:800;padding:8px 4px;font-variant-numeric:tabular-nums}
+.lsum .stat.xp{border-color:#e89a00}.lsum .stat.xp span{background:#e89a00;color:#2b1a00}
+.lsum .stat.acc{border-color:#16794f}.lsum .stat.acc span{background:#16794f}
+.lsum .stat.tm{border-color:#2457c5}.lsum .stat.tm span{background:#2457c5}
+.lsum .perf{margin:8px 0 0}
+.goalbox{max-width:460px;margin:12px auto 0;padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:var(--sh);text-align:left}
+.goalbox .gl{font-weight:800;margin-bottom:6px}.goalbox.met .gl{color:var(--ok)}
+.goalbox .bar{height:12px;margin:0 0 6px}.goalbox .bar i{transition:width .9s cubic-bezier(.2,.8,.2,1) .35s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+#confetti i{position:absolute;top:-24px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08);animation-name:cfall;animation-timing-function:cubic-bezier(.25,.6,.45,1);animation-fill-mode:both}
+@keyframes cfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.floatemo{position:fixed;z-index:120;font-size:34px;line-height:1;pointer-events:none;transform:translate(-50%,0);animation:emoUp 1s ease-out forwards}
+@keyframes emoUp{to{transform:translate(-50%,-90px) scale(1.4);opacity:0}}
+.chip.sy{position:relative}
+.chip.sy.pend:after{content:'';position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#ffb020;box-shadow:0 0 0 2px #14244a}
+.pendtx{color:#8a5200;margin-top:4px}
+:root[data-theme=dark] .pendtx{color:#ffb45e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pendtx{color:#ffb45e}}
+#updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:110;display:flex;align-items:center;gap:12px;background:#14244a;color:#fff;padding:8px 8px 8px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:600;max-width:94vw}
+#updbar .btn{width:auto;min-height:38px;padding:0 14px;font-size:15px}
+#gleft.hurry{color:#ce1126}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.opt,.tok,.rxb,.gbtn,.memc{transition:transform .08s ease-out}
+  .btn:active:not(:disabled),.opt:active:not(:disabled),.tok:active:not(:disabled),.rxb:active,.gbtn:active:not(:disabled),.memc:active{transform:scale(.96)}
+  .fbk.enter{animation:fbIn .28s cubic-bezier(.2,.9,.3,1.15)}
+  .sxp.bump{animation:xpBump .5s ease-out}
+  .lsum.enter .sumic{animation:sumPop .55s cubic-bezier(.2,.9,.3,1.4) both}
+  .lsum.enter h2,.lsum.enter .stats,.lsum.enter .perf,.lsum.enter .goalbox,.lsum.enter>.small,.lsum.enter .btn,.lsum.enter .btns{animation:fxUp .4s ease-out both}
+  .lsum.enter h2{animation-delay:.12s}.lsum.enter .stats{animation-delay:.22s}.lsum.enter .perf{animation-delay:.3s}.lsum.enter .goalbox,.lsum.enter>.small{animation-delay:.36s}.lsum.enter .btn,.lsum.enter .btns{animation-delay:.48s}
+  .toast{animation:toastIn .22s ease-out}
+  #updbar{animation:toastIn .3s ease-out}
+  #gleft.hurry{animation:hurry .5s ease-in-out infinite alternate}
+  .ov.enter{animation:ovIn .2s ease-out}
+  .node.justdone{animation:nodeDone .6s cubic-bezier(.2,.9,.3,1.5)}
+}
+@keyframes fbIn{from{transform:translateY(26px);opacity:0}}
+@keyframes xpBump{35%{transform:scale(1.4);color:#ff8a00}}
+@keyframes sumPop{0%{transform:scale(.3) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fxUp{from{transform:translateY(14px);opacity:0}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}}
+@keyframes hurry{to{transform:scale(1.12)}}
+@keyframes ovIn{from{background:rgba(10,18,40,0)}}
+@keyframes nodeDone{0%{transform:translateX(calc(var(--o) - 17px)) scale(.6)}60%{transform:translateX(calc(var(--o) - 17px)) scale(1.18)}100%{transform:translateX(calc(var(--o) - 17px))}}

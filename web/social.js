@@ -12,7 +12,7 @@ const BONUS = 20, EMOJI = ['👏', '🔥', '🇨🇷', '🇵🇱'];
 const LT = {
 es: {
  other: 'Así va {n}', upd: 'actualizado {t}', never: 'todavía sin datos', streak: 'racha', xpw: 'XP esta semana', unit: 'Va en', today: 'Hoy', yes: '✅ ya practicó', no: '⏳ todavía no', ach: 'Logros',
- duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', tie: 'Van empatados', left: 'Quedan {n} días', left_1: 'Queda {n} día', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
+ duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', leadMe: 'Vas ganando tú', lvl: 'nivel {n}', tie: 'Van empatados', left: 'Quedan {n} días', left_1: 'Queda {n} día', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
  wkWin: 'Semana {w}: ganó {n}', wkTie: 'Semana {w}: empate',
  react: 'Reacciona', reacted: 'Enviado {e}', feed: 'Reacciones', rxTo: '{n} reaccionó {e}', rxMine: 'Le mandaste {e}',
  ch: 'Retos', chLesson: 'Te reto a terminar «{l}» hoy', chRev: 'Repasa conmigo hoy', chSend: 'Retar', chSent: 'Reto enviado a {n}.', chDup: 'Hoy ya le enviaste ese reto a {n}. Mañana puedes enviar otro.', chSentToday: 'enviado hoy ✓', chFor: 'Para ti', chBy: 'De ti a {n}', chDone: '✅ cumplido · +{x} XP para los dos', chOpen: '⏳ pendiente', chOld: 'vencido', chNone: 'Sin retos activos.', chGot: '¡{n} te retó!', chOk: '¡Reto cumplido! +{x} XP',
@@ -20,7 +20,7 @@ es: {
 },
 pl: {
  other: 'Postępy: {n}', upd: 'aktualizacja {t}', never: 'jeszcze brak danych', streak: 'seria', xpw: 'XP w tym tygodniu', unit: 'Jest w', today: 'Dziś', yes: '✅ już ćwiczył(a)', no: '⏳ jeszcze nie', ach: 'Osiągnięcia',
- duel: 'Pojedynek tygodnia', duelSub: 'Wygrywa ten, kto więcej dni osiągnie dzienny cel; przy remisie — kto ma więcej XP.', you: 'Ty', lead: 'Prowadzi: {n}', tie: 'Remis', left: 'Zostało dni: {n}', last: 'Ostatni dzień', won: 'Wygrane pojedynki: {a} · {b} · remisy: {c}', hist: 'Historia',
+ duel: 'Pojedynek tygodnia', duelSub: 'Wygrywa ten, kto więcej dni osiągnie dzienny cel; przy remisie — kto ma więcej XP.', you: 'Ty', lead: 'Prowadzi: {n}', leadMe: 'Prowadzisz', lvl: 'poziom {n}', tie: 'Remis', left: 'Zostało dni: {n}', last: 'Ostatni dzień', won: 'Wygrane pojedynki: {a} · {b} · remisy: {c}', hist: 'Historia',
  wkWin: 'Tydzień {w}: wygrał(a) {n}', wkTie: 'Tydzień {w}: remis',
  react: 'Zareaguj', reacted: 'Wysłano {e}', feed: 'Reakcje', rxTo: '{n} reaguje {e}', rxMine: 'Wysłałeś/aś {e}',
  ch: 'Wyzwania', chLesson: 'Wyzywam cię: skończ dziś „{l}”', chRev: 'Powtarzaj dziś ze mną', chSend: 'Wyzwij', chSent: 'Wyzwanie wysłane: {n}.', chDup: 'Dziś już wysłano to wyzwanie ({n}). Jutro możesz wysłać kolejne.', chSentToday: 'wysłane dziś ✓', chFor: 'Dla ciebie', chBy: 'Od ciebie dla: {n}', chDone: '✅ wykonane · +{x} XP dla obojga', chOpen: '⏳ czeka', chOld: 'wygasło', chNone: 'Brak aktywnych wyzwań.', chGot: '{n} rzuca ci wyzwanie!', chOk: 'Wyzwanie wykonane! +{x} XP',
@@ -41,6 +41,29 @@ function lessonName(lid, s) {
   return l + ' · ' + (u ? (u[X.lang()] || u.es) : (X.lang() === 'pl' ? s && s.unitNamePl : s && s.unitName) || m[2]);
 }
 
+/* el emoji de la reacción sube y se desvanece desde su botón */
+function floatEmoji(e) {
+  if (window.VFX && VFX.reduce()) return;
+  const b = document.querySelector(`[data-a="sreact"][data-e="${e}"]`); if (!b) return;
+  const r = b.getBoundingClientRect(), f = document.createElement('span');
+  f.className = 'floatemo'; f.textContent = e; f.setAttribute('aria-hidden', 'true'); f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = r.top + 'px';
+  document.body.appendChild(f); setTimeout(() => f.remove(), 1100);
+}
+/* ---- el otro en SU día: su resumen se escribe cuando abre la app, así que «hoy» y la racha se calculan con su zona
+   horaria (tz en summary.json). Antes, de noche en Costa Rica salía «ya practicó» por lo de ayer de Karolina, y una racha
+   perdida seguía viéndose hasta que volvía a abrir la app. */
+function dayIn(tz) {
+  try { const o = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).forEach(x => { o[x.type] = Number(x.value); });
+    if (o.year && o.month && o.day) return Math.floor(Date.UTC(o.year, o.month - 1, o.day) / 864e5) + (window.__shift || 0); } catch (e) {}
+  return X.today();
+}
+function peerState(s) {
+  if (!s) return { streak: 0, today: false, risk: false };
+  const pd = s.tz ? dayIn(s.tz) : X.today(), today = !!s.today && s.day === pd;
+  let streak = s.streak || 0;
+  if (streak && !today) { const last = s.today ? s.day : s.day - 1, missed = pd - 1 - last; if (missed > (s.frz || 0)) streak = 0; }   // con protectores de racha sigue viva
+  return { streak, today, risk: streak > 0 && !today, day: pd };
+}
 /* ---- duelo: datos de la semana K de un resumen (actual o anterior) */
 function weekOf(s, K) {
   if (!s) return { met: [false, false, false, false, false, false, false], xp: 0, ok: false };
@@ -116,17 +139,17 @@ function html(c) {
   const lang = X.lang(), left = 6 - Learn.weekday(X.today());
   const hist = soc().duels.filter(d => Object.values(d.r || {}).some(x => x.days || x.xp)).sort((x, y) => y.wk < x.wk ? -1 : 1), wins = { me: 0, o: 0, tie: 0 };
   hist.forEach(d => { if (!d.w) wins.tie++; else if (d.w === me.p) wins.me++; else wins.o++; });
-  const ach = them && them.ach ? them.ach.map(k => (window.Learn && Learn.t('ach_' + k)) || k) : [];
+  const ps = peerState(them), ach = them && them.ach ? them.ach.map(k => (window.Learn && Learn.t('ach_' + k)) || k) : [];
   const card = `<div class="card peer"><h2>🤝 ${esc(t('other', { n: o.name }))}</h2>${them ? `<div class="kvs">
-     <div class="kvr"><span>🔥 ${esc(t('streak'))}</span><b>${them.streak || 0}</b></div><div class="kvr"><span>⭐ ${esc(t('xpw'))}</span><b>${them.xpw != null ? them.xpw : them.xpWeek || 0}</b></div>
-     <div class="kvr"><span>${esc(t('unit'))}</span><b>${esc((lang === 'pl' ? them.unitNamePl : them.unitName) || them.unit || '—')}${them.level ? ' · ' + them.level : ''}${them.pct != null ? ' · ' + them.pct + '%' : ''}</b></div>
-     <div class="kvr"><span>${esc(t('today'))}</span><b>${esc(them.today && them.day >= X.today() - 1 ? t('yes') : t('no'))}</b></div></div>
+     <div class="kvr"><span>🔥 ${esc(t('streak'))}</span><b id="pstreak">${ps.streak}</b></div><div class="kvr"><span>⭐ ${esc(t('xpw'))}</span><b>${them.xpw != null ? them.xpw : them.xpWeek || 0}</b></div>
+     <div class="kvr"><span>${esc(t('unit'))}</span><b>${esc((lang === 'pl' ? them.unitNamePl : them.unitName) || them.unit || '—')}${them.level ? ' · ' + esc(t('lvl', { n: them.level })) : ''}${them.pct != null ? ' · ' + them.pct + ' %' : ''}</b></div>
+     <div class="kvr"><span>${esc(t('today'))}</span><b id="ptoday">${esc(ps.today ? t('yes') : t('no'))}</b></div></div>
      ${ach.length ? `<div class="achs mt">${ach.map(a => `<span class="ach on">🏅 ${esc(a)}</span>`).join('')}</div>` : ''}` : `<p class="small">${esc(t('never'))}</p>`}
      <div class="rx mt"><span class="small">${esc(t('react'))}:</span>${EMOJI.map(e => `<button class="rxb" data-a="sreact" data-e="${e}" aria-label="${esc(t('react'))} ${e}">${e}</button>`).join('')}</div></div>`;
   const duel = `<div class="card duel"><h2>⚔️ ${esc(t('duel'))}</h2><p class="small">${esc(t('duelSub'))}</p>
      <div class="drow"><b>${esc(t('you'))}</b>${dots(a.met)}<span>${score(a).days} · ${a.xp} XP</span></div>
      <div class="drow"><b>${esc(o.name)}</b>${dots(b.met)}<span>${score(b).days} · ${b.xp} XP</span></div>
-     <div class="dres">${esc(w === 'me' ? t('lead', { n: t('you') }) : w === 'o' ? t('lead', { n: o.name }) : t('tie'))} · ${esc(left > 0 ? t('left', { n: left }) : t('last'))}</div>
+     <div class="dres">${esc(w === 'me' ? t('leadMe') : w === 'o' ? t('lead', { n: o.name }) : t('tie'))} · ${esc(left > 0 ? t('left', { n: left }) : t('last'))}</div>
      <div class="small">${esc(t('won', { a: t('you') + ' ' + wins.me, b: o.name + ' ' + wins.o, c: wins.tie }))}</div>
      ${hist.length ? `<details class="mt"><summary class="small">${esc(t('hist'))}</summary>${hist.slice(0, 12).map(d => `<div class="small">${esc(d.w ? t('wkWin', { w: d.wk, n: d.w === me.p ? t('you') : o.name }) : t('wkTie', { w: d.wk }))}</div>`).join('')}</details>` : ''}</div>`;
   const chs = chVisible(me.p), sentL = sentToday('lesson', o.id), sentR = sentToday('review', o.id);
@@ -144,6 +167,7 @@ const A = {
   sreact: async d => {
     const o = other(); if (!o) return; if (BUSY.re && Date.now() - BUSY.re < 3000) return; BUSY.re = Date.now();   /* un toque = una reacción */
     const item = { id: uid('r'), from: X.me().id, to: o.id, e: d.e, t: Date.now() };
+    floatEmoji(d.e); if (window.SFX) SFX.play('pop');   /* respuesta inmediata, antes de que termine de subir */
     try { const r = await PBSync.update('social/reactions.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, `reacción ${d.e}`, { v: 1, items: [] }); PBSync.setSocial('reactions', r.items); X.toast(t('reacted', { e: d.e })); }
     catch (e) { X.toast(t('nosync')); }
   },
@@ -154,7 +178,7 @@ const A = {
     if (sentToday(kind, o.id) || soc().challenges.some(x => x.from === X.me().id && x.to === o.id && x.kind === kind && (x.target || null) === (target || null) && !x.done && now - x.t < 36 * 36e5)) { X.toast(t('chDup', { n: o.name })); return; }   /* uno por día por tipo */
     BUSY.ch = true;
     const item = { id: uid('c'), from: X.me().id, to: o.id, c, kind: d.k === 'lesson' ? 'lesson' : 'review', target: d.k === 'lesson' ? them.lid : null, label: d.k === 'lesson' ? them.lname + (them.unitName ? ' · ' + them.unitName : '') : '', t: Date.now(), done: null };
-    try { const r = await PBSync.update('social/challenges.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, 'reto', { v: 1, items: [] }); PBSync.setSocial('challenges', r.items); X.toast(t('chSent', { n: o.name })); X.render(); }
+    try { const r = await PBSync.update('social/challenges.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, 'reto', { v: 1, items: [] }); PBSync.setSocial('challenges', r.items); X.toast(t('chSent', { n: o.name })); if (window.SFX) SFX.play('pop'); X.render(); }
     catch (e) { X.toast(t('nosync')); }
     finally { BUSY.ch = false; }
   }
@@ -162,5 +186,5 @@ const A = {
 /* después de cada sincronización */
 let ticking = false;
 async function tick() { if (!X || !X.me() || ticking) return; ticking = true; try { await checkChallenges(); notifyNew(); await closeWeek(); } catch (e) { console.warn(e); } finally { ticking = false; } }
-window.Social = { init(ctx) { X = ctx; }, html, A, badge, tick, weekOf, winner, score, closeWeek, checkChallenges, t };
+window.Social = { init(ctx) { X = ctx; }, html, A, badge, tick, weekOf, winner, score, closeWeek, checkChallenges, t, peerState, dayIn };
 })();

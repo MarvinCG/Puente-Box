@@ -15,6 +15,13 @@ seed('profiles.json', { v: 1, admin: 'aaron', profiles: {
   karolina: { name: 'Karolina', native: 'pl', roles: [{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }] } } });
 seed('push/vapid.json', { v: 1, pub: Buffer.alloc(65, 4).toString('base64url') });
 seed('courses/tico/asks.json', { v: 1, items: [{ id: 'q1', k: 'e19', q: '¿Qué significa?', by: 'karolina', t: 1 }] });
+/* con PB_DATA=<carpeta de un clon de puente-box-data> recorre la app con los datos reales (solo lectura: lo que la app
+   escribe queda en memoria y nunca vuelve al repo) */
+if (process.env.PB_DATA) {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const walk = (dir, pre) => { for (const n of readdirSync(dir)) { if (n === '.git' || n === '.github') continue; const f = join(dir, n), rel = pre ? pre + '/' + n : n; if (statSync(f).isDirectory()) walk(f, rel); else files[rel] = { sha: 'r' + (++shaN), content: readFileSync(f).toString('base64') }; } };
+  walk(process.env.PB_DATA, ''); console.log('datos reales:', Object.keys(files).length, 'archivos');
+}
 async function fake(ctx) {
   await ctx.route('https://api.github.com/**', async route => {
     const req = route.request(), url = new URL(req.url()), cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'ETag' };

@@ -23,12 +23,17 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
 | `recorder.js` | Grabación con el micrófono: espera a que MediaRecorder arranque antes de decir «Grabando», recorta silencios por energía en ventanas de 10 ms (deja 250 ms antes y 300 ms después, para no comerse «cz», «sz», «s»…), normaliza y pasa a 24 kHz. `cancel()` apaga el micrófono sin guardar. |
 | `mp3worker.js` | Codifica el MP3 con `vendor/lame.min.js` en un Web Worker. Al parar, el panel muestra la grabación al instante y el MP3 se prepara detrás; «Guardar» espera si aún no está. |
-| `app.js` | El armazón: perfiles, enlace personal, inicio, selector de curso, Perfil, dispositivos conectados, tema. Une todos los módulos con un objeto `ctx` común. |
-| `sw.js` | Service worker. Los archivos de la app van primero por red (caché `pb-<sha>`). Emojis, íconos y audio generado van primero por caché, en una aparte (`pb-media-<huella>`) que sobrevive a las actualizaciones. `pb-meta` anota de qué perfil es el navegador. También recibe los avisos. |
+| `fx.js` | **SFX** (sonidos sintetizados con Web Audio; el contexto se suspende en reposo) y **VFX** (confeti y XP que cuenta). Respeta Perfil › Sonidos y «reducir movimiento». |
+| `app.js` | El armazón: perfiles, enlace personal, inicio, selector de curso, Perfil, dispositivos conectados, tema y sonido. Une todos los módulos con un objeto `ctx` común. También detecta la versión nueva (`APPV`, que el build estampa igual que `sw.js`). |
+| `sw.js` | Service worker. Los archivos de la app van primero por red, revalidando con `no-cache` para no mezclar versiones (caché `pb-<sha>`, instalada con `reload`). Emojis, íconos y audio generado van primero por caché, en una aparte (`pb-media-<huella>`) que sobrevive a las actualizaciones. `pb-meta` anota de qué perfil es el navegador. También recibe los avisos. |
 | `style.css` | Estilos, incluidos el diseño ancho (tablet y PC) y el modo oscuro. |
 
 ### Cómo se pinta la pantalla
-`app.js › render()` arma cuatro partes (barra superior, vista, pestañas y hoja) y solo reemplaza las que cambiaron. La vista la produce el módulo del modo activo: `Learn.html()` o `Teach.html()`. Los botones llevan `data-a="acción"` y un solo escuchador por tipo de evento las reparte.
+`app.js › render()` arma cuatro partes (barra superior, vista, pestañas y hoja) y solo reemplaza las que cambiaron. Después:
+- `growBars()` anima las barras que traen `data-grow` desde su ancho anterior;
+- a la hoja recién abierta le pone `.enter`.
+
+Las animaciones que deben correr una sola vez usan banderas que se apagan justo después de pintar: `fbIn` (respuesta) y `fx` (resumen). La vista la produce el módulo del modo activo: `Learn.html()` o `Teach.html()`. Los botones llevan `data-a="acción"` y un solo escuchador por tipo de evento las reparte.
 
 ### Cómo se sincroniza
 - Cada cambio guarda en el dispositivo al instante. A los 20 s sube al repo, y también al ocultar la app y cada 2 minutos si está abierta.
@@ -36,7 +41,12 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
   - **Tarjetas:** gana la más avanzada.
   - **Favoritas, ediciones, lecciones y dispositivos:** gana el cambio más reciente.
   - **XP y días:** se guardan por dispositivo y se suman.
-- `summary.json` es el resumen que ve la otra persona en Juntos y en los recordatorios.
+- `summary.json` es el resumen que ve la otra persona en Juntos y en los recordatorios. Suma la XP de todos los dispositivos y trae `tz`, para que el otro calcule «hoy» y la racha en el día de esa persona (`Social.peerState`).
+- `PBSync.state.dirty` marca la hora del último cambio sin subir: ⟳ muestra un punto y Perfil lo dice. Se sube también al volver la conexión (`online`) y al volver a la app desde la caché de página (`pageshow`).
+- Tras un 409 espera un poco (`backoff`) antes de releer, porque GitHub a veces devuelve la versión anterior justo después de escribir.
+- **Versión nueva:** al volver a la app, `reg.update()` la busca. Cuando el service worker nuevo toma el control, si `sw.js` trae otra versión que `APPV`:
+  - sin nada a medias y recién abierta, se recarga sola;
+  - si no, aparece «Actualizar».
 
 ## Repo de datos
 

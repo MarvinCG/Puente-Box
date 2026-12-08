@@ -15,7 +15,7 @@
 window.PBF = (lg, n) => { n = Number(n); if (!isFinite(n)) return ''; if (n === 1) return '_1'; const a = n % 10, b = n % 100; return lg === 'pl' && a >= 2 && a <= 4 && (b < 12 || b > 14) ? '_few' : ''; };
 (function () {
 'use strict';
-const KEY = 'puente.sync', LAST = 'puente.synclast', ETAGS = 'puente.etags', SUM = 'puente.sumlast';
+const KEY = 'puente.sync', LAST = 'puente.synclast', ETAGS = 'puente.etags', SUM = 'puente.sumlast', DIRTY = 'puente.dirty';
 const API = 'https://api.github.com', DEFAULT_REPO = 'MarvinCG/puente-box-data';
 const COURSES = ['pl', 'tico'];
 const DEBOUNCE = 20000, TICK = 2 * 60 * 1000;
@@ -28,7 +28,9 @@ const jget = (k, d) => { try { return JSON.parse(sget(k) || 'null') || d; } catc
 const b64e = s => btoa(unescape(encodeURIComponent(s)));
 const b64d = s => decodeURIComponent(escape(atob(String(s).replace(/\s/g, ''))));
 
-const st = { last: Number(sget(LAST) || 0), err: '', running: false, reqs: 0, n304: 0 };
+/* dirty: hora del último cambio local que todavía no se subió (0 = todo subido). Se ve como un punto en ⟳. */
+const st = { last: Number(sget(LAST) || 0), err: '', running: false, reqs: 0, n304: 0, dirty: Number(sget(DIRTY) || 0) };
+function markDirty() { if (!st.dirty) { st.dirty = Date.now(); sset(DIRTY, String(st.dirty)); api && api.status && api.status(); } }
 function http(method, url, headers, body) {
   st.reqs++;
   return fetch(url, { method, headers, body: body || undefined, cache: 'no-store' })
@@ -38,7 +40,7 @@ function http(method, url, headers, body) {
 
 /* ---------------- configuración: c = { repo, token, p }  (p = perfil: 'aaron' | 'karolina' | …) */
 function conf() { const c = jget(KEY, null); return c && c.repo && c.token && c.p ? c : null; }
-function setConf(c) { sset(KEY, c ? JSON.stringify(c) : null); if (!c) { sset(ETAGS, null); sset(SUM, null); sset(LAST, null); st.last = 0; } }
+function setConf(c) { sset(KEY, c ? JSON.stringify(c) : null); if (!c) { sset(ETAGS, null); sset(SUM, null); sset(LAST, null); sset(DIRTY, null); st.last = 0; st.dirty = 0; } }
 const cleanRepo = r => String(r || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, '');
 const okProfile = p => /^[a-z][a-z0-9_-]{0,23}$/.test(String(p || ''));
 
@@ -191,12 +193,16 @@ function toRemote(S, p) {
 }
 /** Resumen que ve el otro: solo esto se comparte. day = día local de quien escribe (las zonas horarias se tratan en F4). */
 function summary(S, p, day) {
-  const all = mergeLog({}, S.log); for (const d in (S.ol || {})) Object.assign(all, mergeLog(all, S.ol[d]));
+  /* suma de todos los dispositivos por día (antes tomaba el máximo: con el teléfono y el iPad el mismo día, la XP de la
+     semana que veía el tutor salía de menos) */
+  const all = {}, add = lg => { for (const d in (lg || {})) { const x = lg[d] || {}, o = all[d] || (all[d] = { v: 0, xp: 0 }); o.v += x.v || 0; o.xp += x.xp || 0; } };
+  add(S.log); for (const d in (S.ol || {})) add(S.ol[d]);
   const act = d => { const x = all[d]; return !!x && ((x.v || 0) + (x.xp || 0)) > 0; };
   const used = (S.frz && S.frz.used) || {};   // días protegidos por un protector de racha
   let streak = 0, d = day; if (!act(d)) d--; while (act(d) || used[d]) { streak++; d--; }
   let xpWeek = 0; for (let i = 0; i < 7; i++) xpWeek += (all[day - i] && all[day - i].xp) || 0;
-  return { v: 1, p, streak, day, today: act(day), xpWeek, level: null, unit: null, ach: Object.keys(S.ach || {}).sort() };
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}   // para que el otro calcule «hoy» en el día de esta persona
+  return { v: 1, p, streak, day, today: act(day), xpWeek, tz, level: null, unit: null, ach: Object.keys(S.ach || {}).sort() };
 }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -305,13 +311,16 @@ async function courseFiles(c, prof) {
 }
 function setCal(d, fromSync) { CAL = d; sset('puente.cal', JSON.stringify(d)); if (fromSync && api && api.cal) api.cal(); }
 /** leer, cambiar y escribir un JSON del repo (reintenta si otro escribió a la vez). fn(data) cambia data en su lugar. */
+/* tras un 409, esperar un poco antes de releer: justo después de una escritura, GitHub a veces devuelve todavía la versión
+   anterior, y reintentar al instante chocaba otra vez */
+const backoff = n => new Promise(r => setTimeout(r, (window.__fastRetry ? 5 : 350) * (n + 1) + Math.random() * 250));
 async function update(path, fn, msg, def) {
   const c = conf(); if (!c) throw new Error('nosync');
   for (let n = 0; n < 4; n++) {
     const f = await getFile(c, path); const d = f.data || JSON.parse(JSON.stringify(def || {}));
     fn(d);
     try { await putFile(c, path, d, f.sha, msg); return d; }
-    catch (e) { if (e.message !== 'conflict' || n === 3) throw e; }
+    catch (e) { if (e.message !== 'conflict' || n === 3) throw e; await backoff(n); }
   }
 }
 /** subir un archivo binario (MP3 o JPEG en base64), reemplazando si ya existe */
@@ -320,7 +329,7 @@ async function putBin(path, b64, msg) {
   for (let n = 0; n < 3; n++) {
     const r = await gh(c, 'GET', path); let sha = null;
     if (r.status === 200) sha = JSON.parse(r.text).sha; else if (r.status !== 404) throw httpErr(r);
-    try { return await putRaw(c, path, b64, sha, msg); } catch (e) { if (e.message !== 'conflict' || n === 2) throw e; }
+    try { return await putRaw(c, path, b64, sha, msg); } catch (e) { if (e.message !== 'conflict' || n === 2) throw e; await backoff(n); }
   }
 }
 
@@ -330,6 +339,7 @@ async function run(reason) {
   const c = conf(); if (!c || !api) return;
   if (busy) { again = true; return busy; }
   st.running = true; st.err = ''; api.status && api.status();
+  const t0 = Date.now();   // lo cambiado después de esta hora sigue pendiente
   busy = (async () => {
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
@@ -349,10 +359,11 @@ async function run(reason) {
         }
         api.peers && api.peers(peers);
         api.after && setTimeout(() => api.after(), 0);   // social: retos, avisos y cierre del duelo, con todo ya leído
-        st.last = Date.now(); st.err = ''; sset(LAST, String(st.last)); break;
+        st.last = Date.now(); st.err = ''; sset(LAST, String(st.last)); if (st.dirty && st.dirty <= t0) { st.dirty = 0; sset(DIRTY, null); } break;
       } catch (e) {
         st.err = e.message || 'error';
         if (e.message !== 'conflict') break;   // otro dispositivo escribió al mismo tiempo: se vuelve a leer y fusionar
+        await backoff(attempt);
       }
     }
   })();
@@ -366,7 +377,7 @@ async function writeSummary(c) {
   for (let n = 0; n < 3; n++) {
     if (!last) { const f = await getFile(c, path); last = { sha: f.sha, data: f.data }; if (same(f.data, s)) { sset(SUM, JSON.stringify(last)); return; } }
     try { const sha = await putFile(c, path, s, last.sha, `resumen de ${c.p}`); sset(SUM, JSON.stringify({ sha, data: s })); return; }
-    catch (e) { if (e.message !== 'conflict') throw e; last = null; }
+    catch (e) { if (e.message !== 'conflict') throw e; last = null; await backoff(n); }
   }
 }
 /** agrupa los cambios: sube DEBOUNCE ms después del último */
@@ -380,8 +391,11 @@ window.PBSync = {
     if (conf()) setTimeout(() => run('boot'), 400);
     setInterval(() => { if (document.visibilityState !== 'hidden') run('tick'); }, TICK);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(timer); run('hide'); } else soon(500); });
+    /* al volver la conexión, o al volver a la app desde la caché de página (iPad/iPhone), se sube lo pendiente enseguida */
+    window.addEventListener('online', () => soon(300));
+    window.addEventListener('pageshow', e => { if (e.persisted) soon(300); });
   },
-  conf, makeCode, readCode, merge, toRemote, summary, plan, run, soon, state: st, cleanRepo,
+  conf, makeCode, readCode, merge, toRemote, summary, plan, run, soon, state: st, cleanRepo, dirty: markDirty,
   /** Conecta este dispositivo con un perfil: revisa token, repo y que el perfil exista; luego sincroniza. */
   async connect(repo, token, p) {
     const c = { repo: cleanRepo(repo), token: String(token || '').trim(), p: String(p || '') };

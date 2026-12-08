@@ -24,7 +24,7 @@ es: {
  soonLearn: 'Muy pronto: tu ruta por niveles, con lecciones cortas, repaso y racha.', soonTeach: 'Muy pronto: tu panel de tutor para agregar frases, grabar tu voz y responder preguntas.',
  ui: 'Idioma de la app', uiFixed: 'Al enseñar, la app va en tu idioma.',
  roles: 'Tus roles', r_learn: 'aprende', r_teach: 'enseña', c_pl: 'polaco', c_tico: 'español tico',
- sync: 'Sincronización', synced: 'Sincronizado ✓', syncing: 'Sincronizando…', syncLast: 'Última sincronización: {t}', syncNever: 'nunca', syncNow: 'Sincronizar ahora',
+ sync: 'Sincronización', synced: 'Sincronizado ✓', syncing: 'Sincronizando…', syncLast: 'Última sincronización: {t}', syncNever: 'nunca', syncNow: 'Sincronizar ahora', updNew: 'Hay una versión nueva de la app', updGo: 'Actualizar', syncPend: 'cambios sin subir', syncPendLong: 'Hay cambios sin subir: se suben solos al haber conexión.',
  syncOn: 'Conectado como {p}', devices: 'Dispositivos: {n}', devSee: 'Ver dispositivos', devT: 'Dispositivos conectados', devSub: 'Cada navegador y la app instalada cuentan aparte: en el iPad, Safari y la app de la pantalla de inicio son dos. Quitar uno lo borra de esta lista y de los recordatorios; su progreso ya está guardado. Si vuelves a abrir Puente Box en ese dispositivo, aparece otra vez.', devThis: 'Este dispositivo', devSeen: 'Último uso: {t}', devRen: 'Renombrar', devDel: 'Quitar', devSave: 'Guardar', devOld: 'Quitar los que no se usan hace más de 30 días ({n})', devGone: 'Quitado de la lista.', devApp: 'app instalada', devNamePh: 'Por ejemplo: iPad de la sala', devNameL: 'Nombre del dispositivo',
  now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', days: 'hace {n} días', days_1: 'hace {n} día',
  e_token: 'GitHub rechazó el token. Puede que haya vencido o se haya revocado.', e_forbidden: 'El token no tiene permiso para ese repo (Contents: lectura y escritura).',
@@ -43,7 +43,7 @@ es: {
  linked: '¡Conectado!', inst: 'Instalar la app', instSub: 'Puente Box es una web app: la instalas una vez y se actualiza sola. Funciona sin internet.', instBtn: 'Instalar Puente Box',
  instIOS: 'En iPad / iPhone: en Safari toca Compartir ⬆️ y luego «Añadir a pantalla de inicio».', instOther: 'En Chrome o Edge: abre el menú ⋮ y elige «Instalar app».',
  about: 'Acerca de', aboutTxt: 'Puente Box une Polski Box y Tico Box: un perfil por persona, un solo repo de datos privado y, en las próximas fases, ruta por niveles, panel del tutor, duelos y recordatorios.',
- close: 'Cerrar', back: '‹ Volver', err: 'Algo salió mal al mostrar esta vista.', theme: 'Tema', thAuto: 'Automático', thLight: 'Claro', thDark: 'Oscuro', keys: 'Teclado: Esc volver'
+ close: 'Cerrar', back: '‹ Volver', themeSnd: 'Tema y sonido', sfx: 'Sonidos', sfxSub: 'Aciertos, errores, fin de lección y racha', sfxOn: 'Sí', sfxOff: 'No', err: 'Algo salió mal al mostrar esta vista.', theme: 'Tema', thAuto: 'Automático', thLight: 'Claro', thDark: 'Oscuro', keys: 'Teclado: Esc volver'
 },
 pl: {
  app: 'Puente Box', tagline: 'Polska 🤝 Kostaryka',
@@ -58,7 +58,7 @@ pl: {
  soonLearn: 'Już wkrótce: twoja ścieżka poziomów z krótkimi lekcjami, powtórkami i serią.', soonTeach: 'Już wkrótce: panel nauczyciela do dodawania zwrotów, nagrywania głosu i odpowiadania na pytania.',
  ui: 'Język aplikacji', uiFixed: 'Gdy uczysz, aplikacja jest w twoim języku.',
  roles: 'Twoje role', r_learn: 'uczy się', r_teach: 'uczy', c_pl: 'polski', c_tico: 'hiszpański z Kostaryki',
- sync: 'Synchronizacja', synced: 'Zsynchronizowano ✓', syncing: 'Synchronizuję…', syncLast: 'Ostatnia synchronizacja: {t}', syncNever: 'nigdy', syncNow: 'Synchronizuj teraz',
+ sync: 'Synchronizacja', synced: 'Zsynchronizowano ✓', syncing: 'Synchronizuję…', syncLast: 'Ostatnia synchronizacja: {t}', syncNever: 'nigdy', syncNow: 'Synchronizuj teraz', updNew: 'Jest nowa wersja aplikacji', updGo: 'Aktualizuj', syncPend: 'zmiany czekają', syncPendLong: 'Są zmiany do wysłania: wyślą się same, gdy będzie internet.',
  syncOn: 'Połączono jako {p}', devices: 'Urządzenia: {n}', devSee: 'Pokaż urządzenia', devT: 'Połączone urządzenia', devSub: 'Każda przeglądarka i zainstalowana aplikacja liczą się osobno: na iPadzie Safari i aplikacja z ekranu początkowego to dwa urządzenia. Usunięcie urządzenia usuwa je z tej listy i z przypomnień; jego postępy są już zapisane. Jeśli znów otworzysz Puente Box na tym urządzeniu, pojawi się ponownie.', devThis: 'To urządzenie', devSeen: 'Ostatnio używane: {t}', devRen: 'Zmień nazwę', devDel: 'Usuń', devSave: 'Zapisz', devOld: 'Usuń nieużywane od ponad 30 dni ({n})', devGone: 'Usunięto z listy.', devApp: 'aplikacja', devNamePh: 'Na przykład: iPad w salonie', devNameL: 'Nazwa urządzenia',
  now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', days: '{n} dni temu', days_1: '{n} dzień temu',
  e_token: 'GitHub odrzucił token. Mógł wygasnąć albo zostać unieważniony.', e_forbidden: 'Token nie ma uprawnień do tego repozytorium (Contents: odczyt i zapis).',
@@ -77,7 +77,7 @@ pl: {
  linked: 'Połączono!', inst: 'Zainstaluj aplikację', instSub: 'Puente Box to aplikacja webowa: instalujesz ją raz i aktualizuje się sama. Działa bez internetu.', instBtn: 'Zainstaluj Puente Box',
  instIOS: 'Na iPadzie / iPhonie: w Safari stuknij Udostępnij ⬆️, a potem „Do ekranu początkowego”.', instOther: 'W Chrome lub Edge: otwórz menu ⋮ i wybierz „Zainstaluj aplikację”.',
  about: 'O aplikacji', aboutTxt: 'Puente Box łączy Polski Box i Tico Box: jeden profil na osobę, jedno prywatne repozytorium danych, a w kolejnych etapach ścieżka poziomów, panel nauczyciela, pojedynki i przypomnienia.',
- close: 'Zamknij', back: '‹ Wróć', err: 'Coś poszło nie tak przy wyświetlaniu tego widoku.', theme: 'Motyw', thAuto: 'Automatyczny', thLight: 'Jasny', thDark: 'Ciemny', keys: 'Klawiatura: Esc wstecz'
+ close: 'Zamknij', back: '‹ Wróć', themeSnd: 'Motyw i dźwięk', sfx: 'Dźwięki', sfxSub: 'Dobre i złe odpowiedzi, koniec lekcji i seria', sfxOn: 'Tak', sfxOff: 'Nie', err: 'Coś poszło nie tak przy wyświetlaniu tego widoku.', theme: 'Motyw', thAuto: 'Automatyczny', thLight: 'Jasny', thDark: 'Ciemny', keys: 'Klawiatura: Esc wstecz'
 }};
 
 /* opciones de inicio, en el orden del doc: Aprender español · Aprender polaco · Enseñar español · Enseñar polaco */
@@ -138,7 +138,7 @@ function kb(n) { return n >= 1024 ? (n / 1024).toFixed(1).replace('.', ',') + ' 
 function topHTML() {
   const o = curOpt(), c = window.PBSync && PBSync.conf(), st = window.PBSync ? PBSync.state : {};
   const sel = L.mode === 'cal' && window.Cal ? `<button class="chip csel" data-a="picker" aria-label="${esc(calName())} · ${esc(t('change'))}"><span aria-hidden="true">📅</span><span>${esc(calName())}</span><b>▾</b></button>` : o ? `<button class="chip csel" data-a="picker" aria-label="${esc(optName(o))} · ${esc(t('change'))}">${FLAG[o.c]}<span>${esc(optName(o))}</span><b>▾</b></button>` : '';
-  const sy = c ? `<button class="chip sy${st.running ? ' spin' : ''}${!st.running && st.err && st.err !== 'offline' ? ' err' : ''}${st.err === 'offline' ? ' off' : ''}" data-a="syncnow" aria-label="${esc(t('syncNow'))}">⟳</button>` : '';
+  const sy = c ? `<button class="chip sy${st.running ? ' spin' : ''}${!st.running && st.err && st.err !== 'offline' ? ' err' : ''}${st.err === 'offline' ? ' off' : ''}${st.dirty && !st.running ? ' pend' : ''}" data-a="syncnow" aria-label="${esc(t('syncNow') + (st.dirty ? ' · ' + t('syncPend') : ''))}">⟳</button>` : '';
   const stk = o && o.r === 'learn' && window.Learn && Learn.streakChip ? Learn.streakChip() : '';   /* la racha siempre a la vista al aprender */
   return `<header class="top"><h1>${FLAG.pl}${FLAG.tico}<span>Puente Box</span></h1>${stk}${sel}${sy}</header>`;
 }
@@ -188,7 +188,8 @@ function profileHTML(o) {
    ${isAdmin() ? `<div class="card"><h2>🔑 ${esc(t('admin'))}</h2><p class="small">${esc(t('adminSub'))}</p>
      <div class="small" id="size">${V.size != null ? esc(t('size', { s: kb(V.size) })) : ''}</div>
      <div class="btns two mt"><button class="btn sm" data-a="setup">${esc(t('adminBtn'))}</button><button class="btn s sm" data-a="size">${esc(t('sizeBtn'))}</button></div></div>` : ''}
-   <div class="card"><h2>🎨 ${esc(t('theme'))}</h2><div class="seg">${[['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]].map(([k, l]) => `<button class="${(L.theme || 'auto') === k ? 'on' : ''}" data-a="theme" data-v="${k}" aria-pressed="${(L.theme || 'auto') === k}">${esc(l)}</button>`).join('')}</div></div>
+   <div class="card"><h2>🎨 ${esc(t('themeSnd'))}</h2><div class="srow"><div class="l">${esc(t('theme'))}</div><div class="seg">${[['auto', t('thAuto')], ['light', t('thLight')], ['dark', t('thDark')]].map(([k, l]) => `<button class="${(L.theme || 'auto') === k ? 'on' : ''}" data-a="theme" data-v="${k}" aria-pressed="${(L.theme || 'auto') === k}">${esc(l)}</button>`).join('')}</div></div>
+     <div class="srow"><div class="l">${esc(t('sfx'))}<div class="small">${esc(t('sfxSub'))}</div></div><div class="seg">${[['on', t('sfxOn')], ['off', t('sfxOff')]].map(([k, l]) => `<button class="${(L.sfx === false ? 'off' : 'on') === k ? 'on' : ''}" data-a="sfx" data-v="${k}" aria-pressed="${(L.sfx === false ? 'off' : 'on') === k}">${esc(l)}</button>`).join('')}</div></div></div>
    ${installCard()}
    <div class="card"><h2>${esc(t('about'))}</h2><p class="small" style="margin:0">${esc(t('aboutTxt'))}</p><p class="small">${esc(t('keys'))}</p></div>
    <button class="btn g sm" data-a="out">${esc(t('out'))}</button>`;
@@ -198,6 +199,7 @@ function syncCard() {
   const nd = devList().length;
   return `<div class="card" id="synccard"><h2>🔄 ${esc(t('sync'))}</h2><div class="kv"><span>${esc(t('syncOn', { p: m ? m.name : c.p }))}</span><button class="lnk" data-a="devs" id="devsee">${esc(t('devices', { n: nd }))} · ${esc(t('devSee'))}</button></div>
    <div class="small">${st.running ? esc(t('syncing')) : esc(t('syncLast', { t: st.last ? ago(st.last) : t('syncNever') }))}</div>
+   ${st.dirty && !st.running ? `<div class="small pendtx" id="syncpend">⏳ ${esc(t('syncPendLong'))}</div>` : ''}
    ${st.err ? `<div class="fb ${st.err === 'offline' ? 'amb' : 'bad'} mt small">${errMsg(st.err)}</div>` : ''}
    <button class="btn s sm mt" data-a="syncnow">${esc(t('syncNow'))}</button></div>`;
 }
@@ -271,12 +273,21 @@ function render() {
   app.classList.toggle('shell', !nav && L.mode !== 'cal'); app.classList.toggle('nonav', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
   syncBack();
   if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';
+  const hadSheet = !!(render.parts && render.parts[3]);
   ['s-top', 's-main', 's-nav', 's-sheet'].forEach((id, i) => { if (render.parts && render.parts[i] === parts[i] && i !== 1) return; document.getElementById(id).innerHTML = parts[i]; });
+  /* la hoja entra deslizándose solo al abrirse (antes la animación se repetía cada vez que cambiaba su contenido) */
+  if (!hadSheet && parts[3]) { const sh = app.querySelector('#s-sheet .sheet'); if (sh) { sh.classList.add('enter'); if (sh.parentElement && sh.parentElement.classList.contains('ov')) sh.parentElement.classList.add('enter'); } }
+  if (parts[1].indexOf('data-grow') >= 0 || parts[3].indexOf('data-grow') >= 0) growBars(app);   // solo si hay barras que animar
   render.parts = parts;
   for (const id in keep) { const i = document.getElementById(id); if (i && !i.value && keep[id] && !i.disabled) i.value = keep[id]; }
   if (act && keep[act] != null) { const i = document.getElementById(act); if (i) try { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } catch (e) {} }
   else if (act && document.activeElement !== document.getElementById(act)) { const b = document.getElementById(act); if (b && !b.disabled) try { b.focus({ preventScroll: true }); } catch (e) {} }   /* un botón enfocado sigue enfocado tras redibujar */
   const nm = $('#main'); if (nm && render.key === key && sc > 0) nm.scrollTop = sc; render.key = key;   // escribir scrollTop obliga a calcular el diseño: solo si hace falta
+}
+/* barras que crecen: se pintan con el ancho anterior y data-grow con el nuevo; dos cuadros después, el CSS anima el cambio */
+function growBars(root) {
+  const bs = root.querySelectorAll('[data-grow]'); if (!bs.length) return;   /* data-grow, no data-w: data-w ya lo usan otros botones (p. ej. «permitir» de LanguageTool) */
+  requestAnimationFrame(() => requestAnimationFrame(() => bs.forEach(b => { if (b.dataset.grow != null) { b.style.width = b.dataset.grow + '%'; delete b.dataset.grow; } })));
 }
 /* repintado en segundo plano (sincronización): solo el indicador y la tarjeta; nunca toda la vista */
 function bgStatus() {
@@ -317,10 +328,11 @@ const A = {
   syncnow: async () => { await PBSync.run('manual'); const st = PBSync.state; toast(st.err ? errMsg(st.err) : t('synced')); },   /* que se note que sincronizó */
   devs: () => { V.sheet = { k: 'devs' }; render(); },
   devren: d => { if (V.sheet && V.sheet.k === 'devs') { V.sheet.ren = d.v || null; render(); const i = $('#dvname'); if (i) { i.focus(); i.select(); } } },
-  devrensave: d => { const i = $('#dvname'), v = i ? i.value.trim().slice(0, 40) : '', cur = S.devs[d.v]; if (!cur) return; const o = Object.assign({}, cur, { t: Date.now() }); if (v && v !== devLabel(Object.assign({}, cur, { nm: '' }))) o.nm = v; else delete o.nm; S.devs[d.v] = o; saveS(); PBSync.soon(); V.sheet.ren = null; render(); },
+  devrensave: d => { const i = $('#dvname'), v = i ? i.value.trim().slice(0, 40) : '', cur = S.devs[d.v]; if (!cur) return; const o = Object.assign({}, cur, { t: Date.now() }); if (v && v !== devLabel(Object.assign({}, cur, { nm: '' }))) o.nm = v; else delete o.nm; S.devs[d.v] = o; saveS(); PBSync.dirty(); PBSync.soon(); V.sheet.ren = null; render(); },
   devdel: d => { dropDevs([d.v]); render(); toast(t('devGone')); },
   devold: () => { dropDevs(devList().filter(x => x.id !== S.dev && Date.now() - devSeen(x) > 30 * DAY_MS).map(x => x.id)); render(); toast(t('devGone')); },
   theme: d => { L.theme = d.v === 'light' || d.v === 'dark' ? d.v : 'auto'; saveL(); applyTheme(); render(); },
+  sfx: d => { L.sfx = d.v !== 'off'; saveL(); if (window.SFX) { SFX.set(L.sfx); if (L.sfx) SFX.play('ok'); } render(); },   /* al encender, suena una muestra */
   out: () => { V.sheet = { k: 'out' }; render(); },
   outyes: async () => { if (window.Push && S.p) { toast('…'); await Push.leave(S.p); }   /* antes de desconectar: que este navegador deje de recibir sus avisos */
     if (window.Teach) Teach.clearOutbox();
@@ -411,10 +423,10 @@ function devsHTML(s) {
 function dropDevs(ids) {
   const now = Date.now();
   ids.forEach(id => { const d = S.devs[id]; if (d && id !== S.dev) S.devs[id] = Object.assign({}, d, { del: 1, t: now }); });
-  saveS(); PBSync.soon(); if (window.Push) Push.dropDevs(ids);
+  saveS(); PBSync.dirty(); PBSync.soon(); if (window.Push) Push.dropDevs(ids);
 }
 function boot() {
-  applyTheme();
+  applyTheme(); applySfx();
   const app = $('#app');
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
@@ -433,7 +445,7 @@ function boot() {
   touchDev(true);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && PBSync.conf() && touchDev()) PBSync.soon(); });
   const ctx = { err: actMsg,
-    S: () => S, save: () => { saveS(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
+    S: () => S, save: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
     lang, render, toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
     langFor: o => { const m = me(), nat = m && m.native === 'pl' ? 'pl' : 'es'; if (o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; } return nat; }, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
   };
@@ -474,12 +486,52 @@ function boot() {
   if (code) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} linkWith(code); }
 }
 /* service worker (sin conexión y avisos); antes estaba en línea en index.html, ahora aquí para poder usar CSP sin 'unsafe-inline' */
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} });
+/* versión de esta página: el build le pone el mismo SHA que a sw.js */
+const APPV = 'pb-dev';
+/* versión nueva publicada: el service worker nuevo toma el control (controllerchange). Si la página ya es la nueva, nada.
+   Si no, y se acaba de volver a la app sin nada a medias (lección, juego, grabación, hoja o texto escrito), se recarga sola;
+   si no, aparece «✨ Versión nueva · Actualizar». Antes, la app instalada en el iPad podía seguir días con el código viejo. */
+let swReg = null, visAt = Date.now(), updReady = false;
+function idleNow() {
+  if (window.Learn && (Learn.inSession() || Learn.LV.sheet)) return false;
+  if (window.Games && Games.GV && Games.GV.g) return false;
+  if (window.PBRec && PBRec.recording()) return false;
+  if (V.sheet || (window.Teach && Teach.TV.sheet) || (window.Cal && Cal.CV && Cal.CV.form)) return false;
+  return ![...document.querySelectorAll('#app input:not([type=checkbox]):not([type=file]):not([readonly]), #app textarea')].some(i => i.value);
 }
+function updBar() {
+  if (document.getElementById('updbar')) return;
+  const b = document.createElement('div'); b.id = 'updbar'; b.setAttribute('role', 'status');
+  b.innerHTML = `<span>✨ ${esc(t('updNew'))}</span><button class="btn sm" id="updgo">${esc(t('updGo'))}</button>`;
+  document.body.appendChild(b); b.querySelector('#updgo').addEventListener('click', () => location.reload());
+}
+async function onNewVersion() {
+  let v = ''; try { v = ((await (await fetch('sw.js?v=' + Date.now(), { cache: 'no-store' })).text()).match(/VERSION = '([^']+)'/) || [])[1] || ''; } catch (e) {}
+  if (!v || v === APPV) return;   // la página ya tiene el código nuevo (se abrió después de publicar)
+  updReady = true;
+  if (idleNow() && Date.now() - visAt < 15000) location.reload(); else updBar();
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  let ctl = !!navigator.serviceWorker.controller;
+  window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {}); } catch (e) {} });
+  try { navigator.serviceWorker.addEventListener('controllerchange', () => { if (!ctl) { ctl = true; return; } onNewVersion(); }); } catch (e) {}   // la primera vez solo es la instalación (try: navegadores o pruebas con un serviceWorker incompleto)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    visAt = Date.now();
+    if (updReady && idleNow()) { location.reload(); return; }
+    if (swReg) swReg.update().catch(() => {});   // buscar versión nueva al volver a la app
+  });
+  setInterval(() => { if (swReg && document.visibilityState === 'visible') swReg.update().catch(() => {}); }, 30 * 60 * 1000);
+}
+/* pasó la medianoche con la app abierta (la tablet en la mesa): se aplica el protector de racha si hace falta y se
+   repinta el día nuevo (meta, racha y duelo). Antes quedaba el día anterior hasta tocar algo. */
+let lastDay = today();
+function dayTick() { const d = today(); if (d === lastDay) return false; lastDay = d; if (window.Learn && Learn.checkFreeze && PBSync.conf()) Learn.checkFreeze(); if (idleNow()) render(); return true; }
+setInterval(dayTick, 60000);
 /* tema (Perfil › Tema): automático según el sistema, claro u oscuro; por dispositivo */
+function applySfx() { if (window.SFX) SFX.set(L.sfx !== false); }
 function applyTheme() { const th = L.theme === 'light' || L.theme === 'dark' ? L.theme : ''; if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme; }
 /* para las pruebas */
-window.__pb = { S: () => S, L: () => L, V, T, OPTS, lang, me, myOpts, render, PEERS: () => PEERS, setS: n => { S = norm(n); saveS(); PBSync.soon(); } };
+window.__pb = { APPV, onNewVersion, idleNow, dayTick, S: () => S, L: () => L, V, T, OPTS, lang, me, myOpts, render, PEERS: () => PEERS, setS: n => { S = norm(n); saveS(); PBSync.dirty(); PBSync.soon(); } };
 boot();
 })();

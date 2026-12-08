@@ -20,7 +20,7 @@ es: {
  path: 'Ruta', review: 'Repaso', fav: 'Favoritas', words: 'Frases', profile: 'Perfil', social: 'Juntos',
  unit: 'Unidad', game: 'Juego de la unidad', level: 'Nivel {n}', lesson: 'Lección {n}', dialog: 'Diálogo', unitRev: 'Repaso de unidad', done: 'hecha', locked: 'bloqueada',
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
- goal: 'Meta de hoy', xpToday: '{x} de {g} XP', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
+ goal: 'Meta de hoy', xpToday: '{x} de {g} XP', goalDone: '🎯 ¡Meta del día cumplida!', goalLeft: 'Te faltan {n} XP para la meta de hoy', statXp: 'XP', statAcc: 'Aciertos', statTime: 'Tiempo', progress: 'Avance de la lección', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
  qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', chat: 'Preguntar por chat', chatSub: 'Mándale la palabra por WhatsApp, Instagram u otro chat y pregúntale ahí.', copyW: 'Copiar la palabra', copiedW: 'Copiada: pégala en el chat.', chatIg: 'Para Instagram u otro chat: copia la palabra y pégala en la conversación.', back: 'Volver', askEmpty: 'Elige un motivo o escribe tu pregunta.', typeHere: 'Escribe aquí…', stkTitle: '¡{n} días seguidos!', stkTitle_1: '¡1 día seguido!', stkSheet: 'Racha de {n} días', stkSheet_1: 'Racha de 1 día', stkM1: '¡Empezaste una racha! Practica mañana para que crezca.', stkM: '¡Sigue así! Vuelve mañana para no perderla.', stkMile: '¡Llegaste a {n} días seguidos! Eso es constancia.', stkFrzGot: '¡Ganaste un protector de racha! Cubre un día en que no puedas practicar.', stkSaved: 'Tu protector salvó la racha de ayer.', stkDone: '¡Hoy ya practicaste! Tu racha está a salvo.', stkRisk: '¡Haz una lección hoy para no perder tus {n} días!', stkRisk_1: '¡Haz una lección hoy para no perder tu racha!', stkZero: 'Haz una lección para empezar una racha.', stkWeek: 'Esta semana', stkNext: 'Faltan {n} días para llegar a {m}', stkNext_1: 'Falta 1 día para llegar a {m}', stkBest: 'Mejor racha: {n} días', stkBest_1: 'Mejor racha: 1 día', sd_done: 'practicaste', sd_frz: 'protegido', sd_today: 'hoy, pendiente', sd_miss: 'sin práctica', sd_fut: 'todavía no',  qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
  right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
@@ -46,7 +46,7 @@ pl: {
  path: 'Ścieżka', review: 'Powtórka', fav: 'Ulubione', words: 'Zwroty', profile: 'Profil', social: 'Razem',
  unit: 'Dział', game: 'Gra działu', level: 'Poziom {n}', lesson: 'Lekcja {n}', dialog: 'Dialog', unitRev: 'Powtórka działu', done: 'zrobiona', locked: 'zablokowana',
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
- goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
+ goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', goalDone: '🎯 Dzienny cel osiągnięty!', goalLeft: 'Do dzisiejszego celu brakuje {n} XP', statXp: 'XP', statAcc: 'Trafność', statTime: 'Czas', progress: 'Postęp lekcji', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
  qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', chat: 'Zapytaj na czacie', chatSub: 'Wyślij słowo przez WhatsApp, Instagram lub inny czat i zapytaj tam.', copyW: 'Skopiuj słowo', copiedW: 'Skopiowano: wklej na czacie.', chatIg: 'Na Instagramie lub innym czacie: skopiuj słowo i wklej je w rozmowie.', back: 'Wróć', askEmpty: 'Wybierz powód albo wpisz pytanie.', typeHere: 'Pisz tutaj…', stkTitle: '{n} dni z rzędu!', stkTitle_1: '1 dzień z rzędu!', stkSheet: 'Seria: {n} dni', stkSheet_1: 'Seria: 1 dzień', stkM1: 'Seria się zaczęła! Poćwicz jutro, żeby rosła.', stkM: 'Tak trzymaj! Wróć jutro, żeby jej nie stracić.', stkMile: '{n} dni z rzędu! To się nazywa wytrwałość.', stkFrzGot: 'Masz nową ochronę serii! Chroni dzień, w którym nie możesz ćwiczyć.', stkSaved: 'Ochrona uratowała wczorajszą serię.', stkDone: 'Dzisiejsza lekcja zrobiona! Seria jest bezpieczna.', stkRisk: 'Zrób dziś lekcję, żeby nie stracić {n} dni!', stkRisk_1: 'Zrób dziś lekcję, żeby nie stracić serii!', stkZero: 'Zrób lekcję, żeby zacząć serię.', stkWeek: 'Ten tydzień', stkNext: 'Jeszcze {n} dni do {m}', stkNext_1: 'Jeszcze 1 dzień do {m}', stkBest: 'Najlepsza seria: {n} dni', stkBest_1: 'Najlepsza seria: 1 dzień', sd_done: 'ćwiczone', sd_frz: 'chronione', sd_today: 'dziś, do zrobienia', sd_miss: 'bez ćwiczeń', sd_fut: 'jeszcze nie',  qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
  right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
@@ -482,7 +482,7 @@ function startLesson(c, id) {
   }
   if (l.kind === 'dialog') {
     const lines = l.items.map(k => C(c).items[k]).filter(Boolean);
-    LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0, wasOn: activeToday() };
+    LV.sess = { kind: 'dialog', c, id, lines, i: 0, shown: false, xp: 0, ok: 0, tot: 0, wasOn: activeToday(), t0: Date.now() };
   } else {
     let its = l.items.filter(k => hidOf(c, k) === 0);
     if (l.kind === 'review') {   // repaso de unidad: primero lo más débil
@@ -492,7 +492,7 @@ function startLesson(c, id) {
     its.forEach(k => { if (!cs(c).cards[k] && l.kind === 'learn') steps.push({ type: 'intro', k }); });
     shuffle(its).forEach(k => steps.push(exercise(c, k, 1)));
     shuffle(its).forEach(k => steps.push(exercise(c, k, 2)));
-    LV.sess = { kind: l.kind, c, id, steps, i: 0, res: {}, miss: {}, xp: 0, ok: 0, tot: 0, fb: null, items: its, wasOn: activeToday() };
+    LV.sess = { kind: l.kind, c, id, steps, i: 0, res: {}, miss: {}, xp: 0, ok: 0, tot: 0, fb: null, items: its, wasOn: activeToday(), t0: Date.now() };
   }
   LV.sheet = null; X.render(); after();
 }
@@ -500,7 +500,7 @@ function startReview(c, list, label) {
   stopAudio();
   const ks = (list || dueList(c)).slice(0, label === 'fav' ? FAV_MAX : SIZE_REVIEW);
   if (!ks.length) return;
-  LV.sess = { kind: 'cards', c, id: label || 'rev', ks, i: 0, shown: false, xp: 0, ok: 0, tot: 0, again: {}, wasOn: activeToday() };
+  LV.sess = { kind: 'cards', c, id: label || 'rev', ks, i: 0, shown: false, xp: 0, ok: 0, tot: 0, again: {}, wasOn: activeToday(), t0: Date.now() };
   LV.sheet = null; X.render(); after();
 }
 function cur() { const s = LV.sess; return s && s.steps ? s.steps[s.i] : null; }
@@ -513,7 +513,9 @@ function answer(v) {
   s.tot++; s.fb = { ok: r > 0, acc: r === 1, phon: r === 3, v };
   if (r > 0) { if (!s.miss[e.k + e.type] && !e.hint) { s.ok++; s.xp += XP.ok; addXP(XP.ok); } logToday().v++; s.res[e.k] = s.res[e.k] == null ? true : s.res[e.k]; }
   else { s.res[e.k] = false; const m = s.miss[e.k + e.type] = (s.miss[e.k + e.type] || 0) + 1; if (m <= 2) s.steps.push(Object.assign({}, e, { pick: [], pickI: [], used: {}, got: [], draft: '', hint: false, opts: e.opts && shuffle(e.opts.slice()), toks: e.toks && shuffle(e.toks.slice()) }));   /* vuelve al final como nuevo: todas las fichas libres */ logToday().v++; }
-  X.saveQuiet(); X.render(); after();
+  s.fbIn = true; X.saveQuiet(); X.render(); s.fbIn = false;   /* fbIn: la animación de la respuesta corre una sola vez, aunque luego se repinte */
+  if (window.SFX) SFX.play(r > 0 ? 'ok' : 'bad');
+  after();
 }
 function nextStep() {
   const s = LV.sess; if (!s) return;
@@ -534,11 +536,15 @@ function finish() {
   if (s.kind !== 'cards') { const prev = cs(c).les[s.id] || {}; cs(c).les[s.id] = { d, t: Date.now(), n: (prev.n || 0) + 1, kind: s.kind, best: Math.max(prev.best || 0, s.tot ? Math.round(100 * s.ok / s.tot) : 100) }; }
   checkFreeze(); s.ach = checkAch(c, extra);
   s.stkUp = !s.wasOn && activeToday();   /* primera actividad del día: la racha crece → pantalla de celebración */
-  s.end = true; X.save(); X.syncNow(); X.render();
+  s.end = true; s.secs = Math.max(1, Math.round((Date.now() - (s.t0 || Date.now())) / 1000)); X.save(); X.syncNow();
+  s.fx = true; X.render(); s.fx = false;
+  if (window.SFX) { SFX.play('done'); if (s.perfect || (s.ach && s.ach.length)) SFX.play('ach', 0.6); }
+  if (window.VFX) { VFX.confetti(); VFX.countUp(document.getElementById('sumxpn')); }
 }
 function cardStep(g) {
   const s = LV.sess, k = s.ks[s.i]; if (!s.shown) return;
   grade(s.c, k, g); s.tot++; addXP(XP.ok); s.xp += XP.ok; logToday().v++; if (g > 0) s.ok++;
+  if (window.SFX) SFX.play('tap');
   if (g === 0 && !s.again[k]) { s.again[k] = 1; s.ks.push(k); }
   s.i++; s.shown = false; X.saveQuiet();
   if (s.i >= s.ks.length) return finish();
@@ -611,7 +617,7 @@ function unitCard(c, u, w) {
   const nodes = !open ? '' : u.levels.map(lv => `<div class="lvl"><div class="lvh">${esc(lv.review ? t('unitRev') : t('level', { n: lv.n }))}</div><div class="nodes">${lv.lessons.map((l, i) => {
     const L = Object.assign({ u: u.k, lv: lv.n }, l), d = lessonDone(c, L), o = lessonOpen(c, L), here = w.l.id === l.id;
     const ic = l.kind === 'dialog' ? '💬' : l.kind === 'review' ? '🏆' : l.kind === 'game' ? '🎮' : d ? '✓' : String(l.n);
-    return `<button class="node${d ? ' done' : ''}${here ? ' here' : ''}${o ? '' : ' lock'} k-${l.kind}" data-a="lles" data-id="${esc(l.id)}" style="--o:${(i % 2) * 34}px" aria-label="${esc(lessonLabel(L))}${d ? ' · ' + esc(t('done')) : o ? '' : ' · ' + esc(t('locked'))}">${o || d ? ic : '🔒'}</button>`;
+    return `<button class="node${d ? ' done' : ''}${here ? ' here' : ''}${o ? '' : ' lock'}${LV.justDone === l.id ? ' justdone' : ''} k-${l.kind}" data-a="lles" data-id="${esc(l.id)}" style="--o:${(i % 2) * 34}px" aria-label="${esc(lessonLabel(L))}${d ? ' · ' + esc(t('done')) : o ? '' : ' · ' + esc(t('locked'))}">${o || d ? ic : '🔒'}</button>`;
   }).join('')}</div></div>`).join('');
   return `<div class="card unit${open ? ' open' : ''}" id="u-${esc(u.k)}"><button class="uhd" data-a="lunit" data-k="${esc(u.k)}">${u.ic ? `<img class="uic" src="e/${u.ic}.svg" alt="" loading="lazy">` : ''}<span class="ut"><b>${esc(unitName(c, u))}</b><small>${esc(t('items', { n: u.n }))}${u.dl.length ? ' · ' + esc(t('dlLines', { n: u.dl.length })) : ''}</small></span><span class="up">${pct}%</span></button>
    <div class="bar"><i style="width:${pct}%"></i></div>${open ? `<div class="path">${nodes}</div>` : ''}</div>`;
@@ -720,18 +726,29 @@ function wordSheet(c, k) {
     <button class="btn g sm mt bad" data-a="ldel">${esc(s.del ? t('delQ') : t('del'))}</button>`;
 }
 
+/* resumen de una lección, repaso, diálogo o juego: XP (cuenta desde 0 la primera vez), aciertos, tiempo y la meta del día */
+const mmss = n => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+function sumHTML(s, title, act, extraStat) {
+  const acc = s.tot ? Math.round(100 * s.ok / s.tot) : 100, nNew = s.steps ? s.steps.filter(x => x.type === 'intro').length : 0;
+  const xt = xpOn(X.today()), g = goal(), met = xt >= g, p1 = Math.min(100, Math.round(100 * xt / g)), p0 = Math.min(100, Math.round(100 * Math.max(0, xt - (s.xp || 0)) / g));
+  const st = [[t('statXp'), s.fx ? `<b id="sumxpn" data-count="${s.xp}" data-fmt="+{n}">+${s.xp}</b>` : `<b id="sumxpn">+${s.xp}</b>`, 'xp'], extraStat || [t('statAcc'), `<b>${acc} %</b>`, 'acc']];
+  if (s.secs) st.push([t('statTime'), `<b>${mmss(s.secs)}</b>`, 'tm']);
+  return `<div class="lsum${s.fx ? ' enter' : ''}"><div class="sumic">${s.perfect ? '🌟' : s.icon || '🎉'}</div><h2>${esc(title)}</h2>
+      <div class="stats">${st.map(([l, v, k]) => `<div class="stat ${k}"><span>${esc(l)}</span>${v}</div>`).join('')}</div>
+      ${s.perfect ? `<p class="perf"><b>${esc(t('perfect'))}</b></p>` : ''}
+      <div class="goalbox${met ? ' met' : ''}" id="goalbox"><div class="gl">${esc(met ? t('goalDone') : t('goalLeft', { n: g - xt }))}</div><div class="bar"><i style="width:${s.fx ? p0 : p1}%"${s.fx && p0 !== p1 ? ` data-grow="${p1}"` : ''}></i></div>
+        <div class="small">${esc(t('xpToday', { x: xt, g }))}${s.stkUp ? '' : ' · 🔥 ' + esc(t('streakN', { n: streak() }))}${nNew ? ' · ' + esc(t('sumNew', { n: nNew })) : ''}</div></div>
+      <button class="btn mt" data-a="${act}" id="${act}">${esc(t('cont'))}</button></div>`;
+}
 /* sesión en pantalla */
 function sessHTML() {
   const s = LV.sess, c = s.c, K = C(c);
   const total = s.steps ? s.steps.length : s.ks ? s.ks.length : s.lines.length, done = s.end ? total : s.i;
-  const top = `<div class="shd"><button class="btn g sm x" data-a="lquit" aria-label="${esc(t('close'))}">✕</button><div class="bar big"><i style="width:${Math.round(100 * done / Math.max(1, total))}%"></i></div><span class="sxp">+${s.xp}</span></div>`;
+  const pct = Math.round(100 * done / Math.max(1, total)), p0 = s.pct0 != null ? s.pct0 : pct, bump = s.xp > (s.xp0 || 0); s.pct0 = pct; s.xp0 = s.xp;   /* la barra crece desde donde estaba y el +XP salta al sumar */
+  const top = `<div class="shd"><button class="btn g sm x" data-a="lquit" aria-label="${esc(t('close'))}">✕</button><div class="bar big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(t('progress'))}"><i style="width:${p0}%"${p0 !== pct ? ` data-grow="${pct}"` : ''}></i></div><span class="sxp${bump ? ' bump' : ''}">+${s.xp}</span></div>`;
   if (s.end && s.stkShow) return streakView('end');
   if (s.end) {
-    const acc = s.tot ? Math.round(100 * s.ok / s.tot) : 100;
-    return top + `<div class="lsum"><div class="sumic">${s.perfect ? '🌟' : '🎉'}</div><h2>${esc(s.kind === 'cards' ? t('sumRev') : s.kind === 'dialog' ? t('sumDl') : t('sumTitle'))}</h2>
-      <div class="sumxp">${esc(t('sumXp', { x: s.xp }))}</div><p>${esc(t('sumAcc', { p: acc }))}${s.items ? ' · ' + esc(t('sumNew', { n: s.steps.filter(x => x.type === 'intro').length })) : ''}</p>${s.perfect ? `<p><b>${esc(t('perfect'))}</b></p>` : ''}
-      <p class="small">${s.stkUp ? '' : `🔥 ${esc(t('streakN', { n: streak() }))} · `}${esc(t('xpToday', { x: xpOn(X.today()), g: goal() }))}</p>
-      <button class="btn mt" data-a="lend" id="lend">${esc(t('cont'))}</button></div>`;
+    return top + sumHTML(s, s.kind === 'cards' ? t('sumRev') : s.kind === 'dialog' ? t('sumDl') : t('sumTitle'), 'lend');
   }
   if (s.kind === 'cards') {
     const k = s.ks[s.i], it = item(c, k);
@@ -763,12 +780,12 @@ function sessHTML() {
   else if (e.type === 'listen' || e.type === 'dict' || e.type === 'dictb' || e.type === 'dictl') prompt = `<button class="bigplay" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" aria-label="${esc(t('listen'))}">🔊</button><button class="btn g sm" data-a="lplay" data-c="${c}" data-k="${esc(e.k)}" data-slow="1">🐢 ${esc(t('slow'))}</button>`;
   else prompt = `${pic(c, it, 'bigpic')}<div class="wtx">${esc(gloss(c, it))}</div>${gloss2(c, it) ? `<div class="small">${esc(gloss2(c, it))}</div>` : ''}${e.type === 'fill' ? `<div class="wtx fillph" lang="${K.target}">${esc(e.show)}</div>` : ''}`;
   let ctl = '';
-  if (e.opts) ctl = `<div class="opts">${e.opts.map((o, i) => `<button class="opt${fb ? (o === e.ans ? ' ok' : o === fb.v ? ' bad' : '') : ''}" data-a="lpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
+  if (e.opts) ctl = `<div class="opts">${e.opts.map((o, i) => `<button class="opt${fb ? (o === e.ans ? ' ok' + (s.fbIn ? ' pop' : '') : o === fb.v ? ' bad' + (s.fbIn ? ' shake' : '') : '') : ''}" data-a="lpick" data-i="${i}" ${fb ? 'disabled' : ''}><span class="kn">${i + 1}</span>${esc(o)}</button>`).join('')}</div>`;
   else if (e.type === 'letters' || e.type === 'dictl') ctl = lettersHTML(e, fb, 'l');
-  else if (e.type === 'build' || e.type === 'dictb') ctl = `<div class="built" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
+  else if (e.type === 'build' || e.type === 'dictb') ctl = `<div class="built${fb && !fb.ok && s.fbIn ? ' shake' : ''}" id="built">${e.pick.map((w, i) => `<button class="tok on" data-a="ltokun" data-i="${i}" ${fb ? 'disabled' : ''}>${esc(w)}</button>`).join('') || '&nbsp;'}</div>
       <div class="toks">${e.toks.map((w, i) => `<button class="tok" data-a="ltok" data-i="${i}" ${fb || e.used && e.used[i] ? 'disabled' : ''}>${esc(w)}</button>`).join('')}</div>${fb ? '' : `<button class="btn mt" data-a="lbuild" id="lcheck">${esc(t('check'))}</button>`}`;
-  else ctl = `<input class="field" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : typeBar(c, 'ans', 'lhint')}${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
-  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.phon ? t('phon') : fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || fb.phon || e.type === 'fill' || e.type === 'letters' || e.type === 'dictl' || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
+  else ctl = `<input class="field${fb && !fb.ok && s.fbIn ? ' shake' : ''}" id="ans" lang="${K.target}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t('typeHere'))}" ${fb ? 'disabled' : ''} value="${esc(fb ? fb.v : (e.draft || ''))}">${fb ? '' : typeBar(c, 'ans', 'lhint')}${fb ? '' : `<div class="btns two mt"><button class="btn s" data-a="lskip">${esc(t('skip'))}</button><button class="btn" data-a="lcheck" id="lcheck">${esc(t('check'))}</button></div>`}`;
+  const fbh = fb ? `<div class="fbk ${fb.ok ? 'ok' : 'bad'}${s.fbIn ? ' enter' : ''}" role="status" aria-live="polite"><b>${esc(fb.ok ? (fb.phon ? t('phon') : fb.acc ? t('accent') : t('right')) : t('wrong'))}</b>${!fb.ok || fb.acc || fb.phon || e.type === 'fill' || e.type === 'letters' || e.type === 'dictl' || e.type === 'say' || e.type === 'mean' || e.type === 'listen' ? `<div>${esc(t('answer'))}: <b lang="${K.target}">${esc(e.type === 'mean' || e.type === 'listen' ? e.ans + ' — ' + it.tx : alts(e.ans)[0])}</b></div>` : ''}<button class="btn mt" data-a="lnext" id="lnext">${esc(t('cont'))}</button></div>` : '';
   return top + `<div class="lx"><h3>${esc(t(q))}</h3><div class="prompt">${prompt}</div>${ctl}${fbh}</div>`;
 }
 
@@ -873,7 +890,7 @@ const A = {
   ldstep: () => dialogStep(),
   lquit: () => { if (LV.sess && LV.sess.end) return A.lend(); LV.sheet = { k: 'quit' }; X.render(); },
   lquityes: () => { stopAudio(); LV.dl = false; LV.sess = null; LV.sheet = null; X.save(); X.render(); },
-  lend: () => { const s = LV.sess; if (s && s.end && s.stkUp && !s.stkShow) { s.stkShow = true; X.render(); buzz(); const b = $('#lstreakok'); if (b) b.focus(); return; } LV.sess = null; LV.sheet = null; X.render(); },
+  lend: () => { const s = LV.sess; if (s && s.end && s.stkUp && !s.stkShow) { s.stkShow = true; X.render(); buzz(); if (window.SFX) SFX.play('streak'); const b = $('#lstreakok'); if (b) b.focus(); return; } LV.justDone = s && s.end ? s.id : null; LV.sess = null; LV.sheet = null; X.render(); LV.justDone = null; },   /* al volver a la ruta, la lección recién hecha da un saltito */
   lstreak: () => { LV.sheet = { k: 'stk' }; X.render(); },
   lgoal: d => { const S = X.S(); S.cfg = S.cfg || {}; S.cfg.goal = Number(d.v); S.cfgT = Date.now(); X.save(); X.render(); },
   lxmset: d => { X.L().xmas = ['on', 'off'].indexOf(d.v) >= 0 ? d.v : 'auto'; X.saveL(); X.render(); },
@@ -925,7 +942,9 @@ function extra() {
 }
 /* pruebas: respuesta correcta del paso actual y recorrido completo de una lección con las mismas funciones de la interfaz */
 function correct() { const e = cur(); return e ? e.ans : null; }
-function autoplay(c, id, mistakes) {
+/* lección jugada sola (pruebas): sin sonidos ni confeti */
+function autoplay(c, id, mistakes) { return window.SFX && SFX.quiet ? SFX.quiet(() => autoplay0(c, id, mistakes)) : autoplay0(c, id, mistakes); }
+function autoplay0(c, id, mistakes) {
   const l = lessons(c).find(x => x.id === id);
   if (l && l.kind === 'game') { startLesson(c, id); const r = window.Games && Games.GV.g ? Games.autoplay() : { end: true }; if (window.Games) Games.exit(); return { end: r.end, xp: 0, ok: r.ok || 0, tot: 0, steps: 1, types: ['game:' + (r.kind || 'ninguno')] }; }
   startLesson(c, id); let guard = 0; const s = LV.sess;
@@ -940,7 +959,7 @@ function autoplay(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
-  twinVoice,
+  twinVoice, sumHTML, mmss,
   streakView, streakChip, activeToday, bestStreak, buzz,
   wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,
