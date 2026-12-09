@@ -53,8 +53,17 @@ await pg.addInitScript(() => {
   window.open = () => { window.__fx++; return null; };
   navigator.mediaDevices && (navigator.mediaDevices.getUserMedia = async () => { window.__fx++; throw new Error('sin micrófono en la prueba'); });
 });
-let who = null;
-async function connect(p) { await pg.goto('http://localhost:8787/?' + p + '#' + code(p)); await pg.waitForTimeout(1200); who = p; }
+/* además de los errores, se revisa cada texto que aparece: undefined, NaN, null, [object …] o un {marcador} sin reemplazar */
+await pg.addInitScript(() => {
+  window.__junk = [];
+  const PAT = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\{[a-z]\w*\}/, /Invalid Date/];
+  const scan = (s, w) => { if (!s || typeof s !== 'string') return; for (const p of PAT) { const m = s.match(p); if (m) window.__junk.push(w + ': …' + s.slice(Math.max(0, m.index - 40), m.index + 30).replace(/\s+/g, ' ') + '…'); } };
+  const ATTR = ['aria-label', 'title', 'placeholder', 'alt'];
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') scan(m.target.data, 'texto'); else if (m.type === 'attributes') scan(m.target.getAttribute(m.attributeName), m.attributeName); else m.addedNodes.forEach(n => { if (n.nodeType === 3) scan(n.data, 'texto'); else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') { scan(n.textContent, 'nodo'); [n, ...n.querySelectorAll('*')].forEach(e => ATTR.forEach(a => scan(e.getAttribute(a), a))); } }); } })
+    .observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR });
+});
+let who = null; const JUNK = [];
+async function connect(p) { try { JUNK.push(...await pg.evaluate(() => window.__junk || [])); } catch (e) {} await pg.goto('http://localhost:8787/?' + p + '#' + code(p)); await pg.waitForTimeout(1200); who = p; }
 const SCREENS = {
   aaron: [['home', null, null], ['learn', 'learn:pl', 'path'], ['learn', 'learn:pl', 'review'], ['learn', 'learn:pl', 'words'], ['learn', 'learn:pl', 'social'], ['learn', 'learn:pl', 'profile'],
     ['teach', 'teach:tico', 'add'], ['teach', 'teach:tico', 'rec'], ['teach', 'teach:tico', 'items'], ['teach', 'teach:tico', 'asks'], ['teach', 'teach:tico', 'student'], ['teach', 'teach:tico', 'profile'], ['cal', 'cal', null],
@@ -76,9 +85,9 @@ async function goto(p, [kind, mode, tab]) {
   }, [kind, mode, tab]);
   await pg.waitForTimeout(120);
 }
-const snap = () => pg.evaluate(() => ({ html: document.getElementById('app').innerHTML.length + ':' + document.getElementById('app').innerHTML.replace(/\d{10,}/g, '').slice(0, 20000), toast: (document.querySelector('.toast') || {}).textContent || '', fx: window.__fx, ov: !!document.querySelector('.ov,.sheet'), url: location.href }));
+const snap = () => pg.evaluate(() => { const h = document.getElementById('app').innerHTML.replace(/\d{10,}/g, ''); let x = 0; for (let i = 0; i < h.length; i++) x = (x * 31 + h.charCodeAt(i)) | 0; return { html: h.length + ':' + x, toast: (document.querySelector('.toast') || {}).textContent || '', fx: window.__fx, ov: !!document.querySelector('.ov,.sheet'), url: location.href }; });   /* huella de todo el HTML (antes solo los primeros 20 000 caracteres: cerrar una hoja al final de una lista larga parecía «sin efecto») */
 const buttons = (scope) => pg.evaluate(sc => [...document.querySelectorAll((sc || '') + ' [data-a]')].filter(b => !b.disabled && b.offsetParent !== null && b.getAttribute('data-a') !== 'close' && !b.classList.contains('ov')).map(b => {
-  const sel = ['a', 'v', 'k', 'i', 'id', 'w', 't', 'c'].map(k => b.dataset[k] != null ? `[data-${k}="${CSS.escape(b.dataset[k])}"]` : '').join(''); return { sel: '[data-a]' + sel, a: b.dataset.a, txt: (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 30) };
+  const sel = ['a', 'v', 'k', 'i', 'id', 'w', 't', 'c'].map(k => b.dataset[k] != null ? `[data-${k}="${CSS.escape(b.dataset[k])}"]` : '').join(''); return { sel: b.tagName.toLowerCase() + '[data-a]' + sel,   /* con la etiqueta: «Cerrar» de una hoja no se confunde con el fondo .ov, que tiene el mismo data-a */ a: b.dataset.a, txt: (b.textContent || b.getAttribute('aria-label') || '').trim().slice(0, 30) };
 }).filter((x, i, arr) => arr.findIndex(y => y.sel === x.sel) === i), scope);
 let clicks = 0;
 async function tap(sel) { const el = await pg.$(sel); if (!el) return false; try { await el.click({ timeout: 1500 }); } catch (e) { await pg.evaluate(s => { const b = document.querySelector(s); b && b.click(); }, sel); } await pg.waitForTimeout(140); clicks++; return true; }
@@ -94,7 +103,7 @@ for (const p of Object.keys(SCREENS)) for (const sc of SCREENS[p]) {
     const after = await snap();
     const where = `${p} ${sc.filter(Boolean).join('/')} · ${b.a}${b.txt ? ' «' + b.txt + '»' : ''}`;
     if (curErr.length) errs.push(where + ' → error: ' + curErr.join(' | '));
-    const changed = before.html !== after.html || before.toast !== after.toast || before.fx !== after.fx || before.url !== after.url;
+    const changed = before.html !== after.html || before.toast !== after.toast || before.fx !== after.fx || before.url !== after.url || before.ov !== after.ov;
     if (!changed) noop.push(where);
     /* hojas: su contenido y un nivel de botones dentro */
     if (after.ov && !before.ov) {
@@ -107,7 +116,7 @@ for (const p of Object.keys(SCREENS)) for (const sc of SCREENS[p]) {
         const b2 = await snap(); if (!(await tap(ib.sel))) continue; const a2 = await snap();
         const w2 = where + ' › ' + ib.a + (ib.txt ? ' «' + ib.txt + '»' : '');
         if (curErr.length) errs.push(w2 + ' → error: ' + curErr.join(' | '));
-        if (b2.html === a2.html && b2.toast === a2.toast && b2.fx === a2.fx && b2.url === a2.url) noop.push(w2);
+        if (b2.html === a2.html && b2.toast === a2.toast && b2.fx === a2.fx && b2.url === a2.url && b2.ov === a2.ov) noop.push(w2);
       }
     }
   }
@@ -116,6 +125,8 @@ for (const p of Object.keys(SCREENS)) for (const sc of SCREENS[p]) {
 console.log(log.join('\n'));
 console.log(`\n${clicks} toques.`);
 console.log('\nSin efecto visible (' + noop.length + '):\n  ' + noop.join('\n  '));
+const junk = [...new Set(JUNK.concat(await pg.evaluate(() => window.__junk || [])))];
+ok(!junk.length, 'ningún texto en pantalla con undefined, NaN, null, [object], {marcador} ni fechas inválidas' + (junk.length ? ':\n  ' + junk.slice(0, 20).join('\n  ') : ''));
 ok(!errs.length, 'ningún botón da error ni abre una hoja vacía' + (errs.length ? ':\n  ' + errs.join('\n  ') : ''));
 await br.close(); srv.kill();
 process.exit(errs.length ? 1 : 0);

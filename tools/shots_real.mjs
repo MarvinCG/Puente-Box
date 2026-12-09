@@ -30,11 +30,20 @@ async function dev(p, dark) {
   await pg.goto('http://localhost:8790/#' + code(p)); await pg.waitForTimeout(2500);
   return pg;
 }
-const go = (pg, js) => pg.evaluate(js).then(() => pg.waitForTimeout(350));
+const go = (pg, js, arg) => pg.evaluate(js, arg).then(() => pg.waitForTimeout(350));
 const shot = (pg, n) => pg.screenshot({ path: join(OUT, n + '.png') });
 const shots = (process.env.SHOTS || 'path,social,lesson,fb,sum,teach').split(',');
-const A = await dev('aaron', true);
-if (shots.includes('path')) { await go(A, () => { __pb.L().mode = 'learn:pl'; Learn.LV.tab = 'path'; __pb.render(); }); await shot(A, 'a_path'); }
+const PROF = process.env.PROFILE || 'aaron', LC0 = PROF === 'aaron' ? 'pl' : 'tico', TC0 = PROF === 'aaron' ? 'tico' : 'pl';
+const A = await dev(PROF, process.env.DARK !== '0');
+const more = { home: () => { __pb.L().mode = null; __pb.render(); }, words: c => { __pb.L().mode = 'learn:' + c; Learn.LV.sess = null; Learn.LV.tab = 'words'; __pb.render(); },
+  sheet: c => { __pb.L().mode = 'learn:' + c; Learn.LV.tab = 'words'; __pb.render(); const b = document.querySelector('[data-a="lword"]'); Learn.A.lword({ k: b.dataset.k }); },
+  profile: c => { Learn.LV.sheet = null; __pb.L().mode = 'learn:' + c; Learn.LV.tab = 'profile'; __pb.render(); },
+  streak: c => { __pb.L().mode = 'learn:' + c; Learn.LV.tab = 'path'; __pb.render(); Learn.A.lstreak(); },
+  rec: (c, tc) => { Learn.LV.sheet = null; __pb.L().mode = 'teach:' + tc; Teach.TV.tab = 'rec'; __pb.render(); },
+  items: (c, tc) => { __pb.L().mode = 'teach:' + tc; Teach.TV.tab = 'items'; __pb.render(); },
+  cal: () => { __pb.L().mode = 'cal'; __pb.render(); }, games: c => { __pb.L().mode = 'learn:' + c; Learn.LV.tab = 'review'; __pb.render(); window.scrollTo(0, 99999); const m = document.getElementById('main'); if (m) m.scrollTop = 99999; } };
+for (const k of Object.keys(more)) if (shots.includes(k)) { await A.evaluate(([fn, c, tc]) => { (0, eval)('(' + fn + ')')(c, tc); }, [more[k].toString(), LC0, TC0]); await A.waitForTimeout(450); await shot(A, PROF[0] + '_' + k); }
+if (shots.includes('path')) { await go(A, c => { __pb.L().mode = 'learn:' + c; Learn.LV.tab = 'path'; __pb.render(); }, LC0); await shot(A, PROF[0] + '_path'); }
 if (shots.includes('social')) { await go(A, () => { Learn.LV.tab = 'social'; __pb.render(); }); await shot(A, 'a_social'); }
 if (shots.includes('lesson')) { await go(A, () => { __pb.L().mode = 'learn:pl'; const c = 'pl', l = Learn.lessons(c).find(x => x.kind === 'learn' && !Learn.lessonDone(c, x.id)) || Learn.lessons(c)[0]; Learn.startLesson(c, l.id); const s = Learn.LV.sess; while (s.steps[s.i] && s.steps[s.i].type === 'intro') Learn.A.lnext(); __pb.render(); }); await shot(A, 'a_lesson'); }
 if (shots.includes('fb')) { await go(A, () => { const e = Learn.LV.sess.steps[Learn.LV.sess.i]; Learn.answer(e.opts ? e.opts.find(o => o !== e.ans) || 'x' : 'x'); }); await shot(A, 'a_fb'); }

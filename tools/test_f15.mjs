@@ -172,7 +172,7 @@ ok(await A.pg.evaluate(() => Teach.queue().length) === 1, 'grabación sin conexi
 await A.pg.reload(); await A.pg.waitForTimeout(1500);
 ok(await A.pg.evaluate(() => Teach.queue().length) === 1, 'después de cerrar y abrir la app, la grabación sigue esperando');
 await A.pg.evaluate(() => { __pb.V.sheet = { k: 'out' }; __pb.render(); });
-ok(/todavía no se subieron/.test(await A.pg.textContent('#outpend').catch(() => '')), '«Salir» avisa que hay grabaciones sin subir');
+ok(/todavía no se (subieron|subió)/.test(await A.pg.textContent('#outpend').catch(() => '')), '«Salir» avisa que hay grabaciones sin subir');
 await A.pg.evaluate(() => { __pb.V.sheet = null; __pb.render(); });
 OFF = false; await A.pg.evaluate(() => window.dispatchEvent(new Event('online'))); await A.pg.waitForTimeout(2500);
 ok(await A.pg.evaluate(() => Teach.queue().length) === 0 && !!files[`courses/tico/voice/${k1}.mp3`], 'al volver la conexión se sube sola');

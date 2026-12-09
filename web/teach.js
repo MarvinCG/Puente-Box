@@ -17,7 +17,7 @@ es: {
  recStart: '● Grabar', recStop: '■ Parar', recAgain: 'Repetir', recSave: 'Guardar y seguir', recSkip: 'Saltar', recWait: 'Preparando el micrófono…', recNow: 'Grabando', recSaving: 'Guardando…', recSilent: 'No se oyó nada. Prueba otra vez, más cerca del micrófono.', recDone: '¡Listo! No queda nada por grabar con este filtro.', noMic: 'Este navegador no puede grabar. Prueba con Chrome o Safari actualizados.', micDenied: 'No hay permiso para el micrófono.',
  queue: 'Subiendo {n}…', queueErr: '{n} sin subir: se suben solas al volver la conexión.', queueErr_1: '1 sin subir: se sube sola al volver la conexión.', queueOk: 'Todo subido.', outdated: 'desactualizada', voiceOk: 'con tu voz', voiceNo: 'sin voz', photo: 'con foto',
  f_all: 'Todas', f_none: 'Sin voz', f_old: 'Desactualizadas', f_nophoto: 'Sin foto', f_hid: 'Ocultas', f_rev: 'Por revisar', f_ed: 'Corregidas por {s}', f_ask: 'Con preguntas', f_fav: 'Favoritas de {s}', search: 'Buscar…', more: 'Mostrar más', none: 'Nada con este filtro.',
- edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
+ edit: 'Editar', hide: 'Ocultar', unhide: 'Mostrar', del: 'Eliminar', delQ: '¿Eliminar para siempre? Toca otra vez', delOk: 'Eliminada.', hidOk: 'Oculta para {s}.', unhidOk: 'Visible otra vez.', edOk: 'Cambios guardados.', edEmpty: 'El texto no puede quedar vacío.', recThis: 'Grabar', photoThis: 'Foto', photoDel: 'Quitar foto', voiceDel: 'Quitar grabación', studentEd: '{s} la cambió:', accept: 'Aceptar el cambio',
  askT: 'Bandeja de preguntas', askPend: '{n} sin responder', askNone: 'No hay preguntas todavía.', reply: 'Responder', replyPh: 'Tu respuesta…', replyEmpty: 'Escribe la respuesta primero.', ltEmpty: 'Escribe la frase primero.', send: 'Enviar', replied: 'Respuesta enviada.', answered: 'respondida',
  stT: 'Avance de {s}', stStreak: 'Racha', stWeek: 'XP de la semana', stUnit: 'Va en', stToday: 'Practicó hoy', lvl: 'nivel {n}', yes: 'sí', no: 'todavía no', stDays: 'XP por día (14 días)', stHard: 'Frases difíciles (muchas «Otra vez»)', stFirst: 'Qué grabar primero', stNo: 'Todavía no hay datos de {s}.', cards: 'Tarjetas', mastered: 'dominadas',
  err: 'Algo salió mal. La navegación sigue.', offline: 'Sin conexión: se intentará de nuevo.', lt: 'Revisión ortográfica: LanguageTool'
@@ -31,7 +31,7 @@ pl: {
  recStart: '● Nagraj', recStop: '■ Stop', recAgain: 'Powtórz', recSave: 'Zapisz i dalej', recSkip: 'Pomiń', recWait: 'Przygotowuję mikrofon…', recNow: 'Nagrywam', recSaving: 'Zapisuję…', recSilent: 'Nic nie było słychać. Spróbuj jeszcze raz, bliżej mikrofonu.', recDone: 'Gotowe! Z tym filtrem nie ma już nic do nagrania.', noMic: 'Ta przeglądarka nie może nagrywać. Spróbuj aktualnego Chrome albo Safari.', micDenied: 'Brak dostępu do mikrofonu.',
  queue: 'Wysyłam {n}…', queueErr: 'Niewysłane: {n}. Wyślą się same po powrocie połączenia.', queueErr_1: '1 niewysłane: wyśle się samo po powrocie połączenia.', queueOk: 'Wszystko wysłane.', outdated: 'nieaktualne', voiceOk: 'twoim głosem', voiceNo: 'bez nagrania', photo: 'ze zdjęciem',
  f_all: 'Wszystkie', f_none: 'Bez nagrania', f_old: 'Nieaktualne', f_nophoto: 'Bez zdjęcia', f_hid: 'Ukryte', f_rev: 'Do sprawdzenia', f_ed: 'Poprawione przez: {s}', f_ask: 'Z pytaniami', f_fav: 'Ulubione: {s}', search: 'Szukaj…', more: 'Pokaż więcej', none: 'Nic z tym filtrem.',
- edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
+ edit: 'Edytuj', hide: 'Ukryj', unhide: 'Pokaż', del: 'Usuń', delQ: 'Usunąć na zawsze? Dotknij jeszcze raz', delOk: 'Usunięto.', hidOk: 'Ukryte dla: {s}.', unhidOk: 'Znowu widoczne.', edOk: 'Zmiany zapisane.', edEmpty: 'Tekst nie może być pusty.', recThis: 'Nagraj', photoThis: 'Zdjęcie', photoDel: 'Usuń zdjęcie', voiceDel: 'Usuń nagranie', studentEd: '{s} to zmienił(a):', accept: 'Przyjmij zmianę',
  askT: 'Skrzynka pytań', askPend: 'bez odpowiedzi: {n}', askNone: 'Na razie nie ma pytań.', reply: 'Odpowiedz', replyPh: 'Twoja odpowiedź…', replyEmpty: 'Najpierw wpisz odpowiedź.', ltEmpty: 'Najpierw wpisz zwrot.', send: 'Wyślij', replied: 'Odpowiedź wysłana.', answered: 'z odpowiedzią',
  stT: 'Postępy: {s}', stStreak: 'Seria', stWeek: 'XP w tym tygodniu', stUnit: 'Jest w', stToday: 'Ćwiczył(a) dziś', lvl: 'poziom {n}', yes: 'tak', no: 'jeszcze nie', stDays: 'XP dziennie (14 dni)', stHard: 'Trudne zwroty (dużo „Jeszcze raz”)', stFirst: 'Co nagrać najpierw', stNo: 'Na razie brak danych: {s}.', cards: 'Karty', mastered: 'opanowane',
  err: 'Coś poszło nie tak. Nawigacja działa dalej.', offline: 'Brak połączenia: spróbuję ponownie.', lt: 'Sprawdzanie pisowni: LanguageTool'
@@ -76,7 +76,9 @@ function filtered(c, f) {
     return true;
   });
 }
-function hard(c) { const cards = sprog(c).cards; return Object.keys(cards).filter(k => (cards[k].x || 0) >= 2 && LC(c).items[k]).sort((a, b) => (cards[b].x || 0) - (cards[a].x || 0)); }
+/* lo que el estudiante ya no ve (oculto o eliminado por el tutor, o quitado por el estudiante) no cuenta para difíciles ni para grabar primero */
+const stuSees = (c, k) => { const h = sprog(c).hid[k], th = ((files(c).edits || {}).hid || {})[k], x = (th && (h ? (th.t || 0) > (h.t || 0) : true)) ? th : h; return !!LC(c).items[k] && !(x && x.h); };
+function hard(c) { const cards = sprog(c).cards; return Object.keys(cards).filter(k => (cards[k].x || 0) >= 2 && stuSees(c, k)).sort((a, b) => (cards[b].x || 0) - (cards[a].x || 0)); }
 
 /* ---- cola de subida en segundo plano (grabaciones y fotos)
    Se guarda en IndexedDB («puentebox-outbox»): sobrevive a cerrar la app y nunca se descarta. Reintenta con espera
@@ -200,7 +202,7 @@ function itemsHTML(c) {
 function asksHTML(c) {
   const a = (files(c).asks || []).slice().sort((x, y) => (!!x.a - !!y.a) || (y.at - x.at)), pend = a.filter(q => !q.a).length;
   return `<div class="card"><h2>💬 ${esc(t('askT'))}</h2><div class="big2">${esc(t('askPend', { n: pend }))}</div></div>` + (a.length ? a.map(q => { const it = window.Learn.item(c, q.k);
-    return `<div class="card askc${q.a ? ' done' : ''}"><button class="linkbtn" data-a="tsheet" data-k="${esc(q.k)}"><b>${esc(it ? it.tx : q.k)}</b></button><p>${esc(q.q)}</p><div class="small">${new Date(q.at).toLocaleString(X.lang() === 'pl' ? 'pl-PL' : 'es-CR')}</div>
+    return `<div class="card askc${q.a ? ' done' : ''}"><button class="linkbtn" data-a="tsheet" data-k="${esc(q.k)}"><b>${esc(it ? it.tx : q.k)}</b></button><p>${esc(q.q)}</p><div class="small">${q.at ? new Date(q.at).toLocaleString(X.lang() === 'pl' ? 'pl-PL' : 'es-CR') : ''}</div>
       ${q.a ? `<div class="fb ok small mt">↳ ${esc(q.a)}</div>` : ''}<textarea class="field mt" id="tr_${esc(q.id)}" rows="2" placeholder="${esc(t('replyPh'))}">${esc(q.a || '')}</textarea><button class="btn sm mt" data-a="treply" data-id="${esc(q.id)}">${esc(q.a ? t('reply') : t('send'))}</button></div>`; }).join('') : `<div class="card"><p class="small">${esc(t('askNone'))}</p></div>`);
 }
 function studentHTML(c) {
@@ -209,7 +211,7 @@ function studentHTML(c) {
   if (!sum && !p) return `<div class="card"><p>${esc(t('stNo', { s }))}</p></div>`;
   const d0 = X.today(), days = []; for (let i = 13; i >= 0; i--) { let x = 0; const lg = (p && p.logs) || {}; for (const dev in lg) x += ((lg[dev][d0 - i] || {}).xp || 0); days.push(x); }
   const mx = Math.max(10, ...days), cards = sprog(c).cards, n = Object.keys(cards).length, m = Object.keys(cards).filter(k => (cards[k].b || 0) >= 6).length;
-  const hk = hard(c).slice(0, 10), first = Array.from(new Set(Object.keys(sprog(c).fav).filter(k => sprog(c).fav[k].f).concat(hard(c)))).filter(k => LC(c).items[k] && voiceState(c, k) !== 1).slice(0, 10);
+  const hk = hard(c).slice(0, 10), first = Array.from(new Set(Object.keys(sprog(c).fav).filter(k => sprog(c).fav[k].f).concat(hard(c)))).filter(k => stuSees(c, k) && voiceState(c, k) !== 1).slice(0, 10);
   const uName = sum && sum.course === c ? (X.lang() === 'pl' ? sum.unitNamePl : sum.unitName) || sum.unit : '—';
   return `<div class="card"><h2>📈 ${esc(t('stT', { s }))}</h2><div class="kvs">
      <div class="kvr"><span>${esc(t('stStreak'))}</span><b id="ststreak">🔥 ${ps.streak}</b></div><div class="kvr"><span>${esc(t('stWeek'))}</span><b id="stweek">${sum ? (sum.xpw != null ? sum.xpw : sum.xpWeek || 0) : 0} XP</b></div>
@@ -319,13 +321,16 @@ const A = {
   tedit: () => { TV.sheet.mode = 'edit'; X.render(); },
   tedcancel: () => { TV.sheet.mode = null; X.render(); },
   tedsave: async () => {
+    if (TV.busy || !TV.sheet) return;   /* un doble toque no guarda dos veces; si la hoja se cerró mientras subía, no se cae */
     const c = TV.c, k = TV.sheet.k, base = LC(c).items[k], fs = c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'ej', 'n'], v = {};
     fs.forEach(f => { v[f] = (($('#te_' + f) || {}).value || '').trim(); });
+    if (!v.tx) { X.toast(t('edEmpty')); const i = $('#te_tx'); if (i) i.focus(); return; }
+    TV.busy = true;
     try {
       if (base.tch) { const i = Number(k.slice(1)); const d = await PBSync.update(`courses/${c}/words.json`, x => { Object.assign(x.words[i], v, { at: Date.now() }); }, `frase del tutor: ${v.tx}`, { v: 1, words: [] }); PBSync.setFile(c, 'words', d.words); }
       else { const e = Object.assign({}, nowBy()); fs.forEach(f => { if (v[f] !== (base[f] || '')) e[f] = v[f]; }); await editTutor(c, k, x => { x.ed[k] = Object.keys(e).length > 2 ? e : Object.assign({ reset: true }, nowBy()); }, `tutor: editar ${k}`); }
-      TV.sheet.mode = null; X.toast(t('edOk'));
-    } catch (er) { X.toast(X.err(er.message)); }
+      if (TV.sheet) TV.sheet.mode = null; X.toast(t('edOk'));
+    } catch (er) { X.toast(X.err(er.message)); } finally { TV.busy = false; }
     X.render();
   },
   taccept: async () => { const c = TV.c, k = TV.sheet.k, sed = sprog(c).ed[k]; if (!sed) return; const e = Object.assign({}, nowBy()); ['tx', 'es', 'neu', 'pl', 'n'].forEach(f => { if (sed[f] != null) e[f] = sed[f]; });

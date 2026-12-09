@@ -30,7 +30,7 @@ es: {
  e_token: 'GitHub rechazó el token. Puede que haya vencido o se haya revocado.', e_forbidden: 'El token no tiene permiso para ese repo (Contents: lectura y escritura).',
  e_repo: 'No se encontró el repo, o el token no tiene acceso a él.', e_offline: 'Sin conexión. Se sincroniza al volver.', e_act: 'No se pudo guardar: sin conexión. Vuelve a intentarlo cuando tengas internet.', e_ratelimit: 'GitHub pidió esperar un rato (demasiadas solicitudes en una hora). Se reintenta solo; tu progreso está guardado en este dispositivo.', e_server: 'GitHub no responde en este momento. Se reintenta solo; tu progreso está guardado en este dispositivo.', e_conflict: 'Otro dispositivo escribió al mismo tiempo. Se reintentará.',
  e_profile: 'Ese perfil no existe en profiles.json.', e_noinit: 'El repo de datos todavía no está preparado. Aarón debe prepararlo primero.', e_public: 'El repo de datos es público. Hazlo privado antes de seguir.', e_other: 'Algo salió mal: {e}',
- out: 'Desconectar este dispositivo', outQ: '¿Desconectar este dispositivo?', outPend: 'Hay {n} grabaciones o fotos que todavía no se subieron. Si sales ahora, se pierden: espera a tener conexión.', outSub: 'Se borran de este dispositivo el enlace y el progreso que no se haya sincronizado. Para volver, abre otra vez tu enlace.', outYes: 'Desconectar', cancel: 'Cancelar',
+ out: 'Desconectar este dispositivo', outQ: '¿Desconectar este dispositivo?', outPend: 'Hay {n} grabaciones o fotos que todavía no se subieron. Si sales ahora, se pierden: espera a tener conexión.', outPend_1: 'Hay 1 grabación o foto que todavía no se subió. Si sales ahora, se pierde: espera a tener conexión.', outSub: 'Se borran de este dispositivo el enlace y el progreso que no se haya sincronizado. Para volver, abre otra vez tu enlace.', outYes: 'Desconectar', cancel: 'Cancelar',
  admin: 'Repo de datos y enlaces', adminSub: 'Prepara el repo, crea los enlaces de cada perfil o cámbialos si se filtró uno.', adminBtn: 'Abrir', size: 'Tamaño aproximado del repo de datos: {s} (límite recomendado: 1 GB)', sizeBtn: 'Ver tamaño',
  sT: 'Repo de datos y enlaces',
  s1: '1. Crea el repo de datos **privado** (por ejemplo, puente-box-data).', s1b: 'Crear el repo en GitHub',
@@ -225,7 +225,7 @@ function sheetHTML() {
     b = `<h3>${esc(t('outQ'))}</h3><p class="small">${esc(t('outSub'))}</p>${pend ? `<div class="fb warn small" id="outpend">${esc(t('outPend', { n: pend }))}</div>` : ''}<div class="btns two"><button class="btn s" data-a="close">${esc(t('cancel'))}</button><button class="btn bad" data-a="outyes">${esc(t('outYes'))}</button></div>`;
   } else if (s.k === 'setup') b = setupHTML(s);
   else if (s.k === 'devs') b = devsHTML(s);
-  return `<div class="ov" data-a="close" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="close">${esc(t('close'))}</button></div></div>`;
+  return `<div class="ov" data-a="close" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}${s.k === 'out' ? '' : `<button class="btn g sm mt2" data-a="close">${esc(t('close'))}</button>`}</div></div>`;   // «Salir» ya trae «Cancelar»
 }
 function setupHTML(s) {
   const c = PBSync.conf(), connected = !!c && isAdmin();

@@ -175,6 +175,27 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - Antes salía el texto original: Aarón cambió «Andrés» por «Karolina» y grabó así, y Karolina seguía leyendo «Andrés» con la grabación diciendo «Karolina».
 - **Docker en casa:** plan por fases en [`docs/roadmap-docker.md`](docs/roadmap-docker.md) (solo planificación).
 
+**Revisión completa con pruebas automáticas (diciembre)**:
+- **Prueba del «veneno»** (`test_f18`): cada campo editable del contenido base se cambia por `RAW·clave`, y el valor real solo vuelve por las ediciones del tutor; lo eliminado dice `DEL·clave` y lo oculto `HID·clave`.
+  - Recorre los dos perfiles: todas las lecciones (con y sin teclado), diálogos, repasos, favoritas, frases, hojas, todos los juegos, Juntos, Perfil y el panel del tutor con todos sus filtros y hojas.
+  - Un observador revisa cada texto que aparece. Falla si sale algo crudo, eliminado, oculto fuera de «Quitadas», `undefined`, `NaN`, `null` o un `{marcador}`.
+  - Con `PB_DATA=<clon>` hace lo mismo con los datos reales, sin veneno.
+- **En vivo** (`test_f19`): el tutor edita, oculta, elimina, agrega frases y responde en su dispositivo mientras la estudiante tiene la app abierta. Después de sincronizar, sin recargar, todo lo que ella ve tiene que estar al día, y al revés.
+- **El recorrido de todos los botones** (`test_f14`) también revisa el texto de cada pantalla y compara la página entera.
+- **Lo que encontraron y se arregló:**
+  - el ejemplo editado por el tutor nunca se aplicaba;
+  - una edición propia del estudiante borraba las correcciones del tutor en los otros campos (ahora se aplican campo por campo, y «volver al original» vuelve a la versión del tutor);
+  - la nota y el ejemplo no se podían vaciar;
+  - las favoritas mostraban frases ocultas o eliminadas por el tutor y el número no coincidía con la lista;
+  - en el panel del tutor, «Difíciles» y «Qué grabar primero» incluían frases ocultas o eliminadas;
+  - cachés que no se enteraban de los cambios: al volver a estudiar una frase, o al ocultar una que ya tenía entrada, juegos y repasos seguían con la lista vieja; si el tutor ocultaba la frase del día, seguía saliendo; una frase del tutor editada podía quedar con el texto viejo;
+  - se podía empezar un juego sin frases suficientes;
+  - «Invalid Date» en preguntas sin fecha;
+  - textos: «Racha de 1 días», «Mejor racha: 1 días», «no perder tus 1 días», «Hay 1 grabaciones»;
+  - historial del duelo: «Semana 2026-W49: ganó Tú» ahora dice «Semana del 30 nov – 6 dic: ganaste tú»;
+  - botones «Cerrar» repetidos en las hojas de la racha, de «¿Salir de la lección?» y de «Salir»;
+  - guardar una edición con el texto vacío, o con un doble toque, ya no hace cosas raras.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -182,7 +203,8 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F17) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F19) y pruebas de Python de la ruta y la importación
+PB_DATA=../../puente-box-data node test_f18.mjs   # el recorrido completo con los datos reales (no escribe nada)
 PB_DATA=../../puente-box-data node test_f14.mjs   # recorre todos los botones con una copia de los datos reales (no escribe nada)
 python3 icon.py   # regenera los íconos
 ```

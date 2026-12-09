@@ -22,7 +22,7 @@ es: {
  start: 'Empezar', again: 'Repetir', cont: 'Continuar', check: 'Comprobar', skip: 'No sé', close: 'Cerrar', quit: '¿Salir de la lección?', quitSub: 'Lo que respondiste ya cuenta.', quitYes: 'Salir', keep: 'Seguir',
  goal: 'Meta de hoy', xpToday: '{x} de {g} XP', goalDone: '🎯 ¡Meta del día cumplida!', goalLeft: 'Te faltan {n} XP para la meta de hoy', statXp: 'XP', statAcc: 'Aciertos', statTime: 'Tiempo', progress: 'Avance de la lección', streak: 'racha', streakN: '{n} días seguidos', streakN_1: '{n} día seguido', frz: 'Protectores de racha: {n}', frzSub: 'Ganas uno cada 7 días seguidos (máximo 2). Si un día no practicas, uno protege tu racha.',
  curUnit: 'Vas en', unitPct: '{p} % de la unidad', fDay: 'Frase del día', sDay: 'Unidad del día', open: 'Abrir',
- qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', chat: 'Preguntar por chat', chatSub: 'Mándale la palabra por WhatsApp, Instagram u otro chat y pregúntale ahí.', copyW: 'Copiar la palabra', copiedW: 'Copiada: pégala en el chat.', chatIg: 'Para Instagram u otro chat: copia la palabra y pégala en la conversación.', back: 'Volver', askEmpty: 'Elige un motivo o escribe tu pregunta.', typeHere: 'Escribe aquí…', stkTitle: '¡{n} días seguidos!', stkTitle_1: '¡1 día seguido!', stkSheet: 'Racha de {n} días', stkSheet_1: 'Racha de 1 día', stkM1: '¡Empezaste una racha! Practica mañana para que crezca.', stkM: '¡Sigue así! Vuelve mañana para no perderla.', stkMile: '¡Llegaste a {n} días seguidos! Eso es constancia.', stkFrzGot: '¡Ganaste un protector de racha! Cubre un día en que no puedas practicar.', stkSaved: 'Tu protector salvó la racha de ayer.', stkDone: '¡Hoy ya practicaste! Tu racha está a salvo.', stkRisk: '¡Haz una lección hoy para no perder tus {n} días!', stkRisk_1: '¡Haz una lección hoy para no perder tu racha!', stkZero: 'Haz una lección para empezar una racha.', stkWeek: 'Esta semana', stkNext: 'Faltan {n} días para llegar a {m}', stkNext_1: 'Falta 1 día para llegar a {m}', stkBest: 'Mejor racha: {n} días', stkBest_1: 'Mejor racha: 1 día', sd_done: 'practicaste', sd_frz: 'protegido', sd_today: 'hoy, pendiente', sd_miss: 'sin práctica', sd_fut: 'todavía no',  qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
+ qMean: '¿Qué significa?', qListen: 'Escucha. ¿Qué significa?', qSay: '¿Cómo se dice?', qWrite: 'Escríbelo', qDict: 'Escucha y escribe lo que oyes', qBuild: 'Arma la frase', chat: 'Preguntar por chat', chatSub: 'Mándale la palabra por WhatsApp, Instagram u otro chat y pregúntale ahí.', copyW: 'Copiar la palabra', copiedW: 'Copiada: pégala en el chat.', chatIg: 'Para Instagram u otro chat: copia la palabra y pégala en la conversación.', back: 'Volver', askEmpty: 'Elige un motivo o escribe tu pregunta.', typeHere: 'Escribe aquí…', stkTitle: '¡{n} días seguidos!', stkTitle_1: '¡1 día seguido!', stkSheet: 'Racha de {n} días', stkSheet_1: 'Racha de 1 día', stkM1: '¡Empezaste una racha! Practica mañana para que crezca.', stkM: '¡Sigue así! Vuelve mañana para no perderla.', stkMile: '¡Llegaste a {n} días seguidos! Eso es constancia.', stkFrzGot: '¡Ganaste un protector de racha! Cubre un día en que no puedas practicar.', stkSaved: 'Tu protector salvó la racha de ayer.', stkDone: '¡Hoy ya practicaste! Tu racha está a salvo.', stkRisk: '¡Haz una lección hoy para no perder tus {n} días!', stkRisk_1: '¡Haz una lección hoy para no perder tu racha!', stkRisk_1: '¡Haz una lección hoy para no perder tu racha!', stkZero: 'Haz una lección para empezar una racha.', stkWeek: 'Esta semana', stkNext: 'Faltan {n} días para llegar a {m}', stkNext_1: 'Falta 1 día para llegar a {m}', stkBest: 'Mejor racha: {n} días', stkBest_1: 'Mejor racha: {n} día', edEmpty: 'El texto no puede quedar vacío.', stkBest_1: 'Mejor racha: 1 día', sd_done: 'practicaste', sd_frz: 'protegido', sd_today: 'hoy, pendiente', sd_miss: 'sin práctica', sd_fut: 'todavía no',  qFill: 'Completa la frase', qLetters: 'Elige las letras que faltan', qDictB: 'Escucha y arma la frase', qDictL: 'Escucha y elige las letras', phon: '¡Bien por cómo suena! Se escribe así:', kbar: 'Letras especiales', kins: 'Escribir {l}', hint: 'Pista', undo: 'Deshacer', wSet: 'Escribir', wEasy: 'Sin teclado: completar', wType: 'Con teclado y ayudas', wSub: 'Sin teclado: eliges la palabra o las letras que faltan y armas el dictado con fichas. Con teclado: tienes las letras especiales, una pista letra por letra, y se acepta lo que escribas por cómo suena. Se guarda en este dispositivo.',
  right: '¡Bien!', wrong: 'Casi', accent: 'Bien. Ojo con los acentos:', answer: 'Respuesta', newItem: 'Nuevo', gotIt: 'Entendido', introTip: 'Escucha, mira y repite en voz alta.',
  sumTitle: '¡Lección terminada!', sumRev: '¡Repaso terminado!', sumDl: '¡Diálogo terminado!', sumXp: '+{x} XP', sumAcc: '{p} % de aciertos', sumNew: '{n} nuevas', sumNew_1: '{n} nueva', perfect: '¡Perfecta, sin errores!',
  rvTitle: 'Repaso espaciado', rvDue: '{n} para repasar hoy', rvNone: 'Nada pendiente hoy. ¡Al día!', rvStart: 'Repasar ahora', rvShow: 'Mostrar respuesta', rvAgain: 'Otra vez', rvGood: 'Bien', rvEasy: 'Fácil',
@@ -48,7 +48,7 @@ pl: {
  start: 'Zacznij', again: 'Powtórz', cont: 'Dalej', check: 'Sprawdź', skip: 'Nie wiem', close: 'Zamknij', quit: 'Wyjść z lekcji?', quitSub: 'Twoje odpowiedzi już się liczą.', quitYes: 'Wyjdź', keep: 'Ćwiczę dalej',
  goal: 'Dzisiejszy cel', xpToday: '{x} z {g} XP', goalDone: '🎯 Dzienny cel osiągnięty!', goalLeft: 'Do dzisiejszego celu brakuje {n} XP', statXp: 'XP', statAcc: 'Trafność', statTime: 'Czas', progress: 'Postęp lekcji', streak: 'seria', streakN: '{n} dni z rzędu', streakN_1: '{n} dzień z rzędu', frz: 'Ochrona serii: {n}', frzSub: 'Dostajesz jedną za każde 7 dni z rzędu (najwyżej 2). Jeśli jednego dnia nie ćwiczysz, chroni twoją serię.',
  curUnit: 'Jesteś w', unitPct: '{p}% działu', fDay: 'Zwrot dnia', sDay: 'Dział dnia', open: 'Otwórz',
- qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', chat: 'Zapytaj na czacie', chatSub: 'Wyślij słowo przez WhatsApp, Instagram lub inny czat i zapytaj tam.', copyW: 'Skopiuj słowo', copiedW: 'Skopiowano: wklej na czacie.', chatIg: 'Na Instagramie lub innym czacie: skopiuj słowo i wklej je w rozmowie.', back: 'Wróć', askEmpty: 'Wybierz powód albo wpisz pytanie.', typeHere: 'Pisz tutaj…', stkTitle: '{n} dni z rzędu!', stkTitle_1: '1 dzień z rzędu!', stkSheet: 'Seria: {n} dni', stkSheet_1: 'Seria: 1 dzień', stkM1: 'Seria się zaczęła! Poćwicz jutro, żeby rosła.', stkM: 'Tak trzymaj! Wróć jutro, żeby jej nie stracić.', stkMile: '{n} dni z rzędu! To się nazywa wytrwałość.', stkFrzGot: 'Masz nową ochronę serii! Chroni dzień, w którym nie możesz ćwiczyć.', stkSaved: 'Ochrona uratowała wczorajszą serię.', stkDone: 'Dzisiejsza lekcja zrobiona! Seria jest bezpieczna.', stkRisk: 'Zrób dziś lekcję, żeby nie stracić {n} dni!', stkRisk_1: 'Zrób dziś lekcję, żeby nie stracić serii!', stkZero: 'Zrób lekcję, żeby zacząć serię.', stkWeek: 'Ten tydzień', stkNext: 'Jeszcze {n} dni do {m}', stkNext_1: 'Jeszcze 1 dzień do {m}', stkBest: 'Najlepsza seria: {n} dni', stkBest_1: 'Najlepsza seria: 1 dzień', sd_done: 'ćwiczone', sd_frz: 'chronione', sd_today: 'dziś, do zrobienia', sd_miss: 'bez ćwiczeń', sd_fut: 'jeszcze nie',  qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
+ qMean: 'Co to znaczy?', qListen: 'Posłuchaj. Co to znaczy?', qSay: 'Jak to powiedzieć?', qWrite: 'Napisz to', qDict: 'Posłuchaj i napisz, co słyszysz', qBuild: 'Ułóż zdanie', chat: 'Zapytaj na czacie', chatSub: 'Wyślij słowo przez WhatsApp, Instagram lub inny czat i zapytaj tam.', copyW: 'Skopiuj słowo', copiedW: 'Skopiowano: wklej na czacie.', chatIg: 'Na Instagramie lub innym czacie: skopiuj słowo i wklej je w rozmowie.', back: 'Wróć', askEmpty: 'Wybierz powód albo wpisz pytanie.', typeHere: 'Pisz tutaj…', stkTitle: '{n} dni z rzędu!', stkTitle_1: '1 dzień z rzędu!', stkSheet: 'Seria: {n} dni', stkSheet_1: 'Seria: 1 dzień', stkM1: 'Seria się zaczęła! Poćwicz jutro, żeby rosła.', stkM: 'Tak trzymaj! Wróć jutro, żeby jej nie stracić.', stkMile: '{n} dni z rzędu! To się nazywa wytrwałość.', stkFrzGot: 'Masz nową ochronę serii! Chroni dzień, w którym nie możesz ćwiczyć.', stkSaved: 'Ochrona uratowała wczorajszą serię.', stkDone: 'Dzisiejsza lekcja zrobiona! Seria jest bezpieczna.', stkRisk: 'Zrób dziś lekcję, żeby nie stracić {n} dni!', stkRisk_1: 'Zrób dziś lekcję, żeby nie stracić serii!', stkRisk_1: 'Zrób dziś lekcję, żeby nie stracić serii!', stkZero: 'Zrób lekcję, żeby zacząć serię.', stkWeek: 'Ten tydzień', stkNext: 'Jeszcze {n} dni do {m}', stkNext_1: 'Jeszcze 1 dzień do {m}', stkBest: 'Najlepsza seria: {n} dni', stkBest_1: 'Najlepsza seria: {n} dzień', edEmpty: 'Tekst nie może być pusty.', stkBest_1: 'Najlepsza seria: 1 dzień', sd_done: 'ćwiczone', sd_frz: 'chronione', sd_today: 'dziś, do zrobienia', sd_miss: 'bez ćwiczeń', sd_fut: 'jeszcze nie',  qFill: 'Uzupełnij zdanie', qLetters: 'Wybierz brakujące litery', qDictB: 'Posłuchaj i ułóż zdanie', qDictL: 'Posłuchaj i wybierz litery', phon: 'Dobrze, tak to brzmi! Pisze się tak:', kbar: 'Znaki specjalne', kins: 'Wpisz {l}', hint: 'Podpowiedź', undo: 'Cofnij', wSet: 'Pisanie', wEasy: 'Bez klawiatury: uzupełnianie', wType: 'Z klawiaturą i pomocą', wSub: 'Bez klawiatury: wybierasz brakujące słowo albo litery, a dyktando układasz z kafelków. Z klawiaturą: masz znaki specjalne, podpowiedź litera po literze, a odpowiedź napisana tak, jak brzmi, też się liczy. Zapisuje się na tym urządzeniu.',
  right: 'Dobrze!', wrong: 'Prawie', accent: 'Dobrze. Uważaj na akcenty:', answer: 'Odpowiedź', newItem: 'Nowe', gotIt: 'Rozumiem', introTip: 'Posłuchaj, popatrz i powtórz na głos.',
  sumTitle: 'Lekcja skończona!', sumRev: 'Powtórka skończona!', sumDl: 'Dialog skończony!', sumXp: '+{x} XP', sumAcc: '{p}% dobrych odpowiedzi', sumNew: 'nowe: {n}', perfect: 'Idealnie, bez błędów!',
  rvTitle: 'Powtórki', rvDue: '{n} do powtórki dzisiaj', rvNone: 'Na dziś nic. Jesteś na bieżąco!', rvStart: 'Powtarzaj teraz', rvShow: 'Pokaż odpowiedź', rvAgain: 'Jeszcze raz', rvGood: 'Dobrze', rvEasy: 'Łatwe',
@@ -98,15 +98,17 @@ function xmIdx() { const n = new Date(); if (n.getMonth() === 11 && n.getDate() 
 /* ------------------------------------------------------------ estado de la vista */
 const LV = { c: null, tab: 'path', sheet: null, sess: null, q: '', wn: 40, wf: 'all', fq: '', xp: 0, dl: false };
 /* curso = contenido base + frases que agregó el tutor (courses/<c>/words.json, claves t<n>, unidad «De tu tutor») */
-const CMEMO = {};
+const CMEMO = {}, NOWORDS = [];
 function C(c) {
   const base = (window.COURSES || {})[c]; if (!base) return base;
-  const w = (window.PBSync && PBSync.files(c) && PBSync.files(c).words) || [];
-  const key = w.length + ':' + w.reduce((a, x) => a + (x.del ? 1 : 0) + (x.at || 0) % 997, 0);
-  if (CMEMO[c] && CMEMO[c].key === key) return CMEMO[c].v;
+  /* se recalcula cuando cambia la lista de frases del tutor (cada lectura o escritura trae un arreglo nuevo). Antes la clave
+     era una suma de «at % 997», que podía repetirse y dejar una frase editada con el texto viejo */
+  const w = (window.PBSync && PBSync.files(c) && PBSync.files(c).words) || NOWORDS;
+  if (CMEMO[c] && CMEMO[c].w === w && CMEMO[c].base === base) return CMEMO[c].v;
+  const key = { w, base };
   /* cada unidad termina con su juego (Fase 6), en el nivel «Repaso de unidad», antes del repaso */
   const withGame = u => Object.assign({}, u, { levels: u.levels.map((lv, i) => i < u.levels.length - 1 || !lv.review ? lv : Object.assign({}, lv, { lessons: lv.lessons.filter(l => l.kind !== 'review').concat([{ id: `${c}:${u.k}:game`, kind: 'game', items: [] }], lv.lessons.filter(l => l.kind === 'review')) })) });
-  if (!w.length) { const v = Object.assign({}, base, { units: base.units.map(withGame) }); CMEMO[c] = { key, v }; return v; }
+  if (!w.length) { const v = Object.assign({}, base, { units: base.units.map(withGame) }); CMEMO[c] = Object.assign({ v }, key); return v; }
   const items = Object.assign({}, base.items), keys = [];
   w.forEach((x, i) => { if (x.del || !x.tx) return; const k = 't' + i; keys.push(k);
     items[k] = { k, u: 'tutor', t: 'w', tx: x.tx, es: x.es || '', neu: x.neu || '', pl: x.pl || '', r: x.r || (c === 'pl' ? '' : 'N'), n: x.n || '', ej: x.ej || '', p: x.p || '', tch: 1 }; });
@@ -115,7 +117,7 @@ function C(c) {
   if (keys.length) levels.push({ n: levels.length + 1, review: 1, lessons: [{ id: `${c}:tutor:rev`, kind: 'review', items: keys }] });
   const unit = { k: 'tutor', es: c === 'pl' ? 'De tu profesora' : 'De tu tutor', pl: c === 'pl' ? 'Od nauczycielki' : 'Od nauczyciela', ic: '1f9d1-200d-1f3eb', sit: 1, ds: '', dl: [], n: keys.length, levels };
   const v = Object.assign({}, base, { items, units: (keys.length ? base.units.concat([unit]) : base.units).map(withGame), sections: keys.length ? base.sections.concat([{ k: 'tutor', es: unit.es, pl: unit.pl, units: ['tutor'] }]) : base.sections });
-  CMEMO[c] = { key, v }; return v;
+  CMEMO[c] = Object.assign({ v }, key); return v;
 }
 const CSOK = new WeakSet();   // cursos ya revisados (se llama muchas veces por pintado)
 function cs(c) {
@@ -127,14 +129,22 @@ function cs(c) {
 }
 const tOf = x => (x && x.t) || 0;
 const tutorFiles = c => (window.PBSync && PBSync.files(c)) || { edits: null, asks: [] };
-/* ediciones: gana la más nueva entre la del estudiante y la del tutor; «reset» vuelve al original */
-function edOf(c, k) {
-  const a = cs(c).ed[k], b = ((tutorFiles(c).edits || {}).ed || {})[k], e = tOf(b) > tOf(a) ? b : a;
+/* ediciones: se aplican campo por campo en orden de fecha (la del tutor y la del estudiante); en cada campo gana la más
+   nueva. «reset» borra solo la edición de quien la hizo: si el estudiante vuelve al original, ve la versión del tutor.
+   Antes ganaba un objeto entero: si el estudiante cambiaba solo el texto, se perdían la traducción o el ejemplo que había
+   corregido el tutor, y el ejemplo (ej) editado por el tutor nunca se aplicaba. La nota y el ejemplo se pueden vaciar. */
+const EDF = ['tx', 'es', 'neu', 'pl', 'n', 'ej'], CLEARABLE = { n: 1, ej: 1 };
+function edPart(c, e) {
   if (!e || e.reset) return null;
   const o = {};
-  ['tx', 'es', 'neu', 'pl', 'n'].forEach(f => { if (e[f] != null && e[f] !== '') o[f] = e[f]; });
+  EDF.forEach(f => { if (e[f] == null || (e[f] === '' && !CLEARABLE[f])) return; o[f] = e[f]; });
   if (c === 'pl' && e.pl != null && e.tx == null) { o.tx = e.pl; delete o.pl; }   // formato de Polski Box: pl = texto polaco
   if (e.ne != null && o.n == null) o.n = e.ne;
+  return o;
+}
+function edOf(c, k) {
+  const a = cs(c).ed[k], b = ((tutorFiles(c).edits || {}).ed || {})[k], ps = tOf(b) > tOf(a) ? [a, b] : [b, a], o = {};
+  ps.forEach(e => { const p = edPart(c, e); if (p) Object.assign(o, p); });
   return Object.keys(o).length ? o : null;
 }
 function hidOf(c, k) {   // 0 visible · 1 quitada · 2 eliminada
@@ -437,9 +447,13 @@ function lettersHTML(e, fb, pre) {
 }
 const lettersAns = e => e.segs.map((sg, i) => sg + (i < e.got.length ? e.got[i] : '')).join('');
 /* frases visibles, agrupadas por unidad (se recalcula solo si cambia lo oculto o el curso) */
+/* sello de lo oculto: cantidad y fecha más nueva, del estudiante y del tutor. Antes era solo la cantidad: al volver a
+   estudiar una frase (o al ocultar una que ya tenía entrada) la cantidad no cambiaba y quedaba la lista vieja */
+const stampOf = o => { let n = 0, m = 0; for (const k in (o || {})) { n++; const t = (o[k] && o[k].t) || 0; if (t > m) m = t; } return n + '.' + m; };
+const hidStamp = c => stampOf(cs(c).hid) + '/' + stampOf((tutorFiles(c).edits || {}).hid);
 const LVM = {};
 function liveIdx(c) {
-  const K = C(c), key = Object.keys(cs(c).hid).length + ':' + Object.keys(((tutorFiles(c).edits || {}).hid) || {}).length;
+  const K = C(c), key = hidStamp(c);
   if (LVM[c] && LVM[c].K === K && LVM[c].key === key) return LVM[c];
   const all = live(c), by = {}; all.forEach(k => { const u = K.items[k].u; (by[u] = by[u] || []).push(k); });
   return (LVM[c] = { K, key, all, by });
@@ -629,7 +643,7 @@ function unitCard(c, u, w) {
 }
 const FMEMO = {};
 function fday(c) {
-  const v0 = window.PBSync && PBSync.voice(c), key = X.today() + ':' + (v0 ? v0.count() : 0) + ':' + Object.keys(cs(c).hid).length, K = C(c);
+  const v0 = window.PBSync && PBSync.voice(c), key = X.today() + ':' + (v0 ? v0.count() : 0) + ':' + hidStamp(c), K = C(c);
   if (FMEMO[c] && FMEMO[c].key === key && FMEMO[c].K === K) return FMEMO[c].v && item(c, FMEMO[c].v.k);
   const v = fday0(c); FMEMO[c] = { key, K, v }; return v;
 }
@@ -661,12 +675,14 @@ function wrow(c, k) {
   return `<div class="wr"><button class="wrow" data-a="lword" data-k="${esc(k)}">${pic(c, it)}<span class="wt"><b lang="${C(c).target}">${esc(it.tx)}</b><small>${esc(gloss(c, it))}${gloss2(c, it) ? ' · ' + esc(gloss2(c, it)) : ''}</small></span>${o ? `<span class="bxs">${o.b >= 6 ? '🏆' : o.b}</span>` : ''}</button><button class="star${f ? ' on' : ''}" data-a="lfav" data-k="${esc(k)}" aria-label="${esc(t(f ? 'favOff' : 'favOn'))}">${f ? '★' : '☆'}</button></div>`;
 }
 function favList(c) {
-  const q = fold(LV.fq), ks = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k] && hidOf(c, k) < 2);
+  const q = fold(LV.fq), ks = favKeys(c);
   const fl = q ? ks.filter(k => { const it = item(c, k); return [it.tx, gloss(c, it), gloss2(c, it)].some(v => fold(v).includes(q)); }) : ks;
   return fl.length ? fl.map(k => wrow(c, k)).join('') : `<p class="small">${esc(ks.length ? t('noRes') : t('favEmpty'))}</p>`;
 }
+/* favoritas que se ven: sin las quitadas ni las que el tutor ocultó o eliminó (la lista, el número y el repaso usan lo mismo) */
+const favKeys = c => Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k] && hidOf(c, k) === 0);
 function favHTML(c) {
-  const n = Object.keys(cs(c).fav).filter(k => cs(c).fav[k].f && C(c).items[k]).length;
+  const n = favKeys(c).length;
   return `<div class="card"><h2>⭐ ${esc(t('fav'))} · ${n}</h2><p class="small">${esc(t('favSub'))}</p>${n ? `<button class="btn" data-a="lfavrev" id="favgo">${esc(t('favRev'))}</button>` : ''}</div>
    ${n > 8 ? `<input class="field" id="lfq" placeholder="${esc(t('search'))}" value="${esc(LV.fq)}" autocomplete="off">` : ''}<div class="card" id="lfres">${favList(c)}</div>`;
 }
@@ -821,7 +837,8 @@ function sheetOf(c) {
         ${o ? `<button class="btn mt" data-a="lstart" data-id="${esc(l.id)}" id="lstart">${esc(d ? t('again') : t('start'))}</button>` : `<p class="small mt">🔒 ${esc(t('locked'))}</p>`}`; }
     else if (LV.sheet.k === 'stk') b = streakView('sheet');
     else if (LV.sheet.k === 'quit') b = `<h3>${esc(t('quit'))}</h3><p class="small">${esc(t('quitSub'))}</p><div class="btns two"><button class="btn s" data-a="lclose">${esc(t('keep'))}</button><button class="btn bad" data-a="lquityes">${esc(t('quitYes'))}</button></div>`;
-    sheet = `<div class="ov" data-a="lclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}<button class="btn g sm mt2" data-a="lclose">${esc(t('close'))}</button></div></div>`;
+    /* la hoja de la racha y la de «¿Salir de la lección?» ya traen sus botones: sin el «Cerrar» de abajo (salían repetidos) */
+    sheet = `<div class="ov" data-a="lclose" id="ov"><div class="sheet" data-stop="1"><div class="grab"></div>${b}${LV.sheet.k === 'stk' || LV.sheet.k === 'quit' ? '' : `<button class="btn g sm mt2" data-a="lclose">${esc(t('close'))}</button>`}</div></div>`;
   }
   return sheet;
 }
@@ -860,6 +877,7 @@ const A = {
   ledit: () => { LV.sheet.mode = 'edit'; X.render(); },
   ledcancel: () => { LV.sheet.mode = null; X.render(); },
   ledsave: () => { const c = LV.c, k = LV.sheet.w, it = item(c, k), base = C(c).items[k], e = { t: Date.now(), by: X.me().id };
+    if (!(($('#le_tx') || {}).value || '').trim()) { X.toast(t('edEmpty')); const i = $('#le_tx'); if (i) i.focus(); return; }
     (c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'n']).forEach(f => { const v = (($('#le_' + f) || {}).value || '').trim(); if (v !== (base[f] || '')) e[f] = v; });
     cs(c).ed[k] = Object.keys(e).length > 2 ? e : { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('saved')); void it; },
   ledreset: () => { const c = LV.c; cs(c).ed[LV.sheet.w] = { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('restored')); },
@@ -965,7 +983,7 @@ function autoplay0(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
-  twinVoice, sumHTML, mmss,
+  twinVoice, sumHTML, mmss, hidStamp, stampOf, live, liveIdx,
   streakView, streakChip, activeToday, bestStreak, buzz,
   wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,

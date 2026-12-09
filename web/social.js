@@ -13,7 +13,7 @@ const LT = {
 es: {
  other: 'Así va {n}', upd: 'actualizado {t}', never: 'todavía sin datos', streak: 'racha', xpw: 'XP esta semana', unit: 'Va en', today: 'Hoy', yes: '✅ ya practicó', no: '⏳ todavía no', ach: 'Logros',
  duel: 'Duelo de la semana', duelSub: 'Gana quien cumpla más días su meta diaria; si empatan, quien sume más XP.', you: 'Tú', lead: 'Va ganando {n}', leadMe: 'Vas ganando tú', lvl: 'nivel {n}', tie: 'Van empatados', left: 'Quedan {n} días', left_1: 'Queda {n} día', last: 'Último día', won: 'Duelos ganados: {a} · {b} · empates: {c}', hist: 'Historial',
- wkWin: 'Semana {w}: ganó {n}', wkTie: 'Semana {w}: empate',
+ wkWin: 'Semana del {w}: ganó {n}', wkWinMe: 'Semana del {w}: ganaste tú', wkTie: 'Semana del {w}: empate',
  react: 'Reacciona', reacted: 'Enviado {e}', feed: 'Reacciones', rxTo: '{n} reaccionó {e}', rxMine: 'Le mandaste {e}',
  ch: 'Retos', chLesson: 'Te reto a terminar «{l}» hoy', chRev: 'Repasa conmigo hoy', chSend: 'Retar', chSent: 'Reto enviado a {n}.', chDup: 'Hoy ya le enviaste ese reto a {n}. Mañana puedes enviar otro.', chSentToday: 'enviado hoy ✓', chFor: 'Para ti', chBy: 'De ti a {n}', chDone: '✅ cumplido · +{x} XP para los dos', chOpen: '⏳ pendiente', chOld: 'vencido', chNone: 'Sin retos activos.', chGot: '¡{n} te retó!', chOk: '¡Reto cumplido! +{x} XP',
  days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], nosync: 'Para competir hace falta conexión.', now: 'hace un momento', mins: 'hace {n} min', hours: 'hace {n} h', daysAgo: 'hace {n} días', daysAgo_1: 'hace {n} día'
@@ -21,7 +21,7 @@ es: {
 pl: {
  other: 'Postępy: {n}', upd: 'aktualizacja {t}', never: 'jeszcze brak danych', streak: 'seria', xpw: 'XP w tym tygodniu', unit: 'Jest w', today: 'Dziś', yes: '✅ już ćwiczył(a)', no: '⏳ jeszcze nie', ach: 'Osiągnięcia',
  duel: 'Pojedynek tygodnia', duelSub: 'Wygrywa ten, kto więcej dni osiągnie dzienny cel; przy remisie — kto ma więcej XP.', you: 'Ty', lead: 'Prowadzi: {n}', leadMe: 'Prowadzisz', lvl: 'poziom {n}', tie: 'Remis', left: 'Zostało dni: {n}', last: 'Ostatni dzień', won: 'Wygrane pojedynki: {a} · {b} · remisy: {c}', hist: 'Historia',
- wkWin: 'Tydzień {w}: wygrał(a) {n}', wkTie: 'Tydzień {w}: remis',
+ wkWin: 'Tydzień {w}: wygrana: {n}', wkWinMe: 'Tydzień {w}: Twoja wygrana', wkTie: 'Tydzień {w}: remis',
  react: 'Zareaguj', reacted: 'Wysłano {e}', feed: 'Reakcje', rxTo: '{n} reaguje {e}', rxMine: 'Wysłałeś/aś {e}',
  ch: 'Wyzwania', chLesson: 'Wyzywam cię: skończ dziś „{l}”', chRev: 'Powtarzaj dziś ze mną', chSend: 'Wyzwij', chSent: 'Wyzwanie wysłane: {n}.', chDup: 'Dziś już wysłano to wyzwanie ({n}). Jutro możesz wysłać kolejne.', chSentToday: 'wysłane dziś ✓', chFor: 'Dla ciebie', chBy: 'Od ciebie dla: {n}', chDone: '✅ wykonane · +{x} XP dla obojga', chOpen: '⏳ czeka', chOld: 'wygasło', chNone: 'Brak aktywnych wyzwań.', chGot: '{n} rzuca ci wyzwanie!', chOk: 'Wyzwanie wykonane! +{x} XP',
  days: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'], nosync: 'Do rywalizacji potrzebne jest połączenie.', now: 'przed chwilą', mins: '{n} min temu', hours: '{n} godz. temu', daysAgo: '{n} dni temu', daysAgo_1: '{n} dzień temu'
@@ -41,6 +41,12 @@ function lessonName(lid, s) {
   return l + ' · ' + (u ? (u[X.lang()] || u.es) : (X.lang() === 'pl' ? s && s.unitNamePl : s && s.unitName) || m[2]);
 }
 
+/* «2026-W49» → «30 nov – 6 dic» (lunes a domingo de esa semana ISO) */
+function weekLabel(wk) {
+  const m = /^(\d{4})-W(\d{2})$/.exec(wk || ''); if (!m) return wk || '';
+  const j4 = Date.UTC(+m[1], 0, 4), mon = j4 - ((new Date(j4).getUTCDay() + 6) % 7) * 864e5 + (+m[2] - 1) * 7 * 864e5;
+  try { const f = new Intl.DateTimeFormat(X.lang() === 'pl' ? 'pl-PL' : 'es-CR', { day: 'numeric', month: 'short', timeZone: 'UTC' }); return f.format(mon) + ' – ' + f.format(mon + 6 * 864e5); } catch (e) { return wk; }
+}
 /* el emoji de la reacción sube y se desvanece desde su botón */
 function floatEmoji(e) {
   if (window.VFX && VFX.reduce()) return;
@@ -151,7 +157,7 @@ function html(c) {
      <div class="drow"><b>${esc(o.name)}</b>${dots(b.met)}<span>${score(b).days} · ${b.xp} XP</span></div>
      <div class="dres">${esc(w === 'me' ? t('leadMe') : w === 'o' ? t('lead', { n: o.name }) : t('tie'))} · ${esc(left > 0 ? t('left', { n: left }) : t('last'))}</div>
      <div class="small">${esc(t('won', { a: t('you') + ' ' + wins.me, b: o.name + ' ' + wins.o, c: wins.tie }))}</div>
-     ${hist.length ? `<details class="mt"><summary class="small">${esc(t('hist'))}</summary>${hist.slice(0, 12).map(d => `<div class="small">${esc(d.w ? t('wkWin', { w: d.wk, n: d.w === me.p ? t('you') : o.name }) : t('wkTie', { w: d.wk }))}</div>`).join('')}</details>` : ''}</div>`;
+     ${hist.length ? `<details class="mt"><summary class="small">${esc(t('hist'))}</summary>${hist.slice(0, 12).map(d => `<div class="small">${esc(d.w === me.p ? t('wkWinMe', { w: weekLabel(d.wk) }) : d.w ? t('wkWin', { w: weekLabel(d.wk), n: o.name }) : t('wkTie', { w: weekLabel(d.wk) }))}</div>`).join('')}</details>` : ''}</div>`;
   const chs = chVisible(me.p), sentL = sentToday('lesson', o.id), sentR = sentToday('review', o.id);
   const chLabel = ch => ch.kind === 'review' ? t('chRev') : t('chLesson', { l: lessonName(ch.target) || ch.label || ch.target });
   const myLesson = them && them.lid ? lessonName(them.lid, them) : '';
@@ -186,5 +192,5 @@ const A = {
 /* después de cada sincronización */
 let ticking = false;
 async function tick() { if (!X || !X.me() || ticking) return; ticking = true; try { await checkChallenges(); notifyNew(); await closeWeek(); } catch (e) { console.warn(e); } finally { ticking = false; } }
-window.Social = { init(ctx) { X = ctx; }, html, A, badge, tick, weekOf, winner, score, closeWeek, checkChallenges, t, peerState, dayIn };
+window.Social = { init(ctx) { X = ctx; }, html, A, badge, tick, weekOf, winner, score, closeWeek, checkChallenges, t, peerState, dayIn, weekLabel };
 })();

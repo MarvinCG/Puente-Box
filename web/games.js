@@ -10,13 +10,13 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&am
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const LT = {
 es: {
- games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', time: '{s} s', score: '{n} puntos', pts: 'Puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
+ games: 'Juegos', play: 'Jugar', needVoice: 'Faltan grabaciones', noGame: 'Todavía no hay frases suficientes para este juego.', time: '{s} s', score: '{n} puntos', pts: 'Puntos', score_1: '{n} punto', done: '¡Juego terminado!', again: 'Otra vez', close: 'Cerrar', cont: 'Continuar', check: 'Comprobar', next: 'Siguiente', right: '¡Bien!', wrong: 'Era: {a}', pairs: 'Parejas: {n} de {m}', moves: '{n} intentos', moves_1: '{n} intento',
  g_mem: 'Emparejar', g_listen: 'Escucha y elige', g_blitz: 'Contrarreloj', g_order: 'Ordena la frase', g_reg_pl: '¿Formal o informal?', g_reg_tico: '¿Se lo dirías a la suegra?', g_spell: 'Deletrear', g_dict: 'Dictado', g_trad_pl: 'Polaco ↔ español', g_trad_tico: 'Tico ↔ neutro', g_uvt: '¿Usted, vos o tú?', g_cloze: 'Completa el diálogo', g_dir: 'Direcciones a la tica',
  d_mem: 'Une cada frase con su significado.', d_listen: 'Escucha y elige qué significa.', d_blitz: '60 segundos: todas las que puedas.', d_order: 'Toca las palabras en orden.', d_reg: 'Elige el registro de cada frase.', d_spell: 'Escribe la frase letra por letra.', d_dict: 'Escucha y escribe.', d_spell_e: 'Elige las letras que faltan.', d_dict_e: 'Escucha y arma la frase.', d_trad: 'Traduce en los dos sentidos.', d_uvt: 'Elige el tratamiento que va.', d_cloze: 'Elige la palabra que falta.', d_dir: '¿Qué te están indicando?',
  r_F: 'formal', r_N: 'neutral', r_I: 'informal', r_C: 'coloquial', typeHere: 'Escribe aquí…', unitGame: 'Juego de la unidad'
 },
 pl: {
- games: 'Gry', play: 'Graj', needVoice: 'Brakuje nagrań', time: '{s} s', score: 'punkty: {n}', pts: 'Punkty', done: 'Koniec gry!', again: 'Jeszcze raz', close: 'Zamknij', cont: 'Dalej', check: 'Sprawdź', next: 'Dalej', right: 'Dobrze!', wrong: 'Poprawnie: {a}', pairs: 'Pary: {n} z {m}', moves: 'próby: {n}',
+ games: 'Gry', play: 'Graj', needVoice: 'Brakuje nagrań', noGame: 'Za mało zwrotów do tej gry.', time: '{s} s', score: 'punkty: {n}', pts: 'Punkty', done: 'Koniec gry!', again: 'Jeszcze raz', close: 'Zamknij', cont: 'Dalej', check: 'Sprawdź', next: 'Dalej', right: 'Dobrze!', wrong: 'Poprawnie: {a}', pairs: 'Pary: {n} z {m}', moves: 'próby: {n}',
  g_mem: 'Dopasuj pary', g_listen: 'Posłuchaj i wybierz', g_blitz: 'Na czas', g_order: 'Ułóż zdanie', g_reg_pl: 'Formalnie czy nieformalnie?', g_reg_tico: 'Powiedział(a)byś to teściowej?', g_spell: 'Literuj', g_dict: 'Dyktando', g_trad_pl: 'Polski ↔ hiszpański', g_trad_tico: 'Tico ↔ neutralny', g_uvt: 'Usted, vos czy tú?', g_cloze: 'Uzupełnij dialog', g_dir: 'Wskazówki po kostarykańsku',
  d_mem: 'Połącz zwrot ze znaczeniem.', d_listen: 'Posłuchaj i wybierz znaczenie.', d_blitz: '60 sekund: ile zdążysz.', d_order: 'Dotykaj słów po kolei.', d_reg: 'Wybierz rejestr zwrotu.', d_spell: 'Napisz zwrot litera po literze.', d_dict: 'Posłuchaj i napisz.', d_spell_e: 'Wybierz brakujące litery.', d_dict_e: 'Posłuchaj i ułóż zdanie.', d_trad: 'Tłumacz w obie strony.', d_uvt: 'Wybierz właściwą formę zwracania się.', d_cloze: 'Wybierz brakujące słowo.', d_dir: 'Co ci wskazują?',
  r_F: 'formalny', r_N: 'neutralny', r_I: 'nieformalny', r_C: 'potoczny', typeHere: 'Pisz tutaj…', unitGame: 'Gra działu'
@@ -60,7 +60,7 @@ function available(c, kind, scope) {
 const LM = {};
 function list(c, scope) {
   const te = ((PBSync.files(c) || {}).edits || {}), stamp = o => { let m = 0; for (const k in (o || {})) m = Math.max(m, (o[k] && o[k].t) || 0); return m; };
-  const key = [scope || '', PBSync.voice(c).count(), Object.keys(Learn.cs(c).hid).length, Object.keys(te.hid || {}).length, stamp(te.ed), stamp(te.hid), stamp(Learn.cs(c).ed)].join('|'), C = LC(c);   // también cambia con las ediciones
+  const key = [scope || '', PBSync.voice(c).count(), Learn.hidStamp(c), stamp(te.ed), stamp(Learn.cs(c).ed)].join('|'), C = LC(c);   // cambia con lo oculto y las ediciones (no solo con la cantidad)
   const m = LM[c + ':' + (scope || '')]; if (m && m.C === C && m.key === key) return m.v;
   const v = KINDS.map(k => ({ k, a: available(c, k, scope) })).filter(x => x.a); LM[c + ':' + (scope || '')] = { C, key, v }; return v;
 }
@@ -98,6 +98,7 @@ function questions(c, kind, ks) {
   return [];
 }
 function start(c, kind, scope, lessonId) {
+  const av = available(c, kind, scope); if (!av || av.off) { X.toast(av && av.off ? av.off : t('noGame')); return false; }   // sin frases o grabaciones suficientes no se empieza
   clearAll();
   const ks = pool(c, kind, scope);
   const g = GV.g = { c, kind, scope, lessonId, i: 0, ok: 0, tot: 0, xp: 0, fb: null, end: false, t0: Date.now(), wasOn: Learn.activeToday() };

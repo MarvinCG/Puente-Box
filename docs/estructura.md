@@ -100,4 +100,10 @@ Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela l
 - **Importación de contenido:** `import_content.py`, `prep.py` e `import_data.py`.
 - **Voz polaca:** `piper_audio.py`.
 - **Envío de recordatorios:** `push.mjs`.
-- **Pruebas:** `test_f0.mjs` … `test_f12.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`.
+- **Pruebas:** `test_f0.mjs` … `test_f19.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`. Las que cubren clases enteras de errores:
+  - `test_f14`: toca todos los botones de todas las pantallas y revisa el texto de cada una;
+  - `test_f16`: accesibilidad y desbordes;
+  - `test_f18`: el «veneno». El contenido base se reemplaza por marcadores, los valores reales llegan solo por las ediciones del tutor, y se recorre todo: si algo se salta las ediciones o muestra lo oculto o eliminado, aparece en pantalla y falla;
+  - `test_f19`: en vivo, tutor y estudiante a la vez; atrapa cachés viejas.
+  - `test_f14` y `test_f18` aceptan `PB_DATA=<clon de puente-box-data>` para recorrer con los datos reales en solo lectura.
+- **Contenido efectivo:** toda pantalla que muestra una frase usa `Learn.item(c, k)`, que es el contenido base más las ediciones del tutor y del estudiante, campo por campo y en orden de fecha. Las listas de lo que se ve usan `hidOf(c, k) === 0`, `liveLines` o `favKeys`. Las cachés se invalidan con `hidStamp(c)` (cantidad y fecha más nueva de lo oculto) y por referencia de la lista de frases del tutor.
