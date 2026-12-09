@@ -97,7 +97,9 @@ function norm(s) { const b = blank(); s = s && typeof s === 'object' ? s : {}; O
 let S = norm(store.get('puente.v1'));
 let L = Object.assign({ mode: null, uiL: {} }, store.get('puente.local') || {});
 let PROF = store.get('puente.profiles');
-let PEERS = {};
+/* resumen del otro (Juntos, duelo, panel del tutor): se guarda en el dispositivo para verlo apenas se abre la app.
+   Antes vivía solo en memoria: al abrir salía «todavía sin datos» hasta tocar algo */
+let PEERS = store.get('puente.peers') || {};
 const saveS = () => store.set('puente.v1', S), saveL = () => store.set('puente.local', L);
 const V = { tab: 'course', sheet: null, size: null };
 
@@ -245,7 +247,7 @@ function setupHTML(s) {
    ${s.res ? `<div class="fb ok mt small" id="sdone">${esc(t('sDone', { c: s.res.created.length, k: s.res.kept.length }))}</div><h3 class="mt2">${esc(t('sLinks'))}</h3>${links}<p class="small">${esc(t('sWarn'))}</p>` : ''}`;
 }
 
-function render() {
+function render(bg) {
   const app = $('#app'); if (!app) return;
   const mm = $('#main'), sc = mm ? mm.scrollTop : 0, key = V.tab + '|' + L.mode + '|' + (window.Learn ? Learn.LV.tab + (Learn.inSession() ? 's' : '') : '') + (window.Teach ? Teach.TV.tab : '');
   let h, lsheet = '', nav = '';
@@ -270,6 +272,9 @@ function render() {
     const b = where ? Push.banner() : ''; if (b) h = h.replace(/^(<main[^>]*>)/, '$1' + b);
   }
   const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
+  /* de fondo (llegó una sincronización) y no cambió nada: la página no se toca. Antes se rehacía entera cada vez: se perdía
+     el foco de un botón, la selección de texto y se cortaba el desplazamiento en el teléfono */
+  if (bg === true && render.parts && app.querySelector('#s-top') && parts.every((x, i) => x === render.parts[i])) return;
   app.classList.toggle('shell', !nav && L.mode !== 'cal'); app.classList.toggle('nonav', !nav);   // bienvenida e inicio: columna centrada; con pestañas, ancho completo
   syncBack();
   if (!app.querySelector('#s-top')) app.innerHTML = '<div id="s-top" class="pslot"></div><div id="s-main" class="pslot"></div><div id="s-nav" class="pslot"></div><div id="s-sheet" class="pslot"></div>';
@@ -298,7 +303,7 @@ function bgStatus() {
 function bgCourse() {
   const a = document.activeElement; if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
   if (window.Learn && Learn.inSession()) return;
-  clearTimeout(bgCourse.t); bgCourse.t = setTimeout(render, 80);
+  clearTimeout(bgCourse.t); bgCourse.t = setTimeout(() => render(true), 80);
 }
 function toast(msg) { document.querySelectorAll('.toast').forEach(x => x.remove());   /* uno a la vez: si se apilan, se tapan y no se leen */
   const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite'); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 1700); }
@@ -337,7 +342,7 @@ const A = {
   outyes: async () => { if (window.Push && S.p) { toast('…'); await Push.leave(S.p); }   /* antes de desconectar: que este navegador deje de recibir sus avisos */
     if (window.Teach) Teach.clearOutbox();
     if (window.Cal) Cal.reset();
-    if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; V.sheet = null; V.tab = 'course'; render(); },
+    if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; PEERS = {}; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
     const code = PBSync.readCode(($('#wcode') || {}).value);
     if (!code) { V.werr = `${esc(T.es.wBad)}<br>${esc(T.pl.wBad)}`; render(); return; }
@@ -446,7 +451,7 @@ function boot() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && PBSync.conf() && touchDev()) PBSync.soon(); });
   const ctx = { err: actMsg,
     S: () => S, save: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
-    lang, render, toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
+    lang, render, bg: () => bgCourse(), toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
     langFor: o => { const m = me(), nat = m && m.native === 'pl' ? 'pl' : 'es'; if (o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; } return nat; }, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
   };
   if (window.Learn) Learn.init(ctx);
@@ -461,13 +466,14 @@ function boot() {
   render();
   PBSync.attach({
     get: () => S,
-    set: n => { const before = JSON.stringify(S); S = norm(n); if (JSON.stringify(S) === before) return; saveS(); },
+    /* lo que llega de otros dispositivos se ve enseguida (racha, meta, ruta): antes solo se guardaba y la pantalla seguía vieja */
+    set: n => { const before = JSON.stringify(S); S = norm(n); if (JSON.stringify(S) === before) return; saveS(); bgCourse(); },
     profiles: p => { if (JSON.stringify(p) === JSON.stringify(PROF)) return; PROF = p; store.set('puente.profiles', p); if (L.mode && L.mode !== 'cal' && !curOpt()) { L.mode = null; saveL(); } render(); },
-    peers: p => { PEERS = p || {}; },
+    peers: p => { const n = p || {}; if (JSON.stringify(n) === JSON.stringify(PEERS)) return; PEERS = n; store.set('puente.peers', n); bgCourse(); },
     extra: () => (window.Learn ? Learn.extra() : {}),
     course: () => bgCourse(),
     after: () => { if (window.Social) Social.tick(); if (window.Cal) Cal.tick(); },
-    cal: () => render(),
+    cal: () => bgCourse(),   /* como lo demás que llega de fondo: no interrumpe una lección ni lo que se está escribiendo */
     media: () => bgCourse(),
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {
@@ -475,6 +481,7 @@ function boot() {
       if ((S.p || S.repo) && window.Push) Push.leave(S.p);
       if ((S.p || S.repo) && window.Cal) Cal.reset();   /* cambios del calendario sin subir eran del perfil anterior */   /* este navegador deja de recibir los avisos del perfil anterior */
       if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
+      PEERS = {}; store.del('puente.peers');   /* el resumen del otro era del perfil o repo anterior */
       S.p = p; S.repo = repo; touchDev(true);
     },
     device: deviceName,

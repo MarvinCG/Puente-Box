@@ -41,7 +41,7 @@ async function load() {
     const [d, v, s] = await Promise.all([PBSync.readJSON(path()), PBSync.readJSON('push/vapid.json'), PBSync.readJSON('push/state.json')]);
     PV.data = Object.assign(blank(), d || {}); PV.vapid = v && v.pub ? v.pub : null; PV.state = s || null;
   } catch (e) { PV.msg = e.message; }
-  X.render();
+  (X.bg || X.render)();   /* llega de fondo: no rehace una lección ni lo que se está escribiendo */
 }
 async function save(fn) {
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';

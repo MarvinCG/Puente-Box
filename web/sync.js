@@ -282,7 +282,7 @@ const CF = {};   // CF[curso] = { edits, asks, words }
 COURSES.forEach(c => { CF[c] = Object.assign({ edits: null, asks: [], words: [] }, jget(`puente.${c}.files`, {})); });
 let SOC = jget('puente.social', { duels: [], challenges: [], reactions: [] });   // social/*.json
 let CAL = jget('puente.cal', null);   // social/calendar.json
-let PEERP = {};   // progreso del estudiante, para el panel del tutor: PEERP[perfil] (solo lectura)
+let PEERP = jget('puente.peerp', {});   // progreso del estudiante, para el panel del tutor: PEERP[perfil] (solo lectura; guardado para verlo al abrir)
 async function courseFiles(c, prof) {
   const mine = ((prof.profiles[c.p] || {}).roles || []).map(r => r.c);
   for (const k of COURSES) {
@@ -307,9 +307,11 @@ async function courseFiles(c, prof) {
     if (id === c.p || !(prof.profiles[id].roles || []).some(r => r.r === 'learn' && teach.indexOf(r.c) >= 0)) continue;
     try { const f = await getCached(c, `users/${id}/progress.json`); PEERP[id] = f.data || null; } catch (e) { if (e.message !== 'repo') throw e; }
   }
+  sset('puente.peerp', JSON.stringify(PEERP));
   api.course && api.course();
 }
-function setCal(d, fromSync) { CAL = d; sset('puente.cal', JSON.stringify(d)); if (fromSync && api && api.cal) api.cal(); }
+/* solo avisa si cambió: antes cada sincronización (cada 2 minutos) repintaba la pantalla, también en medio de una lección */
+function setCal(d, fromSync) { const j = JSON.stringify(d), ch = j !== JSON.stringify(CAL); CAL = d; if (ch) sset('puente.cal', j); if (fromSync && ch && api && api.cal) api.cal(); }
 /** leer, cambiar y escribir un JSON del repo (reintenta si otro escribió a la vez). fn(data) cambia data en su lugar. */
 /* tras un 409, esperar un poco antes de releer: justo después de una escritura, GitHub a veces devuelve todavía la versión
    anterior, y reintentar al instante chocaba otra vez */
@@ -334,10 +336,12 @@ async function putBin(path, b64, msg) {
 }
 
 /* ---------------- el motor, conectado a la app con PBSync.attach(api) */
-let api = null, busy = null, again = false, timer = null;
+let api = null, busy = null, again = false, timer = null, waiters = [];
 async function run(reason) {
   const c = conf(); if (!c || !api) return;
-  if (busy) { again = true; return busy; }
+  /* si ya hay una sincronización en curso, se espera a la vuelta siguiente (que trae lo más nuevo). Antes se devolvía la que
+     estaba en curso: «Sincronizar ahora» decía «Sincronizado ✓» con datos leídos antes del toque */
+  if (busy) { again = true; return new Promise(res => waiters.push(res)); }
   st.running = true; st.err = ''; api.status && api.status();
   const t0 = Date.now();   // lo cambiado después de esta hora sigue pendiente
   busy = (async () => {
@@ -368,7 +372,8 @@ async function run(reason) {
     }
   })();
   try { await busy; } finally { busy = null; st.running = false; api.status && api.status(); }
-  if (again) { again = false; return run('again'); }
+  if (again) { again = false; const ws = waiters; waiters = []; try { await run('again'); } finally { ws.forEach(r => r()); } return; }
+  const ws = waiters; waiters = []; ws.forEach(r => r());
 }
 async function writeSummary(c) {
   const path = `users/${c.p}/summary.json`, s = Object.assign(summary(api.get(), c.p, api.day()), api.extra ? api.extra() : {});
@@ -404,7 +409,7 @@ window.PBSync = {
     const pf = await getFile(c, 'profiles.json');
     if (!pf.data || !pf.data.profiles) throw new Error('noinit');
     if (!pf.data.profiles[c.p]) throw new Error('profile');
-    const prev = conf(); if (!prev || prev.repo !== c.repo || prev.p !== c.p) { etags = {}; sset(ETAGS, null); sset(SUM, null); }
+    const prev = conf(); if (!prev || prev.repo !== c.repo || prev.p !== c.p) { etags = {}; sset(ETAGS, null); sset(SUM, null); PEERP = {}; sset('puente.peerp', null); sset('puente.peers', null); }
     setConf(c); api && api.bind && api.bind(c.p, c.repo); api && api.profiles(pf.data);
     await run('connect');
     return pf.data;
@@ -468,7 +473,7 @@ window.PBSync = {
   disconnect() {
     clearTimeout(timer); setConf(null);
     COURSES.forEach(c => { ['voiceidx', 'voicemeta', 'imgidx', 'imgmeta', 'files', 'allvoice'].forEach(x => sset(`puente.${c}.${x}`, null)); });
-    sset('puente.social', null); sset('puente.cal', null); sset('puente.calq', null); CAL = null;   /* al salir no queda el calendario en el dispositivo */
+    sset('puente.social', null); sset('puente.cal', null); sset('puente.calq', null); sset('puente.peers', null); sset('puente.peerp', null); CAL = null; PEERP = {};   /* al salir no queda el calendario ni lo del otro en el dispositivo */
     /* ni el audio y las fotos descargados */
     const old = idb; idb = null; Promise.resolve(old).then(d => { try { d && d.close(); } catch (e) {} try { indexedDB.deleteDatabase('puentebox'); } catch (e) {} }).catch(() => { try { indexedDB.deleteDatabase('puentebox'); } catch (e) {} });
   }

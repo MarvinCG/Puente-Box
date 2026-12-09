@@ -196,6 +196,27 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - botones «Cerrar» repetidos en las hojas de la racha, de «¿Salir de la lección?» y de «Salir»;
   - guardar una edición con el texto vacío, o con un doble toque, ya no hace cosas raras.
 
+**Juntos al día y pantallas que se actualizan solas (diciembre, reporte de Aarón)**:
+- **Juntos, el duelo y el panel «Estudiante» del tutor** se actualizan solos al terminar cada sincronización.
+  - Antes los datos del otro llegaban, pero la pantalla no se volvía a pintar: salía «todavía sin datos» y Karolina con 0 XP hasta tocar otra pestaña.
+- **Lo último que se sabe del otro queda guardado en el dispositivo:** su resumen y, para el tutor, el progreso del estudiante.
+  - Al abrir la app se ve enseguida, aunque la red tarde.
+  - Se borra al salir y al cambiar de perfil o de repo.
+- **La racha y la meta de arriba** también se actualizan solas con lo practicado en otro dispositivo.
+- **«Sincronizar ahora»** con otra sincronización ya en curso espera una vuelta nueva. Antes podía decir «Sincronizado ✓» con lo que la otra había leído antes del toque.
+- **Sin repintados de fondo innecesarios:**
+  - el calendario repintaba la pantalla entera en cada sincronización (cada 2 minutos), también en medio de una lección: se rehacía la pregunta y se perdía el foco;
+  - ahora lo que llega de fondo no interrumpe una lección ni lo que se está escribiendo, y si no cambió nada la página no se toca.
+- **Pruebas** (`test_f19`):
+  - simula una red lenta (cada lectura tarda) y revisa que la pantalla cambie sin tocar nada;
+  - al abrir la app con la red tardando 2,5 s, lo último de Karolina tiene que verse igual;
+  - toca «Sincronizar ahora» a mitad de otra sincronización;
+  - revisa que una sincronización sin cambios, o un cambio del calendario en medio de una lección, no rehaga la pantalla.
+  - Cada una se comprobó con el error de vuelta: falla con el código anterior.
+- **Prueba de rendimiento** (`test_f2`): mide por separado el pintado (límite de 20 ms con la CPU 4 veces más lenta) y el diseño de la pantalla nueva (40 ms).
+  - Antes, en el ciclo de medición, cada pintado cargaba también el diseño de la pantalla anterior, y Perfil rozaba el límite según la carga de la máquina.
+  - Mediana de 9; si algo pasa del límite se mide otra vez. Comparado con el commit anterior, la app tarda lo mismo.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo

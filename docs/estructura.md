@@ -44,6 +44,12 @@ Las animaciones que deben correr una sola vez usan banderas que se apagan justo 
 - `summary.json` es el resumen que ve la otra persona en Juntos y en los recordatorios. Suma la XP de todos los dispositivos y trae `tz`, para que el otro calcule «hoy» y la racha en el día de esa persona (`Social.peerState`).
 - `PBSync.state.dirty` marca la hora del último cambio sin subir: ⟳ muestra un punto y Perfil lo dice. Se sube también al volver la conexión (`online`) y al volver a la app desde la caché de página (`pageshow`).
 - Tras un 409 espera un poco (`backoff`) antes de releer, porque GitHub a veces devuelve la versión anterior justo después de escribir.
+- **La pantalla al día:** lo que llega de fondo (progreso de otro dispositivo, archivos del curso, calendario, resumen del otro, índices de voz y fotos) llama a `bgCourse()`.
+  - Repinta a los 80 ms con `render(true)`, salvo en medio de una lección o con el foco en un campo de texto.
+  - `render(true)` no toca la página si las cuatro partes salen iguales que la última vez.
+  - Cada aviso (`set`, `peers`, `cal`) solo llega si algo cambió de verdad.
+- **Lo del otro, guardado:** `puente.peers` (su resumen, para Juntos y el duelo) y `puente.peerp` (el progreso del estudiante, para el panel del tutor) se ven al abrir sin esperar a la red. Se borran al salir y al cambiar de perfil o de repo.
+- **Una sincronización a la vez:** si se pide otra mientras hay una en curso, al terminar se hace una vuelta más, y quien la pidió espera esa vuelta. Así «Sincronizar ahora» siempre trae lo más nuevo.
 - **Versión nueva:** al volver a la app, `reg.update()` la busca. Cuando el service worker nuevo toma el control, si `sw.js` trae otra versión que `APPV`:
   - sin nada a medias y recién abierta, se recarga sola;
   - si no, aparece «Actualizar».
@@ -62,7 +68,7 @@ push/<perfil>.json, vapid.json, state.json   recordatorios
 ## Qué guarda cada dispositivo
 - **`localStorage`:**
   - `puente.v1` (progreso, con el token del enlace) y `puente.local` (ajustes del dispositivo: modo, idioma, tema, escribir, navidad);
-  - copias de lectura: perfiles, social, calendario, índices de voz y fotos;
+  - copias de lectura: perfiles, social, calendario, índices de voz y fotos, el resumen del otro (`puente.peers`) y el progreso del estudiante para el panel del tutor (`puente.peerp`);
   - `puente.calq`: cambios del calendario sin subir.
 - **IndexedDB:**
   - `puentebox`: audio y fotos descargados;
@@ -104,6 +110,6 @@ Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela l
   - `test_f14`: toca todos los botones de todas las pantallas y revisa el texto de cada una;
   - `test_f16`: accesibilidad y desbordes;
   - `test_f18`: el «veneno». El contenido base se reemplaza por marcadores, los valores reales llegan solo por las ediciones del tutor, y se recorre todo: si algo se salta las ediciones o muestra lo oculto o eliminado, aparece en pantalla y falla;
-  - `test_f19`: en vivo, tutor y estudiante a la vez; atrapa cachés viejas.
+  - `test_f19`: en vivo, tutor y estudiante a la vez, con red lenta; atrapa cachés viejas, pantallas que no se actualizan solas y repintados que interrumpen.
   - `test_f14` y `test_f18` aceptan `PB_DATA=<clon de puente-box-data>` para recorrer con los datos reales en solo lectura.
 - **Contenido efectivo:** toda pantalla que muestra una frase usa `Learn.item(c, k)`, que es el contenido base más las ediciones del tutor y del estudiante, campo por campo y en orden de fecha. Las listas de lo que se ve usan `hidOf(c, k) === 0`, `liveLines` o `favKeys`. Las cachés se invalidan con `hidStamp(c)` (cantidad y fecha más nueva de lo oculto) y por referencia de la lista de frases del tutor.

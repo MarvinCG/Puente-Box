@@ -142,7 +142,7 @@ async function flush() {
       if (me) d.tz[me] = tz;
     }, 'Calendario: cambios de ' + pname(me), BLANK());
     snap.forEach(e => { if (Q[e.id] && Q[e.id].t <= ((d.ev[e.id] || {}).t || 0)) delete Q[e.id]; });
-    saveQ(); needTz = false; PBSync.setCal(d); X.render();
+    saveQ(); needTz = false; PBSync.setCal(d); (X.bg || X.render)();   /* de fondo: no interrumpe una lección */
   } catch (e) { console.warn('calendario', e); }
   finally { flushing = false; }
 }
