@@ -167,7 +167,7 @@ function html(c) {
      <div class="mt">${chs.length ? chs.map(ch => `<div class="chr"><div class="small">${esc(ch.to === me.p ? t('chFor') : t('chBy', { n: o.name }))}</div><b>${esc(chLabel(ch))}</b><div class="small">${esc(ch.done ? t('chDone', { x: BONUS }) : chOld(ch) ? t('chOld') : t('chOpen'))}</div></div>`).join('') : `<p class="small">${esc(t('chNone'))}</p>`}</div></div>`;
   const rx = soc().reactions.filter(r => r.to === me.p || r.from === me.p).sort((x, y) => y.t - x.t).slice(0, 10);
   const feed = rx.length ? `<div class="card"><h2>💬 ${esc(t('feed'))}</h2>${rx.map(r => `<div class="small">${esc(r.from === me.p ? t('rxMine', { e: r.e }) : t('rxTo', { n: o.name, e: r.e }))} · ${esc(ago(r.t))}</div>`).join('')}</div>` : '';
-  return card + duel + chal + feed;
+  return (window.Gift ? Gift.card() : '') + card + duel + chal + feed;
 }
 const A = {
   sreact: async d => {

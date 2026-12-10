@@ -3,7 +3,7 @@ const VERSION = 'pb-dev';
 /* emojis, íconos y audio generado: caché aparte que sobrevive a las actualizaciones de la app; el build le pone la huella
    de esos archivos, así cambia solo si cambian ellos (y lo descargado sin conexión no se pierde en cada versión) */
 const MEDIA = 'pb-media-dev';
-const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'teach.js', 'social.js', 'push.js', 'games.js', 'calendar.js', 'recorder.js', 'vendor/lame.min.js', 'mp3worker.js', 'fx.js', 'sync.js', 'data-pl.js', 'data-tico.js', 'audio-hd-pl.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CORE = ['./', 'index.html', 'style.css', 'app.js', 'learn.js', 'teach.js', 'social.js', 'gift.js', 'push.js', 'games.js', 'calendar.js', 'recorder.js', 'vendor/lame.min.js', 'mp3worker.js', 'fx.js', 'sync.js', 'data-pl.js', 'data-tico.js', 'audio-hd-pl.js', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 /* «reload»: la versión nueva se guarda con archivos recién bajados, nunca con copias viejas de la caché HTTP del navegador */
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== MEDIA && k !== 'pb-meta').map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -46,8 +46,13 @@ const FX = {
   ach: t => { [N.G6, N.B6, N.D7].forEach((f, i) => tone(t + i * 0.065, f, 0.28, { type: 'sine', vol: 0.11 })); },
   tap: t => { tone(t, 680, 0.05, { type: 'sine', vol: 0.1, f2: 940 }); },
   pop: t => { tone(t, 520, 0.09, { type: 'sine', vol: 0.18, f2: 1040 }); },
-  tick: t => { tone(t, 1480, 0.035, { type: 'sine', vol: 0.09 }); }
+  tick: t => { tone(t, 1480, 0.035, { type: 'sine', vol: 0.09 }); },
+  /* «Noche de paz» / «Cicha noc» (Franz Gruber, 1818): las dos primeras frases, como cajita de música (para el regalo) */
+  noel: t => { const q = 0.2; let x = t;
+    [[784, 3], [880, 1], [784, 2], [659, 6], [784, 3], [880, 1], [784, 2], [659, 6], [1175, 4], [1175, 2], [988, 6], [1047, 4], [1047, 2], [784, 6]].forEach(([f, n]) => {
+      const d = n * q; tone(x, f, Math.max(0.5, d * 1.4), { type: 'sine', vol: 0.15, att: 0.004 }); tone(x, f * 2, Math.max(0.3, d * 0.8), { type: 'sine', vol: 0.035, att: 0.003 }); x += d; }); }
 };
+const LONG = { noel: 10 };   // segundos que dura: el audio no se suspende a la mitad
 /** suena un efecto; delay en segundos. Si está apagado o la app está oculta, no hace nada. */
 function play(name, delay) {
   if (!on || hush || !FX[name] || document.visibilityState === 'hidden') return false;
@@ -56,7 +61,7 @@ function play(name, delay) {
   const c = ac(); if (!c) return false;
   if (c.state !== 'running') c.resume().catch(() => {});
   /* en reposo se suspende: no gasta batería ni retiene el audio del sistema */
-  clearTimeout(idleT); idleT = setTimeout(() => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }, 3000 + (delay || 0) * 1000);
+  clearTimeout(idleT); idleT = setTimeout(() => { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }, 3000 + ((delay || 0) + (LONG[name] || 0)) * 1000);
   try { FX[name](c.currentTime + 0.012 + (delay || 0)); return true; } catch (e) { return false; }
 }
 function vib(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }

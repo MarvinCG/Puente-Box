@@ -228,10 +228,16 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - en singular cuando toca: «Tu racha de 1 día», «1 favorita», «1 frase sin voz» (antes «1 días», «1 favoritas», «1 frases»); en polaco, las favoritas van como «etiqueta: n»;
   - «tu racha está en riesgo» solo si la racha sigue viva (antes podía avisar de una racha que ya se había perdido);
   - una zona horaria rota en un perfil no deja sin avisos a los demás.
+- **«Navidad en dos países»:** en el curso de polaco, la frase tica de cada tradición ahora sale con las correcciones del tutor (antes mostraba el texto original aunque el tutor la hubiera cambiado o eliminado), y el 24 de diciembre las flechas vuelven a moverse. `test_f18` ahora recorre las 14 tradiciones.
 - **Pruebas nuevas:**
   - `test_f20` (caos): cuatro dispositivos hacen cosas al azar con la red fallando, y al final todo coincide;
   - `test_f21`: correcciones campo por campo (cada caso falla con el código anterior);
   - `test_f22`: reloj simulado de tres semanas en diciembre, en el fin de año (2026 tiene semana 53) y en los dos cambios de horario de Polonia. Rachas, protectores, lo que ve el otro y duelos salen bien en todos.
+
+**Regalos programados** (`web/gift.js`):
+- Un mensaje sorpresa de una persona para la otra, que aparece a la hora elegida: pantalla completa con una caja para abrir, música, confeti y la carta en los dos idiomas.
+- El mensaje vive en el repo de datos (`gifts/`), no en el código, y no se descarga antes de la hora. Hasta entonces la app no da ninguna pista, tampoco en el teléfono de quien lo mandó.
+- Después queda una tarjeta en Juntos para verlo otra vez, y quien lo mandó ve cuándo se abrió. Prueba: `test_f23`.
 
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
@@ -240,7 +246,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F22) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F23) y pruebas de Python de la ruta y la importación
 PB_DATA=../../puente-box-data node test_f18.mjs   # el recorrido completo con los datos reales (no escribe nada)
 PB_DATA=../../puente-box-data node test_f14.mjs   # recorre todos los botones con una copia de los datos reales (no escribe nada)
 python3 icon.py   # regenera los íconos

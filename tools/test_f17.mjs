@@ -30,6 +30,8 @@ async function fake(ctx) {
 const code = p => 'PBX1.' + Buffer.from(JSON.stringify({ r: 'me/data', t: 'github_pat_PRUEBA', p })).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const srv = spawn('python3', ['-m', 'http.server', '8792', '--bind', '127.0.0.1', '--directory', join(ROOT, 'web')], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 700));
+if (srv.exitCode !== null) { console.error('✗ El puerto de esta prueba ya está ocupado: quedó corriendo otro servidor (de una prueba que se cortó) y se probaría otra carpeta. Ciérralo y vuelve a intentar.'); process.exit(1); }
+process.on('exit', () => { try { srv.kill(); } catch (e) {} });   /* si la prueba se corta, el servidor no queda ocupando el puerto */
 const launch = {}; if (process.env.PB_CHROME) launch.executablePath = process.env.PB_CHROME;
 const br = await chromium.launch(launch);
 async function device(name, p, opts) {
@@ -52,7 +54,7 @@ const A = await device('A', 'aaron');
 await A.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; Learn.LV.tab = 'path'; __pb.render(); });
 
 /* ---- 1. sonidos */
-ok(await A.pg.evaluate(() => !!window.SFX && SFX.on && SFX.names.join(',') === 'ok,bad,done,streak,ach,tap,pop,tick'), 'fx.js cargado: 8 sonidos y encendidos por defecto');
+ok(await A.pg.evaluate(() => !!window.SFX && SFX.on && SFX.names.join(',') === 'ok,bad,done,streak,ach,tap,pop,tick,noel'), 'fx.js cargado: 9 sonidos (con «Noche de paz» del regalo) y encendidos por defecto');
 const snd = await A.pg.evaluate(() => {
   SFX.log.length = 0; const c = 'pl', L = Learn.lessons(c).find(l => l.kind === 'learn'); Learn.startLesson(c, L.id); const s = Learn.LV.sess;
   while (s.steps[s.i].type === 'intro') Learn.A.lnext();

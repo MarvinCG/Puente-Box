@@ -274,7 +274,9 @@ function render(bg) {
     const o = curOpt(), where = !o ? L.mode !== 'cal' : o.r === 'learn' ? window.Learn && Learn.LV.tab === 'path' : window.Teach && Teach.TV.tab === 'add';
     const b = where ? Push.banner() : ''; if (b) h = h.replace(/^(<main[^>]*>)/, '$1' + b);
   }
-  const parts = [topHTML(), h, nav, V.sheet ? sheetHTML() : lsheet];
+  /* un regalo que llega (gift.js) va por encima de cualquier hoja */
+  const gs = window.Gift ? Gift.sheet() : '';
+  const parts = [topHTML(), h, nav, gs || (V.sheet ? sheetHTML() : lsheet)];
   /* de fondo (llegó una sincronización) y no cambió nada: la página no se toca. Antes se rehacía entera cada vez: se perdía
      el foco de un botón, la selección de texto y se cortaba el desplazamiento en el teléfono */
   if (bg === true && render.parts && app.querySelector('#s-top') && parts.every((x, i) => x === render.parts[i])) return;
@@ -345,6 +347,7 @@ const A = {
   outyes: async () => { if (window.Push && S.p) { toast('…'); await Push.leave(S.p); }   /* antes de desconectar: que este navegador deje de recibir sus avisos */
     if (window.Teach) Teach.clearOutbox();
     if (window.Cal) Cal.reset();
+    if (window.Gift) Gift.reset();
     if (window.Learn) Learn.reset(); PBSync.disconnect(); store.del('puente.v1'); store.del('puente.profiles'); store.del('puente.local'); S = norm(null); L = { mode: null, uiL: {} }; PROF = null; PEERS = {}; V.sheet = null; V.tab = 'course'; render(); },
   wgo: async () => {
     const code = PBSync.readCode(($('#wcode') || {}).value);
@@ -379,7 +382,7 @@ const A = {
    de historial «de reserva»; al tocar atrás se consume, la app retrocede un paso y, si sigue sin estar en el inicio,
    pone otra. En el inicio no hay reserva, así que atrás sale de la app como siempre. */
 let backArmed = false, skipPop = false;
-const atRoot = () => !V.sheet && !L.mode && (!V.tab || V.tab === 'course');
+const atRoot = () => !V.sheet && !(window.Gift && Gift.isOpen()) && !L.mode && (!V.tab || V.tab === 'course');
 function syncBack() {
   try {
     if (!atRoot() && !backArmed) { history.pushState({ pb: 1 }, ''); backArmed = true; }
@@ -388,6 +391,7 @@ function syncBack() {
 }
 window.addEventListener('popstate', () => { if (skipPop) { skipPop = false; return; } backArmed = false; if (!back()) syncBack(); });
 function back() {
+  if (window.Gift && Gift.isOpen()) { Gift.close(); return true; }
   if (V.sheet) { V.sheet = null; render(); return true; }
   if (L.mode === 'cal' && window.Cal) { if (Cal.back()) return true; L.mode = null; saveL(); render(); return true; }
   if (window.Teach && curOpt() && curOpt().r === 'teach') {
@@ -439,7 +443,7 @@ function boot() {
   app.addEventListener('click', ev => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
     if (a.id === 'ov' && ev.target.closest('[data-stop]')) return;
-    const f = A[a.dataset.a] || (window.Cal && Cal.A[a.dataset.a]) || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
+    const f = A[a.dataset.a] || (window.Cal && Cal.A[a.dataset.a]) || (window.Learn && Learn.A[a.dataset.a]) || (window.Teach && Teach.A[a.dataset.a]) || (window.Social && Social.A[a.dataset.a]) || (window.Gift && Gift.A[a.dataset.a]) || (window.Games && Games.A[a.dataset.a]) || (window.Push && Push.A[a.dataset.a]);
     if (f) { if (a.tagName !== 'LABEL') ev.preventDefault(); let r; try { r = f(a.dataset, a); } catch (e) { console.warn(e); toast(actMsg(e.message)); }
       if (r && typeof r.catch === 'function') r.catch(e => { console.warn(e); toast(actMsg(e && e.message)); render(); }); }   /* ninguna acción falla en silencio */
   });
@@ -454,12 +458,13 @@ function boot() {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && PBSync.conf() && touchDev()) PBSync.soon(); });
   const ctx = { err: actMsg,
     S: () => S, save: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, saveQuiet: () => { saveS(); PBSync.dirty(); PBSync.soon(); }, syncNow: () => PBSync.run('lesson'),
-    lang, render, bg: () => bgCourse(), toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
+    lang, render, bg: () => bgCourse(), idle: () => idleNow(), toast, me, today, dev: deviceName, devName: deviceName, isAdmin,
     langFor: o => { const m = me(), nat = m && m.native === 'pl' ? 'pl' : 'es'; if (o.r === 'learn') { const u = L.uiL[o.c]; return u === TARGET[o.c] ? u : nat; } return nat; }, L: () => L, saveL, profiles: () => PROF, peers: () => PEERS, myLearn: () => myOpts().filter(o => o.r === 'learn'), myOpts
   };
   if (window.Learn) Learn.init(ctx);
   if (window.Teach) Teach.init(ctx);
   if (window.Social) Social.init(ctx);
+  if (window.Gift) Gift.init(ctx);
   if (window.Games) Games.init(ctx);
   if (window.Push) { Push.init(ctx); if (S.p) Push.stamp(S.p); }
   if (window.Cal) { Cal.init(ctx); if (L.mode === 'cal') Cal.open(); }
@@ -475,13 +480,14 @@ function boot() {
     peers: p => { const n = p || {}; if (JSON.stringify(n) === JSON.stringify(PEERS)) return; PEERS = n; store.set('puente.peers', n); bgCourse(); },
     extra: () => (window.Learn ? Learn.extra() : {}),
     course: () => bgCourse(),
-    after: () => { if (window.Social) Social.tick(); if (window.Cal) Cal.tick(); },
+    after: () => { if (window.Social) Social.tick(); if (window.Cal) Cal.tick(); if (window.Gift) Gift.tick(true); },
     cal: () => bgCourse(),   /* como lo demás que llega de fondo: no interrumpe una lección ni lo que se está escribiendo */
     media: () => bgCourse(),
     /* el progreso local es de un solo perfil y un solo repo: si este navegador se conecta con otro, empieza de cero */
     bind: (p, repo) => {
       if (S.p === p && S.repo === repo) return;
       if ((S.p || S.repo) && window.Push) Push.leave(S.p);
+      if ((S.p || S.repo) && window.Gift) Gift.reset();
       if ((S.p || S.repo) && window.Cal) Cal.reset();   /* cambios del calendario sin subir eran del perfil anterior */   /* este navegador deja de recibir los avisos del perfil anterior */
       if (S.p || S.repo) { S = norm(null); L = { mode: null, uiL: {} }; saveL(); PROF = null; store.del('puente.profiles'); }
       PEERS = {}; store.del('puente.peers');   /* el resumen del otro era del perfil o repo anterior */
@@ -503,6 +509,7 @@ const APPV = 'pb-dev';
    si no, aparece «✨ Versión nueva · Actualizar». Antes, la app instalada en el iPad podía seguir días con el código viejo. */
 let swReg = null, visAt = Date.now(), updReady = false;
 function idleNow() {
+  if (window.Gift && Gift.isOpen()) return false;
   if (window.Learn && (Learn.inSession() || Learn.LV.sheet)) return false;
   if (window.Games && Games.GV && Games.GV.g) return false;
   if (window.PBRec && PBRec.recording()) return false;
