@@ -175,7 +175,7 @@ const A = {
     const item = { id: uid('r'), from: X.me().id, to: o.id, e: d.e, t: Date.now() };
     floatEmoji(d.e); if (window.SFX) SFX.play('pop');   /* respuesta inmediata, antes de que termine de subir */
     try { const r = await PBSync.update('social/reactions.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, `reacción ${d.e}`, { v: 1, items: [] }); PBSync.setSocial('reactions', r.items); X.toast(t('reacted', { e: d.e })); }
-    catch (e) { X.toast(t('nosync')); }
+    catch (e) { X.toast(e.message === 'offline' || e.message === 'nosync' || /fetch|network|Failed/i.test(e.message) ? t('nosync') : X.err(e.message)); }
   },
   schal: async d => {
     const o = other(); if (!o || BUSY.ch) return; const them = X.peers()[o.id] || {}, c = them.course || 'pl';
@@ -185,7 +185,7 @@ const A = {
     BUSY.ch = true;
     const item = { id: uid('c'), from: X.me().id, to: o.id, c, kind: d.k === 'lesson' ? 'lesson' : 'review', target: d.k === 'lesson' ? them.lid : null, label: d.k === 'lesson' ? them.lname + (them.unitName ? ' · ' + them.unitName : '') : '', t: Date.now(), done: null };
     try { const r = await PBSync.update('social/challenges.json', x => { x.items = (x.items || []).concat([item]).slice(-200); }, 'reto', { v: 1, items: [] }); PBSync.setSocial('challenges', r.items); X.toast(t('chSent', { n: o.name })); if (window.SFX) SFX.play('pop'); X.render(); }
-    catch (e) { X.toast(t('nosync')); }
+    catch (e) { X.toast(e.message === 'offline' || e.message === 'nosync' || /fetch|network|Failed/i.test(e.message) ? t('nosync') : X.err(e.message)); }
     finally { BUSY.ch = false; }
   }
 };

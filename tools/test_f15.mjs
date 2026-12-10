@@ -180,14 +180,16 @@ ok(await A.pg.evaluate(async () => { const d = await new Promise(r => { const q 
 
 /* ---- lista de retos limpia */
 {
-  const now = Date.now(), H = 36e5;
+  /* «cumplido hoy» tiene que ser hoy a cualquier hora en que corra la prueba (antes era «hace una hora», y entre las
+     0:00 y la 1:00 eso caía ayer y la prueba fallaba sin que la app estuviera mal) */
+  const now = Date.now(), H = 36e5, d0 = new Date(now); d0.setHours(0, 0, 0, 0); const doneToday = Math.min(now, Math.max(d0.getTime() + 1000, now - H));
   seed('social/challenges.json', { v: 1, items: [
     { id: 'a1', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H, done: null },
     { id: 'a2', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H + 500, done: null },
     { id: 'a3', from: 'karolina', to: 'aaron', kind: 'review', target: null, t: now - 2 * H + 900, done: null },
     { id: 'b1', from: 'aaron', to: 'karolina', kind: 'review', target: null, t: now - 60 * H, done: null },
     { id: 'c1', from: 'karolina', to: 'aaron', kind: 'lesson', target: 'pl:u01:1', t: now - 50 * H, done: { t: now - 40 * H, by: 'aaron' } },
-    { id: 'd1', from: 'aaron', to: 'karolina', kind: 'lesson', target: 'tico:fam:1', t: now - 3 * H, done: { t: now - H, by: 'karolina' } } ] });
+    { id: 'd1', from: 'aaron', to: 'karolina', kind: 'lesson', target: 'tico:fam:1', t: now - 3 * H, done: { t: doneToday, by: 'karolina' } } ] });
   await sync(A); await A.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; Learn.LV.sheet = null; Learn.LV.tab = 'social'; __pb.render(); }); await A.pg.waitForTimeout(200);
   const rows = await A.pg.$$eval('.chr', r => r.map(x => x.textContent.replace(/\s+/g, ' ').trim()));
   ok(rows.length === 2, 'retos: 3 iguales se ven como 1, los vencidos y los cumplidos otro día no aparecen (' + rows.length + ' filas)');

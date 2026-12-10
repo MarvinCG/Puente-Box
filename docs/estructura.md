@@ -106,10 +106,16 @@ Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela l
 - **Importación de contenido:** `import_content.py`, `prep.py` e `import_data.py`.
 - **Voz polaca:** `piper_audio.py`.
 - **Envío de recordatorios:** `push.mjs`.
-- **Pruebas:** `test_f0.mjs` … `test_f19.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`. Las que cubren clases enteras de errores:
+- **Pruebas:** `test_f0.mjs` … `test_f22.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`. Las que cubren clases enteras de errores:
   - `test_f14`: toca todos los botones de todas las pantallas y revisa el texto de cada una;
   - `test_f16`: accesibilidad y desbordes;
   - `test_f18`: el «veneno». El contenido base se reemplaza por marcadores, los valores reales llegan solo por las ediciones del tutor, y se recorre todo: si algo se salta las ediciones o muestra lo oculto o eliminado, aparece en pantalla y falla;
   - `test_f19`: en vivo, tutor y estudiante a la vez, con red lenta; atrapa cachés viejas, pantallas que no se actualizan solas y repintados que interrumpen.
+  - `test_f20`: caos. Cuatro dispositivos (dos por persona) hacen cosas al azar mientras la red falla: sin conexión, errores 500, respuestas que se pierden después de guardar, lecturas viejas justo después de escribir y recargas. Al final todo tiene que coincidir. `FUZZ_SEEDS=1,2,3 FUZZ_OPS=80` cambia las semillas y el largo.
+  - `test_f21`: correcciones campo por campo entre tutor y estudiante y entre dispositivos.
+  - `test_f22`: reloj simulado de tres semanas en cuatro tramos (diciembre, fin de año con la semana 53, cambio a horario de verano y a horario de invierno en Polonia): rachas, protectores, lo que ve el otro y duelos. `F22=<tramo>` corre uno solo.
   - `test_f14` y `test_f18` aceptan `PB_DATA=<clon de puente-box-data>` para recorrer con los datos reales en solo lectura.
-- **Contenido efectivo:** toda pantalla que muestra una frase usa `Learn.item(c, k)`, que es el contenido base más las ediciones del tutor y del estudiante, campo por campo y en orden de fecha. Las listas de lo que se ve usan `hidOf(c, k) === 0`, `liveLines` o `favKeys`. Las cachés se invalidan con `hidStamp(c)` (cantidad y fecha más nueva de lo oculto) y por referencia de la lista de frases del tutor.
+- **Contenido efectivo:** toda pantalla que muestra una frase usa `Learn.item(c, k)`, que es el contenido base más las ediciones del tutor y del estudiante, campo por campo y en orden de fecha.
+  - Cada corrección guarda solo los campos que se cambiaron, cada uno con su hora (`ft`); los registros de antes, sin `ft`, cuentan con la hora del registro (`t`). En cada campo gana la hora más nueva; con empate, la del estudiante. En una frase del tutor, lo que él cambió después en la frase misma (`words.json › ft`) le gana a una corrección más vieja del estudiante.
+  - «Volver al original» borra solo lo de quien lo hace. Su hora queda en `rt` también en las correcciones siguientes, así lo borrado no vuelve desde otro dispositivo que no se había enterado.
+  - Entre los dispositivos de una misma persona, `sync.js › mergeEd` junta las correcciones campo por campo con las mismas reglas; el resultado no depende del orden. Las listas de lo que se ve usan `hidOf(c, k) === 0`, `liveLines` o `favKeys`. Las cachés se invalidan con `hidStamp(c)` (cantidad y fecha más nueva de lo oculto) y por referencia de la lista de frases del tutor.

@@ -12,21 +12,35 @@ import vm from 'node:vm';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MSG = {
   es: {
-    goal: 'Te faltan {n} XP para tu meta de hoy.', streak: 'Tu racha de {n} días está en riesgo: una lección corta la salva.', duel: '{o} te pasó en el duelo de la semana.', start: 'Hoy toca un ratito de {c}.',
-    asks: '{n} preguntas sin responder.', ask1: 'Una pregunta sin responder.', favs: 'Tu estudiante marcó {n} favoritas sin grabar.', novoice: '{n} frases sin voz.', ch: '{o} te retó: {l}', chRev: 'repasa hoy', chLes: 'termina una lección hoy',
+    goal: 'Te faltan {n} XP para tu meta de hoy.', streak: 'Tu racha de {n} días está en riesgo: una lección corta la salva.', streak_1: 'Tu racha de 1 día está en riesgo: una lección corta la salva.', duel: '{o} te pasó en el duelo de la semana.', start: 'Hoy toca un ratito de {c}.',
+    asks: '{n} preguntas sin responder.', ask1: 'Una pregunta sin responder.', favs: 'Tu estudiante marcó {n} favoritas sin grabar.', favs_1: 'Tu estudiante marcó 1 favorita sin grabar.', novoice: '{n} frases sin voz.', novoice_1: '1 frase sin voz.', ch: '{o} te retó: {l}', chRev: 'repasa hoy', chLes: 'termina una lección hoy',
     c_pl: 'polaco', c_tico: 'español tico'
   },
   pl: {
-    goal: 'Do dzisiejszego celu brakuje ci {n} XP.', streak: 'Twoja seria {n} dni jest zagrożona: krótka lekcja ją uratuje.', duel: '{o} wyprzedza cię w pojedynku tygodnia.', start: 'Dziś chwila na {c}.',
-    asks: 'Pytania bez odpowiedzi: {n}.', ask1: 'Jedno pytanie bez odpowiedzi.', favs: 'Twój uczeń zaznaczył {n} ulubionych bez nagrania.', novoice: 'Zwroty bez nagrania: {n}.', ch: '{o} rzuca ci wyzwanie: {l}', chRev: 'powtórz dziś', chLes: 'skończ dziś lekcję',
+    goal: 'Do dzisiejszego celu brakuje ci {n} XP.', streak: 'Twoja seria {n} dni jest zagrożona: krótka lekcja ją uratuje.', streak_1: 'Twoja seria jest zagrożona: krótka lekcja ją uratuje.', duel: '{o} wyprzedza cię w pojedynku tygodnia.', start: 'Dziś chwila na {c}.',
+    asks: 'Pytania bez odpowiedzi: {n}.', ask1: 'Jedno pytanie bez odpowiedzi.', favs: 'Ulubione zwroty ucznia bez nagrania: {n}.', novoice: 'Zwroty bez nagrania: {n}.', ch: '{o} rzuca ci wyzwanie: {l}', chRev: 'powtórz dziś', chLes: 'skończ dziś lekcję',
     c_pl: 'polski', c_tico: 'hiszpański z Kostaryki'
   }
 };
 const fmt = (s, p) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] != null ? p[k] : '');
+/* singular: «1 día», «1 favorita», «1 frase». Antes decía «Tu racha de 1 días» y «marcó 1 favoritas»; en polaco las listas
+   van como «etiqueta: n», que no depende del número */
+const say = (M, k, p) => fmt(p && p.n === 1 && M[k + '_1'] ? M[k + '_1'] : M[k], p || {});
+/** la racha de hoy según su resumen, como la ve el otro en la app (Social.peerState): el resumen se escribe al abrir la
+    app, así que si después faltó días y no le alcanzan los protectores, ya se perdió. Antes se avisaba «tu racha de N días
+    está en riesgo» con una racha que ya no existía. */
+export function liveStreak(sum, day) {
+  const n = (sum && sum.streak) || 0; if (!n || sum.day == null) return n;
+  if (sum.today && sum.day >= day) return n;
+  const last = sum.today ? sum.day : sum.day - 1, missed = day - 1 - last;
+  return missed > (sum.frz || 0) ? 0 : n;
+}
 
 /* hora, día de la semana (0 = lunes) y fecha local de una zona horaria IANA */
 export function localNow(tz, now) {
-  const f = new Intl.DateTimeFormat('en-GB', { timeZone: tz || 'UTC', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', weekday: 'short' });
+  /* una zona que no existe (dato viejo o roto) no puede tumbar los avisos de todos: se usa UTC */
+  const opts = tz => ({ timeZone: tz || 'UTC', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', weekday: 'short' });
+  let f; try { f = new Intl.DateTimeFormat('en-GB', opts(tz)); } catch (e) { f = new Intl.DateTimeFormat('en-GB', opts('UTC')); }
   const p = Object.fromEntries(f.formatToParts(new Date(now)).map(x => [x.type, x.value]));
   const wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday);
   const date = `${p.year}-${p.month}-${p.day}`, day = Math.round(Date.UTC(+p.year, +p.month - 1, +p.day) / 864e5);
@@ -56,10 +70,10 @@ export function plan(d, now) {
       const lang = (cfg.lang && cfg.lang[mode]) || P[p].native || 'es', M = MSG[lang] || MSG.es;
       let body = null;
       if (r.r === 'learn') {
-        const prog = d.progress[p], sum = d.summary[p] || {}, goal = Number((prog && prog.cfg && prog.cfg.goal) || 20), xp = dayXP(prog, L.day), streak = sum.streak || 0;
+        const prog = d.progress[p], sum = d.summary[p] || {}, goal = Number((prog && prog.cfg && prog.cfg.goal) || 20), xp = dayXP(prog, L.day), streak = liveStreak(sum, sum.tz ? localNow(sum.tz, now).day : L.day);
         const os = other && d.summary[other];
         if (xp >= goal) continue;   // ya cumplió la meta: no hace falta avisar
-        if (streak > 0 && xp === 0) body = fmt(M.streak, { n: streak });
+        if (streak > 0 && xp === 0) body = say(M, 'streak', { n: streak });
         else if (os && sum.wk && os.wk === sum.wk && (os.met || []).filter(Boolean).length > (sum.met || []).filter(Boolean).length) body = fmt(M.duel, { o: oname });
         else if (xp > 0) body = fmt(M.goal, { n: goal - xp });
         else body = fmt(M.start, { c: M['c_' + r.c] });
@@ -71,8 +85,8 @@ export function plan(d, now) {
         const keys = base ? Object.keys(base.items) : []; (d.words[r.c] || []).forEach((w, i) => { if (!w.del) keys.push('t' + i); });
         const nov = keys.filter(k => !voice[k]).length;
         if (asks) body = asks === 1 ? M.ask1 : fmt(M.asks, { n: asks });
-        else if (favs) body = fmt(M.favs, { n: favs });
-        else if (nov) body = fmt(M.novoice, { n: nov });
+        else if (favs) body = say(M, 'favs', { n: favs });
+        else if (nov) body = say(M, 'novoice', { n: nov });
       }
       if (body) out.push({ p, tag: mode, title: 'Puente Box', body, url: `./#${mode}`, mark: ['sent', p, mode, L.date] });
     }

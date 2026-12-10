@@ -217,6 +217,22 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - Antes, en el ciclo de medición, cada pintado cargaba también el diseño de la pantalla anterior, y Perfil rozaba el límite según la carga de la máquina.
   - Mediana de 9; si algo pasa del límite se mide otra vez. Comparado con el commit anterior, la app tarda lo mismo.
 
+**Segunda pasada de errores (diciembre): correcciones, avisos de error, recordatorios y fechas difíciles**:
+- **Correcciones del tutor y de la estudiante, campo por campo:**
+  - cada corrección guarda solo los campos que se cambiaron, cada uno con su hora;
+  - antes copiaba todos los campos con la hora nueva: si el tutor cambiaba solo la nota, su traducción vieja tapaba la que la estudiante había corregido después, y desde un dispositivo sin la última sincronización se borraba lo que el otro dispositivo había cambiado;
+  - entre los dispositivos de una persona se juntan campo por campo, y «volver al original» se respeta aunque después se corrija otro campo;
+  - guardar sin cambiar nada ya no crea ni borra una corrección, y «Aceptar» del tutor copia solo lo que la estudiante corrigió.
+- **Cuando guardar algo directo falla** (frase o edición del tutor, ocultar, responder, reacción o reto), el aviso dice que no se guardó y que hay que intentarlo de nuevo. Antes mostraba el texto de la sincronización («se reintenta solo»), y no era cierto.
+- **Recordatorios:**
+  - en singular cuando toca: «Tu racha de 1 día», «1 favorita», «1 frase sin voz» (antes «1 días», «1 favoritas», «1 frases»); en polaco, las favoritas van como «etiqueta: n»;
+  - «tu racha está en riesgo» solo si la racha sigue viva (antes podía avisar de una racha que ya se había perdido);
+  - una zona horaria rota en un perfil no deja sin avisos a los demás.
+- **Pruebas nuevas:**
+  - `test_f20` (caos): cuatro dispositivos hacen cosas al azar con la red fallando, y al final todo coincide;
+  - `test_f21`: correcciones campo por campo (cada caso falla con el código anterior);
+  - `test_f22`: reloj simulado de tres semanas en diciembre, en el fin de año (2026 tiene semana 53) y en los dos cambios de horario de Polonia. Rachas, protectores, lo que ve el otro y duelos salen bien en todos.
+
 Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 
 ## Desarrollo
@@ -224,7 +240,7 @@ Cómo está hecho todo: [`docs/estructura.md`](docs/estructura.md).
 ```
 cd tools
 npm install
-npm test          # Playwright con GitHub simulado (F0 a F19) y pruebas de Python de la ruta y la importación
+npm test          # Playwright con GitHub simulado (F0 a F22) y pruebas de Python de la ruta y la importación
 PB_DATA=../../puente-box-data node test_f18.mjs   # el recorrido completo con los datos reales (no escribe nada)
 PB_DATA=../../puente-box-data node test_f14.mjs   # recorre todos los botones con una copia de los datos reales (no escribe nada)
 python3 icon.py   # regenera los íconos

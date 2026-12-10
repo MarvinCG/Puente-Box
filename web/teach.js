@@ -322,20 +322,26 @@ const A = {
   tedcancel: () => { TV.sheet.mode = null; X.render(); },
   tedsave: async () => {
     if (TV.busy || !TV.sheet) return;   /* un doble toque no guarda dos veces; si la hoja se cerró mientras subía, no se cae */
-    const c = TV.c, k = TV.sheet.k, base = LC(c).items[k], fs = c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'ej', 'n'], v = {};
+    const c = TV.c, k = TV.sheet.k, base = LC(c).items[k], it = window.Learn.item(c, k) || base, fs = c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'ej', 'n'], v = {}, ch = {};
     fs.forEach(f => { v[f] = (($('#te_' + f) || {}).value || '').trim(); });
     if (!v.tx) { X.toast(t('edEmpty')); const i = $('#te_tx'); if (i) i.focus(); return; }
+    /* solo lo que cambió respecto a lo que se veía, con su hora: antes se guardaba una copia de todos los campos. Desde un
+       dispositivo sin la última sincronización eso borraba lo que el tutor había cambiado en el otro, y volvía a fechar
+       campos viejos que tapaban la corrección más nueva de la estudiante */
+    fs.forEach(f => { if (v[f] !== (it[f] || '')) ch[f] = v[f]; });
+    if (!Object.keys(ch).length) { TV.sheet.mode = null; X.render(); return; }
     TV.busy = true;
     try {
-      if (base.tch) { const i = Number(k.slice(1)); const d = await PBSync.update(`courses/${c}/words.json`, x => { Object.assign(x.words[i], v, { at: Date.now() }); }, `frase del tutor: ${v.tx}`, { v: 1, words: [] }); PBSync.setFile(c, 'words', d.words); }
-      else { const e = Object.assign({}, nowBy()); fs.forEach(f => { if (v[f] !== (base[f] || '')) e[f] = v[f]; }); await editTutor(c, k, x => { x.ed[k] = Object.keys(e).length > 2 ? e : Object.assign({ reset: true }, nowBy()); }, `tutor: editar ${k}`); }
+      const now = Date.now();
+      if (base.tch) { const i = Number(k.slice(1)); const d = await PBSync.update(`courses/${c}/words.json`, x => { const w = x.words[i]; if (!w) return; Object.assign(w, ch, { at: now }); w.ft = Object.assign({}, w.ft || {}); for (const f in ch) w.ft[f] = now; }, `frase del tutor: ${v.tx}`, { v: 1, words: [] }); PBSync.setFile(c, 'words', d.words); }
+      else await editTutor(c, k, x => { x.ed[k] = window.Learn.withFields(c, x.ed[k], ch, now, X.me().id); }, `tutor: editar ${k}`);
       if (TV.sheet) TV.sheet.mode = null; X.toast(t('edOk'));
     } catch (er) { X.toast(X.err(er.message)); } finally { TV.busy = false; }
     X.render();
   },
-  taccept: async () => { const c = TV.c, k = TV.sheet.k, sed = sprog(c).ed[k]; if (!sed) return; const e = Object.assign({}, nowBy()); ['tx', 'es', 'neu', 'pl', 'n'].forEach(f => { if (sed[f] != null) e[f] = sed[f]; });
-    if (c === 'pl' && sed.pl != null && sed.tx == null) { e.tx = sed.pl; delete e.pl; }
-    await editTutor(c, k, x => { x.ed[k] = e; }, `tutor: aceptar el cambio de ${k}`); X.toast(t('edOk')); X.render(); },
+  taccept: async () => { const c = TV.c, k = TV.sheet.k, sed = sprog(c).ed[k], ch = window.Learn.edPart(c, sed); if (!ch) return;
+    /* los campos de su corrección pasan al registro del tutor con la hora de ahora; lo demás del tutor se queda */
+    await editTutor(c, k, x => { x.ed[k] = window.Learn.withFields(c, x.ed[k], ch, Date.now(), X.me().id); }, `tutor: aceptar el cambio de ${k}`); X.toast(t('edOk')); X.render(); },
   thide: async () => { const c = TV.c, k = TV.sheet.k, h = tutorHid(c, k); await editTutor(c, k, x => { x.hid[k] = Object.assign({ h: !h }, nowBy()); }, `tutor: ${h ? 'mostrar' : 'ocultar'} ${k}`); X.toast(t(h ? 'unhidOk' : 'hidOk', { s: sname(c) })); TV.sheet = null; X.render(); },
   tdel: async () => { const s = TV.sheet; if (!s.del) { s.del = true; X.render(); return; } const c = TV.c, k = s.k, base = LC(c).items[k];
     if (base.tch) { const i = Number(k.slice(1)); const d = await PBSync.update(`courses/${c}/words.json`, x => { if (x.words[i]) x.words[i].del = true; }, `frase del tutor: eliminar ${k}`, { v: 1, words: [] }); PBSync.setFile(c, 'words', d.words); }

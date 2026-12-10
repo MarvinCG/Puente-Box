@@ -49,8 +49,21 @@ d = base(); d.progress.karolina.logs = { x: { [dayW]: { xp: 8 } } }; ok(plan(d, 
 d = base(); d.summary.aaron = { streak: 0, wk: '2026-W50', met: [true, true] }; d.progress.karolina.logs = { x: { [dayW]: { xp: 3 } } }; ok(plan(d, NOW).find(x => x.p === 'karolina').body === 'Aarón wyprzedza cię w pojedynku tygodnia.', '«X te pasó en el duelo»');
 d = base(); d.push.karolina.pause = true; ok(!plan(d, NOW).some(x => x.p === 'karolina'), 'en pausa no llega nada');
 d = base(); ok(!plan(d, at('2026-12-12T18:00:00Z')).some(x => x.p === 'karolina'), 'solo los días elegidos (sábado no)');
-d = base(); d.asks.tico = []; const tv = plan(d, NOW).find(x => x.tag === 'teach:tico'); ok(tv && tv.body === 'Tu estudiante marcó 1 favoritas sin grabar.', 'tutor: «tu estudiante marcó N favoritas sin grabar» antes que «sin voz»');
+d = base(); d.asks.tico = []; const tv = plan(d, NOW).find(x => x.tag === 'teach:tico'); ok(tv && tv.body === 'Tu estudiante marcó 1 favorita sin grabar.', 'tutor: «tu estudiante marcó 1 favorita sin grabar» (en singular) antes que «sin voz»');
 d = base(); d.asks.tico = []; d.progress.karolina.courses.tico.fav = {}; ok(plan(d, NOW).find(x => x.tag === 'teach:tico').body === '3 frases sin voz.', 'tutor: «N frases sin voz» (incluye las frases del tutor)');
+/* singular y plural en los avisos (antes: «Tu racha de 1 días», «marcó 1 favoritas», «1 frases sin voz») */
+d = base(); d.asks.tico = []; d.progress.karolina.courses.tico.fav = {}; d.courses.tico.items = { e0: {} }; d.words.tico = []; ok(plan(d, NOW).find(x => x.tag === 'teach:tico').body === '1 frase sin voz.', 'tutor: «1 frase sin voz» en singular');
+d = base(); d.summary.aaron = { streak: 1, wk: '2026-W50', met: [true] }; ok(plan(d, NOW).find(x => x.p === 'aaron' && x.tag === 'learn:pl').body === 'Tu racha de 1 día está en riesgo: una lección corta la salva.', '«tu racha de 1 día» en singular');
+d = base(); d.summary.karolina.streak = 1; ok(plan(d, NOW).find(x => x.p === 'karolina' && x.tag === 'learn:tico').body === 'Twoja seria jest zagrożona: krótka lekcja ją uratuje.', 'polaco: con 1 día, sin número');
+d = base(); d.push.karolina.times['teach:pl'] = { on: true, h: 19, days: [0] }; d.progress.aaron.courses.pl.fav = { w001: { f: true }, w002: { f: true } }; d.voice.pl = {};
+ok(plan(d, NOW).find(x => x.p === 'karolina' && x.tag === 'teach:pl').body === 'Ulubione zwroty ucznia bez nagrania: 2.', 'polaco: favoritas sin grabar como «etiqueta: n» (antes «zaznaczył 2 ulubionych», mal en polaco)');
+/* racha en riesgo solo si todavía existe: el resumen es de cuando abrió la app por última vez */
+const dK = localNow('Europe/Warsaw', NOW).day;
+d = base(); d.summary.karolina = { streak: 5, day: dK - 3, today: true, frz: 0, tz: 'Europe/Warsaw', wk: '2026-W50', met: [false] };
+ok(!/zagrożona/.test(plan(d, NOW).find(x => x.p === 'karolina' && x.tag === 'learn:tico').body), 'una racha que ya se perdió (faltó dos días sin protector) no se avisa como «en riesgo»');
+d.summary.karolina.frz = 2; ok(/seria 5 dni jest zagrożona/.test(plan(d, NOW).find(x => x.p === 'karolina' && x.tag === 'learn:tico').body), 'con protectores que la cubren, sí sigue en riesgo');
+d = base(); d.summary.karolina = { streak: 5, day: dK - 1, today: true, tz: 'Europe/Warsaw', wk: '2026-W50', met: [false] }; ok(/seria 5 dni/.test(plan(d, NOW).find(x => x.p === 'karolina' && x.tag === 'learn:tico').body), 'practicó ayer: la racha está en riesgo hoy');
+d = base(); d.push.karolina.tz = 'Mal/Zona'; let okTz = true; try { plan(d, NOW); } catch (e) { okTz = false; } ok(okTz && plan(d, NOW).some(x => x.p === 'aaron'), 'una zona horaria rota en un perfil no tumba los avisos de los demás');
 d = base(); d.challenges = [{ id: 'c1', from: 'karolina', to: 'aaron', c: 'pl', kind: 'review', t: NOW - 6e5 }];
 let ch = plan(d, at('2026-12-07T15:10:00Z')).filter(x => x.tag === 'ch-c1');
 ok(ch.length === 1 && ch[0].body === 'Karolina te retó: repasa hoy', 'los retos se avisan en cuanto se ven, fuera de la hora elegida');

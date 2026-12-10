@@ -1,6 +1,12 @@
 # Revisión de rendimiento (F7)
 
-Medido con `tools/test_f7.mjs` (Playwright, Chrome sin interfaz, **CPU 4 veces más lenta** con [`Emulation.setCPUThrottlingRate`](https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#method-setCPUThrottlingRate)), mediana de 5 medidas. Objetivo del doc: **menos de 20 ms** por pestaña. Las cifras exactas de la última corrida quedan en `docs/rendimiento.json`.
+Medido con `tools/test_f7.mjs` (Playwright, Chrome sin interfaz, **CPU 4 veces más lenta** con [`Emulation.setCPUThrottlingRate`](https://chromedevtools.github.io/devtools-protocol/tot/Emulation/#method-setCPUThrottlingRate)). Objetivo del doc: **menos de 20 ms** por pestaña.
+
+Cómo se mide (diciembre 2026): mediana de 9, por separado
+- el **pintado** (armar la pantalla y ponerla en la página), con el diseño de la anterior ya calculado, como pasa al tocar algo: menos de 20 ms;
+- el **diseño** de la pantalla nueva (lo que hace el navegador antes de mostrarla): menos de 40 ms.
+
+Antes se medía en un ciclo seguido y cada pintado cargaba también el diseño de la pantalla anterior: el número subía y bajaba con la carga de la máquina de pruebas (Perfil rozaba los 20 ms). Si algo pasa del límite, se mide otra vez y queda lo mejor de las dos: una pausa de la máquina no es un error de la app, pero algo que de verdad se volvió lento falla las dos veces. Las cifras quedan en `rendimiento.json` (`ms` y `diseno_ms`). Las cifras exactas de la última corrida quedan en `docs/rendimiento.json`.
 
 ## Tiempos (ms, CPU x4)
 

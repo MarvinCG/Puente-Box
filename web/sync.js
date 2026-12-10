@@ -145,6 +145,23 @@ const tOf = x => (x && x.t) || 0;
 function mergeDay(x, y) { if (!x) return y; if (!y) return x; const o = Object.assign({}, x); for (const k in y) o[k] = Math.max(o[k] || 0, y[k] || 0); return o; }
 function mergeLog(a, b) { const o = Object.assign({}, a || {}); for (const d in (b || {})) o[d] = mergeDay(o[d], b[d]); return o; }
 function lastWins(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) if (!o[k] || tOf(b[k]) > tOf(o[k])) o[k] = b[k]; return o; }
+/* correcciones del estudiante entre sus dispositivos: campo por campo, gana la hora más nueva de cada campo (ft; los
+   datos de antes usan la hora del registro). «Volver al original» (reset) borra lo anterior a él. Antes ganaba el
+   registro más nuevo entero: lo corregido en el teléfono se perdía si después, sin sincronizar, se corregía otro campo
+   en la PC. El resultado no depende del orden (los dos dispositivos llegan a lo mismo). */
+const EDK = ['tx', 'es', 'neu', 'pl', 'n', 'ej', 'ne'];
+const fT = (e, f) => (e && e.ft && e.ft[f]) || tOf(e);
+const rT = e => (e ? Math.max(e.reset ? tOf(e) : 0, e.rt || 0) : 0);   /* último «volver al original» (también el guardado en rt) */
+function edRec(x, y) {
+  if (!x) return y; if (!y || same(x, y)) return x;
+  const later = tOf(y) > tOf(x) || (tOf(y) === tOf(x) && JSON.stringify(y) > JSON.stringify(x)) ? y : x;
+  const rt = Math.max(rT(x), rT(y)), o = {}, ft = {};
+  EDK.forEach(f => { [x, y].forEach(e => { if (e.reset || e[f] == null) return; const t = fT(e, f); if (t <= rt) return;
+    if (!(f in ft) || t > ft[f] || (t === ft[f] && JSON.stringify(e[f]) > JSON.stringify(o[f]))) { o[f] = e[f]; ft[f] = t; } }); });
+  if (!Object.keys(ft).length) return rt ? { reset: true, t: rt, by: later.by } : later;
+  return Object.assign(o, { ft, t: Math.max(tOf(x), tOf(y)), by: later.by }, rt ? { rt } : {});
+}
+function mergeEd(a, b) { const o = Object.assign({}, a || {}); for (const k in (b || {})) o[k] = edRec(o[k], b[k]); return o; }
 const blankCourse = () => ({ cards: {}, fav: {}, hid: {}, ed: {}, les: {} });
 /* campos que esta versión no maneja (por ejemplo «imp», lo importado de Polski Box y Tico Box): se conservan tal cual */
 const KNOWN = ['v', 'p', 'courses', 'logs', 'devs', 'cfg', 'cfgT', 'resetAt', 'frz', 'ach', 'bonus', 'gb'], CKNOWN = ['cards', 'fav', 'hid', 'ed', 'les'];
@@ -166,7 +183,7 @@ function merge(local, remote) {
   for (const k in rcs) {
     const a = S.courses[k] = Object.assign(blankCourse(), S.courses[k]), b = rcs[k] || {};
     for (const id in (b.cards || {})) { const x = a.cards[id], y = b.cards[id]; if (tOf(y) < ra) continue; if (!x || tOf(y) > tOf(x)) a.cards[id] = y; }
-    a.fav = lastWins(a.fav, b.fav); a.hid = lastWins(a.hid, b.hid); a.ed = lastWins(a.ed, b.ed); a.les = lastWins(a.les, b.les);
+    a.fav = lastWins(a.fav, b.fav); a.hid = lastWins(a.hid, b.hid); a.ed = mergeEd(a.ed, b.ed); a.les = lastWins(a.les, b.les);
     for (const f in b) if (CKNOWN.indexOf(f) < 0) a[f] = b[f];
   }
   S.xtra = {}; for (const f in remote) if (KNOWN.indexOf(f) < 0) S.xtra[f] = remote[f];

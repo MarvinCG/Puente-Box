@@ -93,7 +93,8 @@ function xmCount() {
   const days = to => Math.round((to - d0) / 864e5), eve = days(new Date(y, 11, 24)), ny = days(new Date(y + 1, 0, 1));
   return eve > 1 ? t('xmLeft', { n: eve }) : eve === 1 ? t('xmLeft1') : eve === 0 ? t('xmEve') : eve >= -2 ? t('xmDay') : ny > 0 ? t('xmNY', { n: ny }) : ny === 0 ? t('xmNY0') : t('xmKings');
 }
-function xmIdx() { const n = new Date(); if (n.getMonth() === 11 && n.getDate() === 24) return 0; return ((X.today() + (LV.xp || 0)) % XMAS.length + XMAS.length) % XMAS.length; }
+/* la tradición del día; el 24 de diciembre empieza por la de Nochebuena. Las flechas mueven desde ahí (antes, el 24 no se movían) */
+function xmIdx() { const n = new Date(), base = n.getMonth() === 11 && n.getDate() === 24 ? 0 : X.today(); return ((base + (LV.xp || 0)) % XMAS.length + XMAS.length) % XMAS.length; }
 
 /* ------------------------------------------------------------ estado de la vista */
 const LV = { c: null, tab: 'path', sheet: null, sess: null, q: '', wn: 40, wf: 'all', fq: '', xp: 0, dl: false };
@@ -111,7 +112,7 @@ function C(c) {
   if (!w.length) { const v = Object.assign({}, base, { units: base.units.map(withGame) }); CMEMO[c] = Object.assign({ v }, key); return v; }
   const items = Object.assign({}, base.items), keys = [];
   w.forEach((x, i) => { if (x.del || !x.tx) return; const k = 't' + i; keys.push(k);
-    items[k] = { k, u: 'tutor', t: 'w', tx: x.tx, es: x.es || '', neu: x.neu || '', pl: x.pl || '', r: x.r || (c === 'pl' ? '' : 'N'), n: x.n || '', ej: x.ej || '', p: x.p || '', tch: 1 }; });
+    items[k] = { k, u: 'tutor', t: 'w', tx: x.tx, es: x.es || '', neu: x.neu || '', pl: x.pl || '', r: x.r || (c === 'pl' ? '' : 'N'), n: x.n || '', ej: x.ej || '', p: x.p || '', tch: 1, ft: x.ft || null }; });
   const ls = []; for (let i = 0, n = 1; i < keys.length; i += 6, n++) ls.push({ id: `${c}:tutor:${n}`, kind: 'learn', n, items: keys.slice(i, i + 6) });
   const levels = []; for (let i = 0; i < ls.length; i += 2) levels.push({ n: levels.length + 1, lessons: ls.slice(i, i + 2) });
   if (keys.length) levels.push({ n: levels.length + 1, review: 1, lessons: [{ id: `${c}:tutor:rev`, kind: 'review', items: keys }] });
@@ -134,6 +135,20 @@ const tutorFiles = c => (window.PBSync && PBSync.files(c)) || { edits: null, ask
    Antes ganaba un objeto entero: si el estudiante cambiaba solo el texto, se perdían la traducción o el ejemplo que había
    corregido el tutor, y el ejemplo (ej) editado por el tutor nunca se aplicaba. La nota y el ejemplo se pueden vaciar. */
 const EDF = ['tx', 'es', 'neu', 'pl', 'n', 'ej'], CLEARABLE = { n: 1, ej: 1 };
+/* hora de cada campo: una corrección guarda solo los campos que se cambiaron, cada uno con su hora (ft). Antes guardaba
+   una copia de todos los campos con la hora del último cambio: si el tutor cambiaba solo la nota, volvía a fechar su
+   traducción vieja y tapaba la que la estudiante había corregido después (y al revés). Los datos de antes no tienen ft:
+   cuentan con la hora del registro. */
+const fieldT = (e, f) => (e && e.ft && e.ft[f]) || tOf(e);
+/* hora del último «volver al original» de esa persona (rt). Se guarda también en las correcciones que vienen después:
+   si no, al corregir otro campo en un dispositivo, lo que se había borrado volvía desde otro que no se había enterado */
+const resetT = e => (e ? Math.max(e.reset ? tOf(e) : 0, e.rt || 0) : 0);
+/** corrección nueva = la anterior de la misma persona (cada campo con su hora) + los campos cambiados ahora (hora now) */
+function withFields(c, prev, ch, now, by) {
+  const pp = edPart(c, prev) || {}, e = {}, ft = {}, rt = resetT(prev);
+  EDF.forEach(f => { if (f in ch) { e[f] = ch[f]; ft[f] = now; } else if (f in pp && fieldT(prev, f) > rt) { e[f] = pp[f]; ft[f] = fieldT(prev, f); } });
+  return Object.assign(e, { ft, t: now, by }, rt ? { rt } : {});
+}
 function edPart(c, e) {
   if (!e || e.reset) return null;
   const o = {};
@@ -143,8 +158,11 @@ function edPart(c, e) {
   return o;
 }
 function edOf(c, k) {
-  const a = cs(c).ed[k], b = ((tutorFiles(c).edits || {}).ed || {})[k], ps = tOf(b) > tOf(a) ? [a, b] : [b, a], o = {};
-  ps.forEach(e => { const p = edPart(c, e); if (p) Object.assign(o, p); });
+  const a = cs(c).ed[k], b = ((tutorFiles(c).edits || {}).ed || {})[k], base = C(c).items[k] || {}, o = {}, ot = {};
+  /* en cada campo gana la hora más nueva (con empate, la del estudiante). En una frase del tutor, lo que él cambió
+     después en la frase misma (base.ft) le gana a una corrección más vieja del estudiante. */
+  [a, b].forEach(e => { const p = edPart(c, e); if (!p) return; const rt = resetT(e);
+    for (const f in p) { const tf = fieldT(e, f); if (tf <= rt) continue; if (e === a && base.ft && (base.ft[f] || 0) > tf) continue; if (!(f in o) || tf > ot[f]) { o[f] = p[f]; ot[f] = tf; } } });
   return Object.keys(o).length ? o : null;
 }
 function hidOf(c, k) {   // 0 visible · 1 quitada · 2 eliminada
@@ -654,8 +672,10 @@ function fday0(c) {
   const pool = pref.length ? pref : ks; return item(c, pool[(X.today() * 7) % pool.length]);
 }
 function xmCard(c) {
-  const p = XMAS[xmIdx()], ui = X.lang(), ce = c === 'tico' && p.cr.k && C('tico').items[p.cr.k] && hidOf('tico', p.cr.k) === 0 ? item('tico', p.cr.k) : null;
-  const crName = ce ? `<button class="linkbtn" data-a="lword" data-k="${esc(ce.k)}"><b>${esc(ce.tx)}</b></button>` : `<b>${esc(p.cr.w || (C('tico') && C('tico').items[p.cr.k] || {}).tx || '')}</b>`;
+  /* la frase tica de la tradición, con las correcciones del tutor (y nada si la eliminó). Antes, en el curso de polaco se
+     mostraba el texto original aunque el tutor la hubiera cambiado o eliminado (lo encontró test_f18 el 10 de diciembre) */
+  const p = XMAS[xmIdx()], ui = X.lang(), tk = p.cr.k && C('tico') && C('tico').items[p.cr.k] && hidOf('tico', p.cr.k) === 0 ? item('tico', p.cr.k) : null, ce = c === 'tico' ? tk : null;
+  const crName = ce ? `<button class="linkbtn" data-a="lword" data-k="${esc(ce.k)}"><b>${esc(ce.tx)}</b></button>` : `<b>${esc(p.cr.w || (tk || {}).tx || '')}</b>`;
   return `<div class="card xm-card"><div class="xm-hd"><h2>🎄 ${esc(t('xmT'))}</h2><span class="xm-cd">${esc(xmCount())}</span></div><p class="small" style="margin:0 0 10px">${esc(t('xmSub'))}</p>
   <div class="xm-pair"><div class="xm-side xcr"><span class="xm-fl">🇨🇷 Costa Rica</span>${crName}${ce ? playBtns('tico', ce.k) : ''}<p>${esc(p.cr[ui])}</p></div>
   <div class="xm-side xpl"><span class="xm-fl">🇵🇱 Polska</span><b lang="pl">${esc(p.pl.w)}</b><p>${esc(p.pl[ui])}</p></div></div>
@@ -877,10 +897,12 @@ const A = {
   lwf: d => { LV.tab = 'words'; LV.wf = d.v === 'hid' ? 'hid' : 'all'; LV.wn = 40; X.render(); },
   ledit: () => { LV.sheet.mode = 'edit'; X.render(); },
   ledcancel: () => { LV.sheet.mode = null; X.render(); },
-  ledsave: () => { const c = LV.c, k = LV.sheet.w, it = item(c, k), base = C(c).items[k], e = { t: Date.now(), by: X.me().id };
+  ledsave: () => { const c = LV.c, k = LV.sheet.w, it = item(c, k), ch = {};
     if (!(($('#le_tx') || {}).value || '').trim()) { X.toast(t('edEmpty')); const i = $('#le_tx'); if (i) i.focus(); return; }
-    (c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'n']).forEach(f => { const v = (($('#le_' + f) || {}).value || '').trim(); if (v !== (base[f] || '')) e[f] = v; });
-    cs(c).ed[k] = Object.keys(e).length > 2 ? e : { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('saved')); void it; },
+    /* solo lo que cambió respecto a lo que se veía; guardar sin cambios no crea ni borra nada */
+    (c === 'pl' ? ['tx', 'es', 'n'] : ['tx', 'neu', 'pl', 'n']).forEach(f => { const v = (($('#le_' + f) || {}).value || '').trim(); if (v !== (it[f] || '')) ch[f] = v; });
+    if (Object.keys(ch).length) { cs(c).ed[k] = withFields(c, cs(c).ed[k], ch, Date.now(), X.me().id); X.save(); }
+    LV.sheet.mode = null; X.render(); X.toast(t('saved')); },
   ledreset: () => { const c = LV.c; cs(c).ed[LV.sheet.w] = { reset: true, t: Date.now(), by: X.me().id }; LV.sheet.mode = null; X.save(); X.render(); X.toast(t('restored')); },
   lhide: () => { const c = LV.c, k = LV.sheet.w, h = hidOf(c, k); cs(c).hid[k] = { h: !h, t: Date.now(), by: X.me().id }; X.save(); LV.sheet = null; X.render(); X.toast(t(h ? 'unhidToast' : 'hidToast')); },
   ldel: () => { const s = LV.sheet; if (!s.del) { s.del = true; X.render(); return; } const c = LV.c; cs(c).hid[s.w] = { h: true, x: true, t: Date.now(), by: X.me().id }; delete cs(c).cards[s.w]; X.save(); LV.sheet = null; X.render(); X.toast(t('delToast')); },
@@ -984,7 +1006,7 @@ function autoplay0(c, id, mistakes) {
 window.LearnCourse = C;
 window.Learn = {
   init(ctx) { X = ctx; checkFreeze(); },
-  twinVoice, sumHTML, mmss, hidStamp, stampOf, live, liveIdx,
+  twinVoice, sumHTML, mmss, hidStamp, stampOf, live, liveIdx, withFields, edPart,
   streakView, streakChip, activeToday, bestStreak, buzz,
   wmode, lettersQ, lettersHTML, lettersAns, typeBar, hintFor, misspell, soundsLike, plKey, esKey, t,
   html, A, key, input, extra, isoWeek, weekday, allLog, addXP, cs, lessonLabel, save: () => X.save(), inSession: () => !!LV.sess, LV, lessons, lessonDone, lessonOpen, where, streak, checkFreeze, dueList, grade, item, hidOf, voiceSrc, hasAudio, checkText, exercise, startLesson, startReview, answer, nextStep, correct, autoplay, cardStep, xpOn, goal, XMAS, xmasOn, t, play, stop: stopAudio,

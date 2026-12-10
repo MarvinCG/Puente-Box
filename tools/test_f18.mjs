@@ -125,6 +125,8 @@ const WALK = () => {
     const L = __pb.L(), C = LearnCourse(c), S = window.__SETS[c]; L.mode = 'learn:' + c; Learn.LV.sess = null; Learn.LV.sheet = null; R(); await tick();
     for (const tab of ['path', 'review', 'words', 'fav', 'social', 'profile']) await st('tab ' + tab, () => Learn.A.ltab({ k: tab }));
     await st('path', () => Learn.A.ltab({ k: 'path' }));
+    /* las 14 tradiciones de «Navidad en dos países» (la de hoy depende de la fecha: así se revisan todas, siempre) */
+    if (window.Learn && Learn.XMAS) for (let i = 0; i < Learn.XMAS.length; i++) await st('navidad ' + i, () => Learn.A.lxm({ v: 1 }));
     for (const u of C.units) { await st('unit ' + u.k, () => { Learn.LV.open = u.k; R(); });
       for (const lv of u.levels) for (const l of lv.lessons) await st('les ' + l.id, () => { Learn.LV.sheet = { k: 'les', id: l.id }; R(); });
       Learn.LV.sheet = null; }
