@@ -49,6 +49,8 @@ const TOKEN = 'github_pat_PRUEBA1234567890';
 const code = p => 'PBX1.' + Buffer.from(JSON.stringify({ r: 'me/data', t: TOKEN, p })).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const srv = spawn('python3', ['-m', 'http.server', '8780', '--bind', '127.0.0.1', '--directory', join(ROOT, 'web')], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 700));
+if (srv.exitCode !== null) { console.error('✗ El puerto de esta prueba ya está ocupado: quedó corriendo otro servidor (de una prueba que se cortó) y se probaría otra carpeta. Ciérralo y vuelve a intentar.'); process.exit(1); }
+process.on('exit', () => { try { srv.kill(); } catch (e) {} });   /* si la prueba se corta, el servidor no queda ocupando el puerto */
 const launch = {}; if (process.env.PB_CHROME) launch.executablePath = process.env.PB_CHROME;
 const br = await chromium.launch(launch);
 const csp = [];

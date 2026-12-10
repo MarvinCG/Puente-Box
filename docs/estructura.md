@@ -18,6 +18,7 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `learn.js` | **Learn**: el modo estudiante. Ruta, lecciones (seis tipos de ejercicio), diálogos, repaso por cajas (SRS), Frases, XP, meta, racha, logros y tema navideño. |
 | `teach.js` | **Teach**: el panel del tutor. Agregar frases (con LanguageTool), grabar en serie, editar, responder preguntas y ver al estudiante. |
 | `social.js` | **Social**: Juntos (avance del otro, duelo semanal, retos, reacciones). |
+| `gift.js` | **Gift**: regalos programados. Lee `gifts/index.json` (para quién y desde cuándo, sin texto) en cada sincronización; a la hora baja `gifts/<id>.json` (el mensaje), lo muestra a pantalla completa cuando la app está tranquila (`idleNow`) y marca `opened` en el índice. Tarjeta en Juntos para verlo otra vez y, para quien lo mandó, cuándo se abrió. |
 | `push.js` | **Push**: configuración de recordatorios y suscripción Web Push. |
 | `games.js` | **Games**: los 11 juegos. |
 | `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
@@ -106,15 +107,17 @@ Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela l
 - **Importación de contenido:** `import_content.py`, `prep.py` e `import_data.py`.
 - **Voz polaca:** `piper_audio.py`.
 - **Envío de recordatorios:** `push.mjs`.
-- **Pruebas:** `test_f0.mjs` … `test_f22.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`. Las que cubren clases enteras de errores:
+- **Pruebas:** `test_f0.mjs` … `test_f23.mjs` (Playwright, con un GitHub simulado) y `test_f1.py`. Las que cubren clases enteras de errores:
   - `test_f14`: toca todos los botones de todas las pantallas y revisa el texto de cada una;
   - `test_f16`: accesibilidad y desbordes;
   - `test_f18`: el «veneno». El contenido base se reemplaza por marcadores, los valores reales llegan solo por las ediciones del tutor, y se recorre todo: si algo se salta las ediciones o muestra lo oculto o eliminado, aparece en pantalla y falla;
   - `test_f19`: en vivo, tutor y estudiante a la vez, con red lenta; atrapa cachés viejas, pantallas que no se actualizan solas y repintados que interrumpen.
   - `test_f20`: caos. Cuatro dispositivos (dos por persona) hacen cosas al azar mientras la red falla: sin conexión, errores 500, respuestas que se pierden después de guardar, lecturas viejas justo después de escribir y recargas. Al final todo tiene que coincidir. `FUZZ_SEEDS=1,2,3 FUZZ_OPS=80` cambia las semillas y el largo.
   - `test_f21`: correcciones campo por campo entre tutor y estudiante y entre dispositivos.
+  - `test_f23`: regalos programados: nada antes de la hora (ni en pantalla ni descargado), sorpresa a la hora sin interrumpir una lección, una sola vez entre dispositivos.
   - `test_f22`: reloj simulado de tres semanas en cuatro tramos (diciembre, fin de año con la semana 53, cambio a horario de verano y a horario de invierno en Polonia): rachas, protectores, lo que ve el otro y duelos. `F22=<tramo>` corre uno solo.
   - `test_f14` y `test_f18` aceptan `PB_DATA=<clon de puente-box-data>` para recorrer con los datos reales en solo lectura.
+  - Cada prueba levanta su propio servidor local en un puerto fijo y lo cierra al terminar, aunque se corte. Si el puerto ya está ocupado, falla con un aviso claro (antes probaba sin avisar la carpeta de un servidor viejo que había quedado corriendo).
 - **Contenido efectivo:** toda pantalla que muestra una frase usa `Learn.item(c, k)`, que es el contenido base más las ediciones del tutor y del estudiante, campo por campo y en orden de fecha.
   - Cada corrección guarda solo los campos que se cambiaron, cada uno con su hora (`ft`); los registros de antes, sin `ft`, cuentan con la hora del registro (`t`). En cada campo gana la hora más nueva; con empate, la del estudiante. En una frase del tutor, lo que él cambió después en la frase misma (`words.json › ft`) le gana a una corrección más vieja del estudiante.
   - «Volver al original» borra solo lo de quien lo hace. Su hora queda en `rt` también en las correcciones siguientes, así lo borrado no vuelve desde otro dispositivo que no se había enterado.

@@ -14,6 +14,8 @@ files['profiles.json'] = { sha: 's0', content: b64(JSON.stringify({ v: 1, admin:
 const code = p => 'PBX1.' + Buffer.from(JSON.stringify({ r: 'me/data', t: 'github_pat_PRUEBA', p })).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const srv = spawn('python3', ['-m', 'http.server', '8786', '--bind', '127.0.0.1', '--directory', join(ROOT, 'web')], { stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 700));
+if (srv.exitCode !== null) { console.error('✗ El puerto de esta prueba ya está ocupado: quedó corriendo otro servidor (de una prueba que se cortó) y se probaría otra carpeta. Ciérralo y vuelve a intentar.'); process.exit(1); }
+process.on('exit', () => { try { srv.kill(); } catch (e) {} });   /* si la prueba se corta, el servidor no queda ocupando el puerto */
 const launch = {}; if (process.env.PB_CHROME) launch.executablePath = process.env.PB_CHROME;
 const br = await chromium.launch(launch);
 const ctx = await br.newContext({ viewport: { width: 400, height: 860 }, hasTouch: true, isMobile: true, serviceWorkers: 'block' });
