@@ -54,7 +54,7 @@ const A = await device('A', 'aaron');
 await A.pg.evaluate(() => { __pb.L().mode = 'learn:pl'; Learn.LV.tab = 'path'; __pb.render(); });
 
 /* ---- 1. sonidos */
-ok(await A.pg.evaluate(() => !!window.SFX && SFX.on && SFX.names.join(',') === 'ok,bad,done,streak,ach,tap,pop,tick,noel'), 'fx.js cargado: 9 sonidos (con «Noche de paz» del regalo) y encendidos por defecto');
+ok(await A.pg.evaluate(() => !!window.SFX && SFX.on && SFX.names.join(',') === 'ok,bad,done,streak,ach,tap,pop,tick,noel,noelTb'), 'fx.js cargado: 10 sonidos (con «Noche de paz» del regalo, en cajita de música y en trombón) y encendidos por defecto');
 const snd = await A.pg.evaluate(() => {
   SFX.log.length = 0; const c = 'pl', L = Learn.lessons(c).find(l => l.kind === 'learn'); Learn.startLesson(c, L.id); const s = Learn.LV.sess;
   while (s.steps[s.i].type === 'intro') Learn.A.lnext();

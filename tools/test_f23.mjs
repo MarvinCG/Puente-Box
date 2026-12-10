@@ -23,7 +23,7 @@ seed('profiles.json', { v: 1, admin: 'aaron', profiles: {
   aaron: { name: 'Aarón', native: 'es', roles: [{ c: 'pl', r: 'learn' }, { c: 'tico', r: 'teach' }] },
   karolina: { name: 'Karolina', native: 'pl', roles: [{ c: 'tico', r: 'learn' }, { c: 'pl', r: 'teach' }] } } });
 seed('gifts/index.json', { v: 1, items: [{ id: 'g1', from: 'aaron', to: 'karolina', at: AT }] });
-seed('gifts/g1.json', { v: 1, kicker: { es: 'KICK·ES', pl: 'KICK·PL' }, head: { es: 'HEAD·ES', pl: 'HEAD·PL' }, msg: { es: 'MSG·ES línea 1\nlínea 2', pl: 'MSG·PL linia 1' }, sign: 'FIRMA·A' });
+seed('gifts/g1.json', { v: 1, inst: 'trombone', kicker: { es: 'KICK·ES', pl: 'KICK·PL' }, head: { es: 'HEAD·ES', pl: 'HEAD·PL' }, msg: { es: 'MSG·ES línea 1\nlínea 2', pl: 'MSG·PL linia 1' }, sign: 'FIRMA·A' });
 async function fake(ctx) {
   await ctx.route('https://api.github.com/**', async route => {
     const req = route.request(), url = new URL(req.url()), cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Expose-Headers': 'ETag' };
@@ -95,8 +95,14 @@ ok(!ax.length, 'la caja pasa axe (' + ax.join(', ') + ')');
 /* 3. abrirlo */
 await K.evaluate(() => { SFX.set(true); SFX.log.length = 0; }); await K.click('#gopenbtn'); await wait(K, 800);
 v = await K.evaluate(() => ({ t: document.querySelector('#gletter') && document.querySelector('#gletter').innerText, snd: SFX.log.slice(), conf: !!document.getElementById('confetti'), focus: document.activeElement && document.activeElement.id }));
+/* el trombón «toca»: la vara se mueve con las notas y salen notas de la campana */
+const tbv = await K.evaluate(() => ({ svg: !!document.querySelector('#ov .gtb'), mus: !!document.querySelector('#gletter.mus') }));
+const pos = []; for (let i = 0; i < 75; i++) { await K.clock.runFor(120); pos.push(await K.evaluate(() => { const s = document.querySelector('.gtb .gslide'); return s ? s.style.transform : 'x'; })); }
+const notes = await K.evaluate(() => document.querySelectorAll('.gtbwrap .gnote').length);
+const P = new Set(pos);
+ok(tbv.svg && tbv.mus && ['translateX(0px)', 'translateX(7.6px)', 'translateX(15.2px)', 'translateX(22.8px)'].every(x => P.has(x)) && notes >= 1, 'con el trombón: la vara pasa por 1.ª, 2.ª, 3.ª y 4.ª posición con la melodía y salen notas de la campana (' + JSON.stringify({ tbv, pos: [...P], notes }) + ')');
 ok(v.t && v.t.indexOf('MSG·ES') >= 0 && v.t.indexOf('MSG·PL') > v.t.indexOf('MSG·ES') && /línea 1\s*\n\s*línea 2/.test(v.t) && /FIRMA·A/.test(v.t), 'al abrirlo: la carta en español y debajo en polaco, con sus saltos de línea y la firma (' + JSON.stringify(v.t) + ')');
-ok(v.snd.includes('noel') && v.conf && v.focus === 'gletter', 'suena «Noche de paz / Cicha noc», cae confeti y el foco pasa a la carta (' + JSON.stringify(v) + ')');
+ok(v.snd.includes('noelTb') && v.conf && v.focus === 'gletter', 'suena «Noche de paz / Cicha noc» en trombón, cae confeti y el foco pasa a la carta (' + JSON.stringify(v) + ')');
 const ax2 = await K.evaluate(async () => (await axe.run(document.querySelector('#ov'), { resultTypes: ['violations'] })).violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => x.id));
 ok(!ax2.length, 'la carta pasa axe (' + ax2.join(', ') + ')');
 await wait(K, 2000);
@@ -136,6 +142,8 @@ v = await K.evaluate(() => ({ g: !!document.querySelector('#ov.giftov'), c: (doc
 ok(!v.g && /Otwórz prezent/.test(v.c), 'cerrado sin abrir: no insiste en la misma sesión y la tarjeta dice «Otwórz prezent» (' + v.c + ')');
 await K.click('.giftcard [data-a="gshow"]'); await wait(K, 300);
 ok(await K.evaluate(() => !!document.querySelector('#gopenbtn') && !document.querySelector('#gletter')), 'desde la tarjeta se abre con su caja');
+await K.evaluate(() => { SFX.log.length = 0; }); await K.click('#gopenbtn'); await wait(K, 300);
+ok(await K.evaluate(() => SFX.log.includes('noel') && !SFX.log.includes('noelTb') && !document.querySelector('#ov .gtb')), 'un regalo sin instrumento suena como cajita de música y no muestra el trombón');
 
 /* 8. salir: no queda nada guardado */
 await K.evaluate(() => { Gift.A.gclose(); });

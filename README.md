@@ -235,7 +235,7 @@ Perfiles: `aaron` (aprende polaco, enseña español; administra) y `karolina` (a
   - `test_f22`: reloj simulado de tres semanas en diciembre, en el fin de año (2026 tiene semana 53) y en los dos cambios de horario de Polonia. Rachas, protectores, lo que ve el otro y duelos salen bien en todos.
 
 **Regalos programados** (`web/gift.js`):
-- Un mensaje sorpresa de una persona para la otra, que aparece a la hora elegida: pantalla completa con una caja para abrir, música, confeti y la carta en los dos idiomas.
+- Un mensaje sorpresa de una persona para la otra, que aparece a la hora elegida: pantalla completa con una caja para abrir, música (cajita de música o un instrumento que se ve tocar, según el regalo), confeti y la carta en uno o en los dos idiomas.
 - El mensaje vive en el repo de datos (`gifts/`), no en el código, y no se descarga antes de la hora. Hasta entonces la app no da ninguna pista, tampoco en el teléfono de quien lo mandó.
 - Después queda una tarjeta en Juntos para verlo otra vez, y quien lo mandó ve cuándo se abrió. Prueba: `test_f23`.
 

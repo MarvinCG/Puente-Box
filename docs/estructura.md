@@ -18,7 +18,7 @@ Se cargan en este orden (`index.html`, sin scripts en línea por la política de
 | `learn.js` | **Learn**: el modo estudiante. Ruta, lecciones (seis tipos de ejercicio), diálogos, repaso por cajas (SRS), Frases, XP, meta, racha, logros y tema navideño. |
 | `teach.js` | **Teach**: el panel del tutor. Agregar frases (con LanguageTool), grabar en serie, editar, responder preguntas y ver al estudiante. |
 | `social.js` | **Social**: Juntos (avance del otro, duelo semanal, retos, reacciones). |
-| `gift.js` | **Gift**: regalos programados. Lee `gifts/index.json` (para quién y desde cuándo, sin texto) en cada sincronización; a la hora baja `gifts/<id>.json` (el mensaje), lo muestra a pantalla completa cuando la app está tranquila (`idleNow`) y marca `opened` en el índice. Tarjeta en Juntos para verlo otra vez y, para quien lo mandó, cuándo se abrió. |
+| `gift.js` | **Gift**: regalos programados. Lee `gifts/index.json` (para quién y desde cuándo, sin texto) en cada sincronización; a la hora baja `gifts/<id>.json` (el mensaje), lo muestra a pantalla completa cuando la app está tranquila (`idleNow`) y marca `opened` en el índice. La música es la cajita (`noel`) o, si el regalo trae `inst`, el instrumento (`SFX.score` dice cuándo suena cada nota, para moverlo al compás). Tarjeta en Juntos para verlo otra vez y, para quien lo mandó, cuándo se abrió. |
 | `push.js` | **Push**: configuración de recordatorios y suscripción Web Push. |
 | `games.js` | **Games**: los 11 juegos. |
 | `calendar.js` | **Cal**: el calendario juntos. Mes, día, próximos 14 días, las dos horas actuales y el formulario. Convierte zonas horarias con `Intl` y guarda en una cola lo que todavía no subió. |
@@ -114,7 +114,7 @@ Un navegador = un perfil. Al cambiar de perfil o salir, `Push.leave()` cancela l
   - `test_f19`: en vivo, tutor y estudiante a la vez, con red lenta; atrapa cachés viejas, pantallas que no se actualizan solas y repintados que interrumpen.
   - `test_f20`: caos. Cuatro dispositivos (dos por persona) hacen cosas al azar mientras la red falla: sin conexión, errores 500, respuestas que se pierden después de guardar, lecturas viejas justo después de escribir y recargas. Al final todo tiene que coincidir. `FUZZ_SEEDS=1,2,3 FUZZ_OPS=80` cambia las semillas y el largo.
   - `test_f21`: correcciones campo por campo entre tutor y estudiante y entre dispositivos.
-  - `test_f23`: regalos programados: nada antes de la hora (ni en pantalla ni descargado), sorpresa a la hora sin interrumpir una lección, una sola vez entre dispositivos.
+  - `test_f23`: regalos programados: nada antes de la hora (ni en pantalla ni descargado), sorpresa a la hora sin interrumpir una lección, una sola vez entre dispositivos; el instrumento se mueve con la música.
   - `test_f22`: reloj simulado de tres semanas en cuatro tramos (diciembre, fin de año con la semana 53, cambio a horario de verano y a horario de invierno en Polonia): rachas, protectores, lo que ve el otro y duelos. `F22=<tramo>` corre uno solo.
   - `test_f14` y `test_f18` aceptan `PB_DATA=<clon de puente-box-data>` para recorrer con los datos reales en solo lectura.
   - Cada prueba levanta su propio servidor local en un puerto fijo y lo cierra al terminar, aunque se corte. Si el puerto ya está ocupado, falla con un aviso claro (antes probaba sin avisar la carpeta de un servidor viejo que había quedado corriendo).
