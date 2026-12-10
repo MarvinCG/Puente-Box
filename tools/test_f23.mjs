@@ -93,14 +93,25 @@ const ax = await K.evaluate(async () => (await axe.run(document.querySelector('#
 ok(!ax.length, 'la caja pasa axe (' + ax.join(', ') + ')');
 
 /* 3. abrirlo */
-await K.evaluate(() => { SFX.set(true); SFX.log.length = 0; }); await K.click('#gopenbtn'); await wait(K, 800);
+await K.evaluate(() => { SFX.set(true); SFX.log.length = 0; }); await K.click('#gopenbtn');
+/* al abrir, la pantalla sigue: el fondo no vuelve a entrar (antes, por un instante se veía la app detrás) */
+const fl = await K.evaluate(() => { const o = document.querySelector('#ov.giftov'), cs = getComputedStyle(o); return { anim: cs.animationName, op: cs.opacity, bg: /gradient/.test(cs.backgroundImage) }; });
+ok(fl.anim === 'none' && fl.op === '1' && fl.bg, 'al abrir la caja no se ve la app detrás ni un instante (' + JSON.stringify(fl) + ')');
+await wait(K, 800);
 v = await K.evaluate(() => ({ t: document.querySelector('#gletter') && document.querySelector('#gletter').innerText, snd: SFX.log.slice(), conf: !!document.getElementById('confetti'), focus: document.activeElement && document.activeElement.id }));
 /* el trombón «toca»: la vara se mueve con las notas y salen notas de la campana */
 const tbv = await K.evaluate(() => ({ svg: !!document.querySelector('#ov .gtb'), mus: !!document.querySelector('#gletter.mus') }));
 const pos = []; for (let i = 0; i < 75; i++) { await K.clock.runFor(120); pos.push(await K.evaluate(() => { const s = document.querySelector('.gtb .gslide'); return s ? s.style.transform : 'x'; })); }
 const notes = await K.evaluate(() => document.querySelectorAll('.gtbwrap .gnote').length);
 const P = new Set(pos);
-ok(tbv.svg && tbv.mus && ['translateX(0px)', 'translateX(7.6px)', 'translateX(15.2px)', 'translateX(22.8px)'].every(x => P.has(x)) && notes >= 1, 'con el trombón: la vara pasa por 1.ª, 2.ª, 3.ª y 4.ª posición con la melodía y salen notas de la campana (' + JSON.stringify({ tbv, pos: [...P], notes }) + ')');
+ok(tbv.svg && tbv.mus && ['translateX(0px)', 'translateX(-8px)', 'translateX(-16px)', 'translateX(-24px)'].every(x => P.has(x)) && notes >= 1, 'con el trombón: la vara pasa por 1.ª, 2.ª, 3.ª y 4.ª posición con la melodía y salen notas de la campana (' + JSON.stringify({ tbv, pos: [...P], notes }) + ')');
+/* el glissando del principio sale desde la 7.ª posición: con la vara ahí, todo el trombón sigue dentro de su dibujo
+   (no se sale de la pantalla ni se mete debajo de la carta) */
+const g7 = await K.evaluate(() => { const s = document.querySelector('.gtb .gslide'), b = document.querySelector('.gtb'), t0 = s.style.transition, x0 = s.style.transform;
+  s.style.transition = 'none'; s.style.transform = 'translateX(-48px)'; const a = s.getBoundingClientRect(), c = b.getBoundingClientRect();
+  const o = Math.max(c.left - a.left, a.right - c.right, c.top - a.top, a.bottom - c.bottom, 0), l = document.getElementById('gletter').getBoundingClientRect();
+  s.style.transform = x0; s.style.transition = t0; return { first: SFX.score('noelTb')[0].pos, o: +o.toFixed(1), aboveLetter: a.bottom <= l.top + 0.5, inScreen: a.left >= 0 && a.right <= innerWidth }; });
+ok(g7.first === 7 && g7.o <= 1 && g7.aboveLetter && g7.inScreen, 'la vara en 7.ª posición no se sale del dibujo, de la pantalla ni se mete bajo la carta (' + JSON.stringify(g7) + ')');
 ok(v.t && v.t.indexOf('MSG·ES') >= 0 && v.t.indexOf('MSG·PL') > v.t.indexOf('MSG·ES') && /línea 1\s*\n\s*línea 2/.test(v.t) && /FIRMA·A/.test(v.t), 'al abrirlo: la carta en español y debajo en polaco, con sus saltos de línea y la firma (' + JSON.stringify(v.t) + ')');
 ok(v.snd.includes('noelTb') && v.conf && v.focus === 'gletter', 'suena «Noche de paz / Cicha noc» en trombón, cae confeti y el foco pasa a la carta (' + JSON.stringify(v) + ')');
 const ax2 = await K.evaluate(async () => (await axe.run(document.querySelector('#ov'), { resultTypes: ['violations'] })).violations.filter(x => x.impact === 'critical' || x.impact === 'serious').map(x => x.id));

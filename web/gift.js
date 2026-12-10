@@ -1,7 +1,8 @@
 /* Regalos programados: un mensaje sorpresa de una persona para la otra, que aparece a la hora elegida (por ejemplo, la
    Nochebuena en Polonia). Los datos viven en el repo de datos (privado), no en el código de la app:
    - gifts/index.json = { v: 1, items: [{ id, from, to, at, opened }] }: para quién y desde cuándo, sin el mensaje;
-   - gifts/<id>.json  = { v: 1, kicker: {es, pl}, head: {es, pl}, msg: {es, pl}, sign }: el mensaje.
+   - gifts/<id>.json  = { v: 1, kicker: {es, pl}, head: {es, pl}, msg: {es, pl}, sign, first, inst }: el mensaje (first: el
+     idioma en que se escribió; inst: 'trombone' para que la música sea en trombón y se vea tocar).
    Antes de la hora el mensaje no se descarga: no está en el dispositivo, y nada lo anuncia (ni aviso, ni número, ni
    tarjeta). A la hora, si la app está abierta y no hay nada a medias, aparece sola; si no, al abrirla. Se abre una vez
    (queda «opened» en el índice, así los otros dispositivos no lo vuelven a abrir solos) y después queda una tarjeta en
@@ -58,17 +59,29 @@ async function markOpened(id, when) {
 }
 
 /* ---------- la pantalla del regalo */
-/* el trombón (para quien lo toca): la vara exterior (.gslide) se mueve con la música y de la campana salen notas */
-/* (los tubos rectos van con color liso y un brillo encima: un degradado «objectBoundingBox» no pinta una línea recta,
-   porque su caja no tiene alto) */
-const TUBE = (d, w) => `<path d="${d}" stroke="#d49a26" stroke-width="${w}"/><path d="${d}" stroke="#fff0bd" stroke-width="${(w * 0.28).toFixed(1)}" transform="translate(0 -${(w * 0.22).toFixed(1)})" opacity=".85"/>`;
-const TROMBONE = `<div class="gtbwrap" aria-hidden="true"><svg class="gtb" viewBox="0 0 300 112" focusable="false">
-<defs><linearGradient id="gtbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c447"/><stop offset="1" stop-color="#a87412"/></linearGradient></defs>
-<g fill="none" stroke-linecap="round">${TUBE('M60 26 H178', 7)}${TUBE('M60 26 C32 26 32 62 60 62 H84', 7)}${TUBE('M84 62 H206', 5)}${TUBE('M54 82 H206', 5)}${TUBE('M104 64 V80', 4)}</g>
-<path d="M36 77 L52 80 L52 84 L36 87 Z" fill="url(#gtbg)"/>
-<path d="M176 22.5 C202 21 216 10 232 0 L232 52 C216 42 202 31 176 29.5 Z" fill="url(#gtbg)"/>
-<g class="gslide" fill="none" stroke-linecap="round">${TUBE('M154 62 H262 C278 62 278 82 262 82 H154', 8)}${TUBE('M200 64 V80', 4)}</g>
-</svg></div>`;
+/* el trombón (para quien lo toca), en 3/4 como el emoji 🪊: la campana mira hacia quien lo ve y la vara sale hacia ese
+   mismo lado (abajo a la izquierda). Se dibuja de perfil en coordenadas propias (adelante = izquierda, la campana encima
+   de la vara, la bomba de afinación atrás de la boquilla, como en uno de verdad) y se gira 20°. La vara exterior
+   (.gslide) se mueve con la música (translateX negativo = hacia adelante) y de la campana salen notas.
+   Los tubos van en tres capas lisas (borde, cuerpo y brillo): un degradado «objectBoundingBox» no pinta una línea recta,
+   porque su caja no tiene alto. */
+const TUBE = (d, w) => `<path d="${d}" stroke="#9a6a10" stroke-width="${w}"/><path d="${d}" stroke="#e6ae35" stroke-width="${(w * 0.7).toFixed(2)}" transform="translate(0 -${(w * 0.1).toFixed(2)})"/><path d="${d}" stroke="#fff3c4" stroke-width="${(w * 0.26).toFixed(2)}" transform="translate(0 -${(w * 0.26).toFixed(2)})" opacity=".9"/>`;
+const RING = (x, y, w, h) => `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="1.6" fill="#c98f1f" stroke="#8a5d0c" stroke-width=".8"/>`;
+const TB_STEP = 8;   // cuánto avanza la vara por posición (de la 1.ª a la 7.ª: 48; la caja del dibujo ya cuenta con eso)
+const TROMBONE = `<div class="gtbwrap" aria-hidden="true"><svg class="gtb" viewBox="0 0 330 175" focusable="false">
+<defs><linearGradient id="gtbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f2c447"/><stop offset="1" stop-color="#a87412"/></linearGradient>
+<radialGradient id="gtbin" cx=".62" cy=".55" r=".75"><stop offset="0" stop-color="#5c3a06"/><stop offset=".55" stop-color="#b07a1a"/><stop offset="1" stop-color="#f6d27a"/></radialGradient></defs>
+<g transform="translate(179.2 67) rotate(-20) translate(-150 -12)" fill="none" stroke-linecap="round">
+${TUBE('M224 30 H40', 3.6)}${TUBE('M228 52 H40', 3.6)}
+${TUBE('M150 0 H284 A15 15 0 0 1 284 30 H222', 6)}
+${RING(268, 0, 4.4, 8.8)}${RING(268, 30, 4.4, 8.8)}${RING(222, 30, 4.4, 8.8)}${RING(226, 52, 4.4, 8.8)}
+${TUBE('M246 3 V27', 3.2)}${TUBE('M214 32 V50', 3.4)}${TUBE('M226 52 H244', 3.4)}
+<path d="M243 49.2 L250 46.2 L252 46.2 L252 57.8 L250 57.8 L243 54.8 Z" fill="url(#gtbg)" stroke="#8a5d0c" stroke-width=".7"/>
+<g class="gslide">${TUBE('M198 30 H20 A11 11 0 0 0 20 52 H198', 6.4)}${TUBE('M182 32.5 V49.5', 3.6)}${RING(196, 30, 5.2, 9.2)}${RING(196, 52, 5.2, 9.2)}<rect x="5" y="36" width="5" height="10" rx="2.4" fill="#3a2a1c"/></g>
+<path d="M152 -3.2 C112 -3.2 78 -9 43 -32 L43 32 C78 9 112 3.2 152 3.2 Z" fill="url(#gtbg)"/>
+<path d="M150 -2.2 C112 -2.6 80 -8 54 -25" stroke="#fffbe6" stroke-width="1.6" opacity=".7"/>
+<ellipse cx="43" cy="0" rx="11.5" ry="32" fill="url(#gtbin)"/><ellipse cx="43" cy="0" rx="11.5" ry="32" stroke="#8a5d0c" stroke-width="3.6"/><ellipse cx="43" cy="0" rx="11.5" ry="32" stroke="#fff0bd" stroke-width="1.8"/>
+</g></svg></div>`;
 /* la vara va a cada posición justo cuando suena la nota (SFX.score) y de la campana sale una nota musical */
 let tbT = [];
 function tbPlay(delay) {
@@ -77,11 +90,11 @@ function tbPlay(delay) {
   (SFX.score('noelTb') || []).forEach(n => tbT.push(setTimeout(() => {
     const sl = document.querySelector('.gtb .gslide'), w = document.querySelector('.gtbwrap'); if (!sl || !w) return;
     sl.style.transition = n.gl ? `transform ${n.gl}s linear` : n.at ? 'transform .09s ease-out' : 'none';
-    sl.style.transform = `translateX(${((n.pos - 1) * 7.6).toFixed(1)}px)`;
+    sl.style.transform = `translateX(${(-(n.pos - 1) * TB_STEP).toFixed(1)}px)`;
     if (!n.at) void getComputedStyle(sl).transform;   // fija el salto antes del glissando (si no, la transición parte del 0)
     if (n.gl || !n.at) return;
     const e = document.createElement('span'); e.className = 'gnote'; e.textContent = '♪♫♩♬'[Math.floor(Math.random() * 4)];
-    e.style.setProperty('--dx', (18 + Math.random() * 34).toFixed(0) + 'px'); w.appendChild(e); setTimeout(() => e.remove(), 2300);
+    e.style.setProperty('--dx', (-(14 + Math.random() * 34)).toFixed(0) + 'px'); w.appendChild(e); setTimeout(() => e.remove(), 2300);
   }, (delay + n.at) * 1000)));
 }
 function song(v) { const g = v && G.got[v.id], tb = g && g.c && g.c.inst === 'trombone'; if (!window.SFX) return; SFX.play(tb ? 'noelTb' : 'noel', 0.35); if (tb) tbPlay(0.35); }
@@ -101,7 +114,7 @@ function sheet() {
        <div class="btns two mt2"><button class="btn s" data-a="gsong">${esc(t('again'))}</button><button class="btn" data-a="gclose">${esc(t('close'))}</button></div>`;
   /* ✕ siempre a mano: en el iPad no hay botón atrás, y nadie queda atrapado en una pantalla */
   const x = `<button class="gx" data-a="gclose" aria-label="${esc(t('close'))}">✕</button>`;
-  return `<div class="ov giftov${v.open ? ' isopen' : ''}" id="ov" role="dialog" aria-modal="true" aria-labelledby="gtitle">${snow}${hearts}${x}<div class="gwrap">${top}${body}</div></div>`;
+  return `<div class="ov giftov${v.open ? ' isopen' : ''}${v.cont ? ' cont' : ''}" id="ov" role="dialog" aria-modal="true" aria-labelledby="gtitle">${snow}${hearts}${x}<div class="gwrap">${top}${body}</div></div>`;
 }
 /** tarjeta en Juntos: para quien lo recibió (volver a verlo) y para quien lo mandó (si ya se abrió) */
 function card() {
@@ -121,7 +134,7 @@ function card() {
 const A = {
   gopen: () => {
     const v = G.view; if (!v || v.open) return;
-    v.open = true; const now = Date.now();
+    v.open = true; v.cont = true; const now = Date.now();   // cont: la pantalla sigue (el fondo no vuelve a entrar)
     if (!G.seen[v.id]) { G.seen[v.id] = now; save(); markOpened(v.id, now); }
     X.render();
     song(v); if (window.SFX && SFX.on) try { if (navigator.vibrate) navigator.vibrate([40, 70, 40]); } catch (e) {}

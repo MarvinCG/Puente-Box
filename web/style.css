@@ -598,7 +598,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 @keyframes nodeDone{0%{transform:translateX(calc(var(--o) - 17px)) scale(.6)}60%{transform:translateX(calc(var(--o) - 17px)) scale(1.18)}100%{transform:translateX(calc(var(--o) - 17px))}}
 
 /* ---- regalo sorpresa (gift.js): pantalla completa con cielo de Nochebuena, nieve, la primera estrella y la carta */
-.ov.giftov{position:fixed;inset:0;z-index:70;display:block;overflow-y:auto;padding:0;background:radial-gradient(130% 90% at 50% 0%,#24407f 0%,#0c1a3d 52%,#050a1c 100%);color:#fff;animation:ovIn .3s ease-out}
+.ov.giftov{position:fixed;inset:0;z-index:70;display:block;overflow-y:auto;padding:0;background:radial-gradient(130% 90% at 50% 0%,#24407f 0%,#0c1a3d 52%,#050a1c 100%);color:#fff;animation:gIn .35s ease-out}
+.ov.giftov.cont{animation:none}   /* al abrir la caja la pantalla sigue: si el fondo volviera a entrar, por un instante se vería la app detrás */
 .giftov .gwrap{position:relative;max-width:560px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));text-align:center}
 .giftov .gstar{font-size:40px;line-height:1;filter:drop-shadow(0 0 14px #ffe08a);animation:gtw 2.6s ease-in-out infinite}
 .giftov .gkick{margin-top:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffe9b0}
@@ -615,17 +616,18 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .giftov .ghearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}   /* pasan por delante de la carta y se van */
 .giftov .ghearts span{position:absolute;bottom:-50px;font-size:26px;animation:gheart 5s ease-in both}
 .giftov .gx{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:18px;cursor:pointer}
-/* el trombón dorado que «toca» (gift.js › TROMBONE) y la carta con pentagrama */
+/* el trombón dorado que «toca» (gift.js › TROMBONE; las notas salen de la boca de la campana) y la carta con pentagrama */
 .giftov .gtbwrap{position:relative;width:min(330px,90%);margin:0 auto 6px}
 .giftov .gtb{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:grise .8s cubic-bezier(.2,.9,.3,1.15) both}
 .giftov .gtb .gslide{transform:translateX(0)}
-.giftov .gnote{position:absolute;left:75%;top:2%;font-size:24px;line-height:1;color:#ffe08a;pointer-events:none;text-shadow:0 0 10px rgba(255,224,138,.7);animation:gnote 2.2s ease-out forwards}
+.giftov .gnote{position:absolute;left:18.5%;top:40%;margin:-14px 0 0 -10px;font-size:24px;line-height:1;color:#ffe08a;pointer-events:none;text-shadow:0 0 10px rgba(255,224,138,.7);animation:gnote 2.2s ease-out forwards}
 .giftov .gletter.mus{padding-top:44px}
 .giftov .gletter.mus::before{content:'';position:absolute;left:22px;right:22px;top:16px;height:17px;background:repeating-linear-gradient(to bottom,rgba(150,108,52,.38) 0 1px,transparent 1px 4px)}
 .giftov .gletter.mus::after{content:'♪ ♫';position:absolute;right:30px;top:6px;font-size:18px;color:#a8741c;letter-spacing:6px}
-@keyframes gnote{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,30px),-96px) rotate(18deg) scale(1.15);opacity:0}}
+@keyframes gnote{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,-30px),-96px) rotate(-16deg) scale(1.15);opacity:0}}
 .giftcard{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @keyframes gwob{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.05)}75%{transform:rotate(7deg) scale(1.05)}}
+@keyframes gIn{from{opacity:0}}
 @keyframes grise{from{transform:translateY(70px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 @keyframes gheart{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-115vh) rotate(25deg) scale(1.15);opacity:0}}
 @keyframes gtw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.86)}}
